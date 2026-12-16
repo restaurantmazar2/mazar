@@ -302,7 +302,7 @@
         <div onclick="handleCoverClick()" class="cover-stage p-4 sm:p-6 flex flex-col justify-between cursor-pointer">
           <img
             id="coverImageDisplay"
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg/1280px-Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg"
+            src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Blue_Mosque_in_the_northern_Afghan_city_in_2012.jpg"
             alt="روضه مبارک مزار شریف — Blaue Moschee Masar-i-Scharif"
             class="absolute inset-0 w-full h-full object-cover z-0"
           />
@@ -1119,11 +1119,11 @@
     /* =========================================================================
        7. GLOBAL SYNC, DEFAULT MEDIA & UNCHANGED BILINGUAL DISH NAMES
        ========================================================================= */
-    const PUBLISHED_STATE_KEY = 'mazar_published_state_v5';
+    const PUBLISHED_STATE_KEY = 'mazar_published_state_v6';
 
-    const DEFAULT_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg/1280px-Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg';
+    const DEFAULT_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/c/c9/Blue_Mosque_in_the_northern_Afghan_city_in_2012.jpg';
 
-    const FALLBACK_COVER_PHOTO = 'https://marhabakabul.com/assets/hero-platter-Gk5l3q6v.jpg';
+    const FALLBACK_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg/1280px-Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg';
 
     const DEFAULT_PROFILE_PHOTO = "data:image/svg+xml," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
@@ -2055,7 +2055,7 @@ ${lines}
         fa: fa || de,
         infoDe: infoDe || infoFa || '',
         infoFa: infoFa || infoDe || '',
-        photo: pendingNewDishPhoto || FALLBACK_COVER_PHOTO
+        photo: pendingNewDishPhoto || DEFAULT_COVER_PHOTO
       });
 
       document.getElementById('addDishDeInput').value = '';
