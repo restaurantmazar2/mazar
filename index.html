@@ -821,8 +821,8 @@
         d.twinkle += d.twinkleSpeed;
         if (d.y > canvas.height + 10) { d.y = -10; d.x = Math.random() * canvas.width; }
         if (d.y < -10) { d.y = canvas.height + 10; d.x = Math.random() * canvas.width; }
-        if (d.x > canvas.width + 10) d.x = -10;
-        if (d.x < -10) d.x = canvas.width + 10;
+        if (d.x > canvas.width + 10) { d.x = -10; d.x = Math.random() * canvas.width; }
+        if (d.x < -10) { d.x = canvas.width + 10; d.x = Math.random() * canvas.width; }
 
         const alpha = 0.28 + ((Math.sin(d.twinkle) + 1) / 2) * 0.72;
         ctx.save();
@@ -1115,7 +1115,6 @@
         headers['Authorization'] = `Bearer ${cfg.apiKey}`;
         headers['X-Master-Key'] = cfg.apiKey;
       }
-      // Wrap in payload so JSON endpoints (like JSONBin / REST / webhook) store cleanly
       const res = await fetch(cfg.url, {
         method: 'PUT',
         headers,
@@ -1136,7 +1135,6 @@
       const res = await fetch(cfg.url, { method: 'GET', headers, cache: 'no-store' });
       if (!res.ok) return null;
       const data = await res.json();
-      // Support either direct state object or { record: stateObj } (e.g. JSONBin)
       const candidate = data && data.record ? data.record : data;
       if (candidate && Array.isArray(candidate.menuItems)) {
         return {
