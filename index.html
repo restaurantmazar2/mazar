@@ -8,7 +8,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Authentic Afghan Fine Dining & Bilingual Typography -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700;800&family=Lalezar&family=Playfair+Display:wght@700;800;900&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -122,7 +122,7 @@
       position: relative;
       border-radius: 1.25rem;
       overflow: hidden;
-      min-height: 225px;
+      min-height: 235px;
       border: 1.5px solid rgba(251, 191, 36, 0.55);
       background:
         linear-gradient(125deg, rgba(69, 26, 3, 0.72), rgba(17, 10, 7, 0.85)),
@@ -297,18 +297,23 @@
         </div>
       </div>
 
-      <!-- HERO COVER & PROFILE HEADER -->
+      <!-- HERO COVER (روضه مبارک مزار شریف) & PROFILE HEADER -->
       <header class="panel-restaurant rounded-2xl p-3.5 sm:p-5 backdrop-blur-xl space-y-4">
-        <div class="cover-stage p-4 sm:p-6 flex flex-col justify-between">
-          <img id="coverImageDisplay" alt="روضه مبارک مزار شریف — Blaue Moschee Masar-i-Scharif" class="hidden absolute inset-0 w-full h-full object-cover z-0" />
-          <div id="coverOverlay" class="hidden absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/50 to-stone-950/35 z-0"></div>
+        <div onclick="handleCoverClick()" class="cover-stage p-4 sm:p-6 flex flex-col justify-between cursor-pointer">
+          <img
+            id="coverImageDisplay"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg/1280px-Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg"
+            alt="روضه مبارک مزار شریف — Blaue Moschee Masar-i-Scharif"
+            class="absolute inset-0 w-full h-full object-cover z-0"
+          />
+          <div id="coverOverlay" class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/45 to-stone-950/30 z-0"></div>
 
           <div class="relative z-10 flex items-center justify-between gap-2">
             <span class="px-2.5 py-1 rounded-lg bg-stone-950/80 border border-amber-400/45 text-[11px] text-amber-300 font-semibold">
               <i class="fa-solid fa-mosque text-amber-400 mr-1"></i><span id="coverBadgeText">روضه مبارک مزار شریف • MAZAR 𓆩M𓆪 RESTAURANT</span>
             </span>
 
-            <div id="coverAdminActions" class="hidden items-center gap-1.5">
+            <div id="coverAdminActions" onclick="event.stopPropagation()" class="hidden items-center gap-1.5">
               <button onclick="document.getElementById('coverFileInput').click()" class="px-2.5 py-1 rounded-lg bg-stone-950/85 hover:bg-stone-900 border border-amber-400/60 text-[11px] text-amber-200 font-semibold">
                 <i class="fa-solid fa-camera mr-1"></i>Cover ändern
               </button>
@@ -320,7 +325,7 @@
 
           <div class="relative z-10 mt-6 flex flex-col md:flex-row items-center md:items-end justify-between gap-4">
             <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-start">
-              <div class="relative shrink-0">
+              <div onclick="event.stopPropagation()" class="relative shrink-0">
                 <div onclick="handleProfileClick()" class="profile-ring w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center cursor-pointer overflow-hidden">
                   <img id="profileImageDisplay" alt="Profil MAZAR RESTAURANT" class="hidden w-full h-full object-cover rounded-full" />
                 </div>
@@ -353,7 +358,7 @@
               </div>
             </div>
 
-            <div class="w-full md:w-auto flex flex-row md:flex-col items-center md:items-end justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-stone-950/90 border border-amber-400/45 text-xs">
+            <div onclick="event.stopPropagation()" class="w-full md:w-auto flex flex-row md:flex-col items-center md:items-end justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-stone-950/90 border border-amber-400/45 text-xs">
               <div class="text-start md:text-end">
                 <div id="heroHoursPrimary" class="text-amber-300 font-bold">Di – So: 14:00 – 20:00 Uhr</div>
                 <div id="heroHoursSecondary" class="text-amber-100/90 font-dari-body text-[11px]" dir="rtl">سه‌شنبه تا یکشنبه: ۱۴:۰۰ تا ۲۰:۰۰</div>
@@ -1114,7 +1119,7 @@
     /* =========================================================================
        7. GLOBAL SYNC, DEFAULT MEDIA & UNCHANGED BILINGUAL DISH NAMES
        ========================================================================= */
-    const PUBLISHED_STATE_KEY = 'mazar_published_state_v4';
+    const PUBLISHED_STATE_KEY = 'mazar_published_state_v5';
 
     const DEFAULT_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg/1280px-Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg';
 
@@ -1453,6 +1458,12 @@
       profileImg.src = profileSrc;
       profileImg.onerror = () => { profileImg.src = DEFAULT_PROFILE_PHOTO; };
       profileImg.classList.remove('hidden');
+    }
+
+    function handleCoverClick() {
+      playClickSound();
+      const src = workingState.coverPhoto || DEFAULT_COVER_PHOTO;
+      openLightbox(src, 'روضه مبارک مزار شریف — Blaue Moschee', 'روضه مبارک مزار شریف');
     }
 
     function handleProfileClick() {
