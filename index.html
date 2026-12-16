@@ -620,6 +620,22 @@
           <div id="adminMenuList" class="max-h-44 overflow-y-auto space-y-1.5 pl-1"></div>
         </div>
 
+        <!-- Shared Cloud Database Settings (For All Visitors via Link) -->
+        <div class="p-3 rounded-xl bg-slate-900 border border-emerald-400/50 space-y-2">
+          <div class="text-xs font-bold text-emerald-300">
+            <i class="fa-solid fa-globe ml-1"></i>ذخیره مشترک برای همه بازدیدکنندگان (Cloud JSON URL)
+          </div>
+          <p class="text-[10px] text-slate-300 leading-relaxed">
+            چون این سایت یک فایل تکی (HTML) بدون سرور اختصاصی است، `localStorage` فقط در همان مرورگرِ همان گوشی/کامپیوتر ذخیره می‌شود. آدرس یک JSONBin یا API مشترک را وارد کنید تا تغییرات مدیر برای همه کاربرانِ لینک نمایش داده شود.
+          </p>
+          <input id="cloudSyncUrlInput" type="url" dir="ltr" placeholder="https://api.jsonbin.io/v3/b/YOUR_BIN_ID" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs" />
+          <input id="cloudSyncKeyInput" type="password" dir="ltr" placeholder="X-Master-Key / API Token (اختیاری)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs" />
+          <button type="button" onclick="saveCloudConfigFromAdmin()" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-extrabold text-xs">
+            ذخیره تنظیمات همگام‌سازی عمومی
+          </button>
+          <p id="cloudSyncStatus" class="hidden text-[11px]"></p>
+        </div>
+
         <!-- Direct Password Change -->
         <div class="p-3 rounded-xl bg-slate-900 border border-amber-400/35 space-y-2">
           <div class="text-xs font-bold text-amber-300">تغییر رمز عبور مدیر</div>
@@ -919,7 +935,7 @@
       renderAdminMenuList();
     }
 
-    function saveAllChangesExplicitly(showFeedback = true) {
+    async function saveAllChangesExplicitly(showFeedback = true) {
       if (!isAdminAuthenticated) return;
       workingState.lastSavedAt = new Date().toISOString();
       try {
@@ -927,12 +943,20 @@
         applyHeroPhotosToDOM();
         renderMenu();
         renderAdminMenuList();
+
+        const cloudResult = await pushStateToCloud(workingState);
         if (showFeedback) {
           playClickSound();
-          showToast('تمام تغییرات با موفقیت ثبت و عمومی شد.', 'Alle Änderungen wurden gespeichert.');
+          if (cloudResult.ok) {
+            showToast('تغییرات در سرور مشترک ثبت شد و برای همه کاربران نمایش داده می‌شود.', 'Für alle Besucher veröffentlicht.');
+          } else {
+            showToast('در این مرورگر ثبت شد. برای نمایش برای همه کاربران، آدرس ذخیره مشترک را در بخش مدیر تنظیم کنید.', 'Lokal gespeichert — Cloud-URL im Admin setzen.');
+          }
         }
       } catch (err) {
-        showToast('حجم عکس‌ها زیاد است؛ از عکس سبک‌تر استفاده کنید.', 'Bildgröße zu groß für Speicher.');
+        if (showFeedback) {
+          showToast('در این مرورگر ذخیره شد؛ خطا در ارسال به سرور مشترک: ' + err.message, 'Cloud-Sync Fehler.');
+        }
       }
     }
 
@@ -1044,6 +1068,85 @@
       document.getElementById('newDishPhotoThumb').src = '';
       document.getElementById('newDishPhotoPreviewWrap').classList.add('hidden');
       document.getElementById('newDishPhotoPreviewWrap').classList.remove('flex');
+    }
+
+    /* =========================================================================
+       SHARED CLOUD STORAGE (SO ALL VISITORS SEE ADMIN CHANGES)
+       ========================================================================= */
+    const CLOUD_CONFIG_KEY = 'mazar_cloud_config_v1';
+
+    function getCloudConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveCloudConfigFromAdmin() {
+      if (!isAdminAuthenticated) return;
+      playClickSound();
+      const url = (document.getElementById('cloudSyncUrlInput')?.value || '').trim();
+      const apiKey = (document.getElementById('cloudSyncKeyInput')?.value || '').trim();
+      const cfg = { url, apiKey };
+      localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cfg));
+      const statusEl = document.getElementById('cloudSyncStatus');
+      if (statusEl) {
+        statusEl.className = 'text-[11px] text-emerald-300 mt-1';
+        statusEl.textContent = url
+          ? 'آدرس همگام‌سازی ابری ذخیره شد. با زدن «ثبت نهایی»، تغییرات برای همه ارسال می‌شود.'
+          : 'همگام‌سازی ابری غیرفعال شد (فقط حافظه همین مرورگر).';
+      }
+    }
+
+    function populateCloudConfigInputs() {
+      const cfg = getCloudConfig();
+      const urlEl = document.getElementById('cloudSyncUrlInput');
+      const keyEl = document.getElementById('cloudSyncKeyInput');
+      if (urlEl) urlEl.value = cfg.url || '';
+      if (keyEl) keyEl.value = cfg.apiKey || '';
+    }
+
+    async function pushStateToCloud(stateObj) {
+      const cfg = getCloudConfig();
+      if (!cfg.url) return { ok: false, reason: 'no-url' };
+      const headers = { 'Content-Type': 'application/json' };
+      if (cfg.apiKey) {
+        headers['Authorization'] = `Bearer ${cfg.apiKey}`;
+        headers['X-Master-Key'] = cfg.apiKey;
+      }
+      // Wrap in payload so JSON endpoints (like JSONBin / REST / webhook) store cleanly
+      const res = await fetch(cfg.url, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(stateObj)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return { ok: true };
+    }
+
+    async function fetchStateFromCloud() {
+      const cfg = getCloudConfig();
+      if (!cfg.url) return null;
+      const headers = {};
+      if (cfg.apiKey) {
+        headers['Authorization'] = `Bearer ${cfg.apiKey}`;
+        headers['X-Master-Key'] = cfg.apiKey;
+      }
+      const res = await fetch(cfg.url, { method: 'GET', headers, cache: 'no-store' });
+      if (!res.ok) return null;
+      const data = await res.json();
+      // Support either direct state object or { record: stateObj } (e.g. JSONBin)
+      const candidate = data && data.record ? data.record : data;
+      if (candidate && Array.isArray(candidate.menuItems)) {
+        return {
+          coverPhoto: candidate.coverPhoto || '',
+          profilePhoto: candidate.profilePhoto || '',
+          menuItems: candidate.menuItems,
+          lastSavedAt: candidate.lastSavedAt || new Date().toISOString()
+        };
+      }
+      return null;
     }
 
     /* =========================================================================
@@ -1603,6 +1706,16 @@ ${lines}
 
       syncWorkingFromPublished();
       applyAdminUIState();
+      populateCloudConfigInputs();
+      fetchStateFromCloud().then((remoteState) => {
+        if (remoteState) {
+          localStorage.setItem(PUBLISHED_STATE_KEY, JSON.stringify(remoteState));
+          if (!isAdminAuthenticated) {
+            syncWorkingFromPublished();
+            applyAdminUIState();
+          }
+        }
+      }).catch(() => {});
     };
   </script>
 </body>
