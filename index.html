@@ -171,6 +171,21 @@
       box-shadow: 0 0 24px rgba(251, 191, 36, 0.25);
     }
 
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .typewriter-caret {
+      display: inline-block;
+      width: 2px;
+      height: 0.9em;
+      margin: 0 4px;
+      background: #fbbf24;
+      vertical-align: -0.08em;
+      animation: caretBlink 0.95s infinite;
+    }
+
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #120906; }
     ::-webkit-scrollbar-thumb { background: #d97706; border-radius: 9999px; }
@@ -196,7 +211,6 @@
           <i class="fa-solid fa-eye mr-1"></i><span id="previewBadgeText">Live-Vorschau</span>
         </span>
         <span id="previewStatusLabel" class="text-amber-100 font-semibold">Desktop (100%)</span>
-        <span id="previewStatusSecondary" class="hidden sm:inline font-dari-body text-amber-300/90 text-[11px]" dir="rtl">پیش‌نمایش زنده سایت</span>
       </div>
 
       <div class="flex items-center gap-1" dir="ltr">
@@ -221,7 +235,7 @@
 
     <!-- EXIT FULLSCREEN FLOATING BUTTON -->
     <button id="exitFullscreenBtn" type="button" onclick="toggleFullscreenPreview(event)" class="hidden fixed top-3 right-4 z-40 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-xl">
-      <i class="fa-solid fa-compress mr-1"></i>Vorschau-Leiste anzeigen
+      <i class="fa-solid fa-compress mr-1"></i><span id="exitFullscreenText">Vorschauleiste anzeigen</span>
     </button>
 
     <!-- PREVIEW FRAME WRAPPER -->
@@ -232,15 +246,12 @@
         <div class="flex flex-wrap items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
           <span id="topBarPrimaryLabel" class="font-stylish-de italic font-bold text-amber-300 text-sm">Afghanisches Restaurant in Deutschland</span>
-          <span class="text-amber-700">|</span>
-          <span id="topBarSecondaryLabel" class="font-dari-body font-bold text-amber-100" dir="rtl">رستورانت افغانی در آلمان</span>
           <span id="globalSyncBadge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-950/90 border border-amber-400/40 text-[10px] text-amber-300">
             <i class="fa-solid fa-earth-americas"></i>Global Sync
           </span>
         </div>
 
         <div class="flex items-center gap-1.5">
-          <!-- Language Switcher: German Primary (de), Dari Secondary (fa) -->
           <div class="inline-flex rounded-lg bg-stone-950 border border-amber-400/50 p-0.5 text-[11px] font-bold">
             <button id="langBtnDe" type="button" onclick="setLanguage('de', event)" class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 transition">
               Deutsch
@@ -279,10 +290,10 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="document.getElementById('coverFileInput').click()" class="px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/50 text-xs text-white font-semibold">
-              <i class="fa-solid fa-panorama mr-1 text-amber-300"></i>Cover Foto
+              <i class="fa-solid fa-panorama mr-1 text-amber-300"></i><span id="bannerCoverBtnText">Cover-Foto</span>
             </button>
             <button onclick="document.getElementById('profileFileInput').click()" class="px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/50 text-xs text-white font-semibold">
-              <i class="fa-solid fa-user-circle mr-1 text-amber-300"></i>Profil Foto
+              <i class="fa-solid fa-user-circle mr-1 text-amber-300"></i><span id="bannerProfileBtnText">Profilfoto</span>
             </button>
             <button onclick="restoreDefaultMedia()" class="px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/40 text-xs text-amber-200 font-semibold">
               <i class="fa-solid fa-rotate-left mr-1"></i><span id="restoreDefaultsBtnText">Standardbilder</span>
@@ -310,12 +321,12 @@
 
           <div class="relative z-10 flex items-center justify-between gap-2">
             <span class="px-2.5 py-1 rounded-lg bg-stone-950/80 border border-amber-400/45 text-[11px] text-amber-300 font-semibold">
-              <i class="fa-solid fa-mosque text-amber-400 mr-1"></i><span id="coverBadgeText">روضه مبارک مزار شریف • MAZAR 𓆩M𓆪 RESTAURANT</span>
+              <i class="fa-solid fa-mosque text-amber-400 mr-1"></i><span id="coverBadgeText">Blaue Moschee Masar-i-Scharif • MAZAR 𓆩M𓆪 RESTAURANT</span>
             </span>
 
             <div id="coverAdminActions" onclick="event.stopPropagation()" class="hidden items-center gap-1.5">
               <button onclick="document.getElementById('coverFileInput').click()" class="px-2.5 py-1 rounded-lg bg-stone-950/85 hover:bg-stone-900 border border-amber-400/60 text-[11px] text-amber-200 font-semibold">
-                <i class="fa-solid fa-camera mr-1"></i>Cover ändern
+                <i class="fa-solid fa-camera mr-1"></i><span id="coverChangeBtnText">Cover ändern</span>
               </button>
               <button onclick="removeHeroPhoto('cover')" class="px-2.5 py-1 rounded-lg bg-rose-950/85 hover:bg-rose-900 border border-rose-400/50 text-[11px] text-rose-200">
                 <i class="fa-solid fa-trash"></i>
@@ -340,19 +351,17 @@
                 </div>
               </div>
 
+              <!-- Bilingual Restaurant Brand Title (Slow Sequential Typing & Erasing Loop) -->
               <div class="space-y-1">
-                <h1 id="heroPrimaryTitle" class="font-royal-en text-xl sm:text-3xl font-black text-amber-300 leading-tight drop-shadow">
-                  MAZAR 𓆩M𓆪 RESTAURANT
-                </h1>
-                <h2 id="heroSecondaryTitle" class="font-title-fa text-2xl sm:text-3xl text-white leading-none" dir="rtl">
-                  رستورانت مزار 𓆩M𓆪
-                </h2>
+                <div class="min-h-[2.75rem] sm:min-h-[3.25rem] flex items-center justify-center sm:justify-start">
+                  <h1 id="heroAnimatedBrandTitle" class="text-2xl sm:text-3xl font-black text-amber-300 leading-tight drop-shadow transition-colors">
+                    <span id="heroAnimatedBrandText">MAZAR 𓆩M𓆪 RESTAURANT</span><span class="typewriter-caret" aria-hidden="true"></span>
+                  </h1>
+                </div>
+
                 <div class="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs">
-                  <span class="px-2.5 py-1 rounded-lg bg-stone-950/90 border border-amber-400/40 text-amber-200 font-semibold font-stylish-de italic text-sm">
+                  <span id="heroManagerBadge" class="px-2.5 py-1 rounded-lg bg-stone-950/90 border border-amber-400/40 text-amber-200 font-semibold font-stylish-de italic text-sm">
                     Leitung: <strong class="text-white not-italic">Elyas Karimi</strong>
-                  </span>
-                  <span class="px-2.5 py-1 rounded-lg bg-stone-950/85 border border-amber-400/40 text-amber-200 font-dari-body font-semibold" dir="rtl">
-                    مدیریت: <strong class="text-white">الیاس کریمی</strong>
                   </span>
                 </div>
               </div>
@@ -360,8 +369,7 @@
 
             <div onclick="event.stopPropagation()" class="w-full md:w-auto flex flex-row md:flex-col items-center md:items-end justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-stone-950/90 border border-amber-400/45 text-xs">
               <div class="text-start md:text-end">
-                <div id="heroHoursPrimary" class="text-amber-300 font-bold">Di – So: 14:00 – 20:00 Uhr</div>
-                <div id="heroHoursSecondary" class="text-amber-100/90 font-dari-body text-[11px]" dir="rtl">سه‌شنبه تا یکشنبه: ۱۴:۰۰ تا ۲۰:۰۰</div>
+                <div id="heroHoursPrimary" class="text-amber-300 font-bold">Di – So: 14:00 – 21:00 Uhr</div>
               </div>
               <a href="https://wa.me/491777391275" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold flex items-center gap-1.5 transition shrink-0" dir="ltr">
                 <i class="fa-brands fa-whatsapp text-sm"></i>
@@ -377,32 +385,29 @@
             <span id="clockTitlePrimary" class="font-bold text-amber-300 font-stylish-de italic text-sm">
               <i class="fa-regular fa-clock mr-1"></i>Live Weltzeit (24h)
             </span>
-            <span id="clockTitleSecondary" class="font-dari-body font-bold text-amber-100" dir="rtl">
-              ساعت و تاریخ آنلاین ۲۴ ساعته
-            </span>
           </div>
 
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-2" dir="ltr">
             <div class="rounded-lg px-2.5 py-2 text-center bg-stone-950/90 border border-amber-400/35">
-              <div class="text-[11px] font-bold text-amber-200">🇩🇪 Deutschland | آلمان</div>
+              <div id="clockLabelDe" class="text-[11px] font-bold text-amber-200">🇩🇪 Deutschland</div>
               <div id="clock-de" class="font-digital text-base sm:text-lg font-bold text-white my-0.5">00:00:00</div>
               <div id="date-de" class="text-[10px] text-stone-400">--.--.----</div>
             </div>
 
             <div class="rounded-lg px-2.5 py-2 text-center bg-stone-950/90 border border-amber-400/35">
-              <div class="text-[11px] font-bold text-amber-200">🇦🇫 Afghanistan | افغانستان</div>
+              <div id="clockLabelAf" class="text-[11px] font-bold text-amber-200">🇦🇫 Afghanistan</div>
               <div id="clock-af" class="font-digital text-base sm:text-lg font-bold text-amber-300 my-0.5">00:00:00</div>
               <div id="date-af" class="text-[10px] text-stone-400">--.--.----</div>
             </div>
 
             <div class="rounded-lg px-2.5 py-2 text-center bg-stone-950/90 border border-amber-400/35">
-              <div class="text-[11px] font-bold text-amber-200">🇹🇷 Türkei | ترکیه</div>
+              <div id="clockLabelTr" class="text-[11px] font-bold text-amber-200">🇹🇷 Türkei</div>
               <div id="clock-tr" class="font-digital text-base sm:text-lg font-bold text-amber-300 my-0.5">00:00:00</div>
               <div id="date-tr" class="text-[10px] text-stone-400">--.--.----</div>
             </div>
 
             <div class="rounded-lg px-2.5 py-2 text-center bg-stone-950/90 border border-amber-400/35">
-              <div class="text-[11px] font-bold text-amber-200">🇮🇷 Iran | ایران</div>
+              <div id="clockLabelIr" class="text-[11px] font-bold text-amber-200">🇮🇷 Iran</div>
               <div id="clock-ir" class="font-digital text-base sm:text-lg font-bold text-amber-200 my-0.5">00:00:00</div>
               <div id="date-ir" class="text-[10px] text-stone-400">--.--.----</div>
             </div>
@@ -417,24 +422,20 @@
             <h3 id="menuHeadingPrimary" class="font-royal-en text-lg sm:text-2xl font-bold text-amber-300 leading-snug">
               Speisekarte & Bestellung — Direkt per WhatsApp
             </h3>
-            <p id="menuHeadingSecondary" class="font-title-fa text-xl sm:text-2xl text-amber-100/90 mt-0.5" dir="rtl">
-              فهرست غذاهای افغانی و سفارش آنلاین در واتس‌اپ
-            </p>
           </div>
 
           <div class="px-3 py-1.5 rounded-xl bg-stone-950/90 border border-amber-400/40 text-[11px] text-amber-200" dir="ltr">
             <i class="fa-brands fa-whatsapp text-amber-400 mr-1"></i>
-            <span>Bestellung & Preis: +491777391275</span>
+            <span id="menuWhatsappHeader">+491777391275</span>
           </div>
         </div>
 
         <!-- ADMIN-ONLY ADD NEW DISH -->
         <div id="adminAddDishPanel" class="hidden rounded-xl p-3.5 bg-amber-950/45 border border-amber-400/60 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-amber-300">
-              <i class="fa-solid fa-plus-circle mr-1"></i>Neues Gericht hinzufügen (Deutsch & دری)
+            <span id="addDishPanelTitle" class="text-xs font-extrabold text-amber-300">
+              <i class="fa-solid fa-plus-circle mr-1"></i>Neues Gericht hinzufügen
             </span>
-            <span class="text-[11px] text-amber-100 font-dari-body" dir="rtl">افزودن غذای جدید</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -450,16 +451,16 @@
           <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
             <div class="flex items-center gap-2.5">
               <button type="button" onclick="document.getElementById('newDishFileInput').click()" class="px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/50 text-xs text-amber-200 font-semibold">
-                <i class="fa-solid fa-image mr-1"></i>Gerichtsfoto wählen
+                <i class="fa-solid fa-image mr-1"></i><span id="chooseDishPhotoBtnText">Gerichtsfoto wählen</span>
               </button>
               <div id="newDishPhotoPreviewWrap" class="hidden items-center gap-2">
                 <img id="newDishPhotoThumb" alt="Vorschau" class="w-10 h-10 rounded-lg object-cover border border-amber-400" />
-                <button type="button" onclick="clearPendingNewDishPhoto()" class="text-[11px] text-rose-300 hover:underline">Entfernen</button>
+                <button type="button" onclick="clearPendingNewDishPhoto()" class="text-[11px] text-rose-300 hover:underline"><span id="removeNewDishPhotoText">Entfernen</span></button>
               </div>
             </div>
 
             <button type="button" onclick="addDishFromAdmin()" class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
-              <i class="fa-solid fa-check mr-1"></i>Zur Liste hinzufügen
+              <i class="fa-solid fa-check mr-1"></i><span id="addToListBtnText">Zur Liste hinzufügen</span>
             </button>
           </div>
         </div>
@@ -467,20 +468,24 @@
         <!-- MENU DISH GRID -->
         <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
-        <!-- MULTI-DISH ORDER BASKET -->
-        <div id="orderBasketContainer" class="hidden mt-4 rounded-xl p-3.5 bg-stone-950/95 border border-amber-400/70">
-          <div class="flex items-center justify-between border-b border-amber-950 pb-2 mb-2.5">
-            <div class="text-xs">
-              <span id="basketTitlePrimary" class="font-bold text-amber-300 text-sm">Bestellliste</span>
-              <span class="text-stone-500 mx-1.5">|</span>
-              <span id="basketTitleSecondary" class="font-dari-body text-amber-100" dir="rtl">سبد سفارش انتخاب‌شده</span>
+        <!-- ORGANIZED MULTI-DISH ORDER BASKET -->
+        <div id="orderBasketContainer" class="hidden mt-4 rounded-xl p-4 bg-stone-950/95 border border-amber-400/70 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-950 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-300 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-bag-shopping"></i>
+              </span>
+              <div>
+                <div id="basketTitlePrimary" class="font-bold text-amber-300 text-sm">Bestellliste</div>
+                <div id="basketSummaryBadge" class="text-[11px] text-stone-300">0 Gerichte ausgewählt</div>
+              </div>
             </div>
-            <button onclick="clearBasket(event)" class="px-2.5 py-1 rounded-lg bg-rose-950 hover:bg-rose-800 border border-rose-500/40 text-[11px] text-rose-200">
+            <button onclick="clearBasket(event)" class="px-2.5 py-1 rounded-lg bg-rose-950 hover:bg-rose-800 border border-rose-500/40 text-[11px] text-rose-200 font-semibold">
               <i class="fa-solid fa-trash mr-1"></i><span id="clearBasketBtnText">Liste leeren</span>
             </button>
           </div>
 
-          <div id="basketItemsList" class="space-y-1.5 mb-3"></div>
+          <div id="basketItemsList" class="space-y-2"></div>
 
           <button onclick="sendFullBasketWhatsApp(event)" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-98">
             <i class="fa-brands fa-whatsapp text-lg"></i>
@@ -496,18 +501,13 @@
             <div>
               <div class="flex items-center justify-between text-xs font-bold text-amber-300 mb-1.5">
                 <span id="footerHoursTitlePrimary"><i class="fa-regular fa-clock mr-1"></i>Öffnungszeiten</span>
-                <span id="footerHoursTitleSecondary" class="font-dari-body text-amber-100" dir="rtl">اوقات کاری</span>
               </div>
-              <p class="text-xs text-amber-100 font-semibold">
-                Dienstag – Sonntag: <strong class="font-digital text-white">14:00 – 20:00 Uhr</strong>
-              </p>
-              <p class="font-dari-body text-[11px] text-amber-200/90 mt-1" dir="rtl">
-                سه‌شنبه الی یکشنبه: <strong class="text-amber-300">۱۴:۰۰ تا ۲۰:۰۰</strong>
+              <p id="footerHoursOpenText" class="text-xs text-amber-100 font-semibold">
+                Dienstag – Sonntag: <strong class="font-digital text-white">14:00 – 21:00 Uhr</strong>
               </p>
             </div>
-            <div class="mt-2 pt-1.5 border-t border-stone-800 text-[10px] text-stone-400 flex justify-between">
-              <span>Montag geschlossen</span>
-              <span dir="rtl">دوشنبه تعطیل</span>
+            <div id="footerHoursClosedText" class="mt-2 pt-1.5 border-t border-stone-800 text-[10px] text-stone-400">
+              Montag geschlossen
             </div>
           </div>
 
@@ -515,7 +515,6 @@
             <div>
               <div class="flex items-center justify-between text-xs font-bold text-amber-300 mb-1.5">
                 <span id="footerAddrTitlePrimary"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>Adresse in Deutschland</span>
-                <span id="footerAddrTitleSecondary" class="font-dari-body text-amber-100" dir="rtl">آدرس در آلمان</span>
               </div>
               <p class="font-stylish-de text-sm font-bold text-white" dir="ltr">Wickrather Straße 76</p>
               <p class="font-stylish-de text-sm font-bold text-amber-300" dir="ltr">41236 Mönchengladbach, Deutschland</p>
@@ -528,7 +527,6 @@
           <div class="rounded-xl p-3 bg-stone-950/90 border border-amber-400/40 flex flex-col justify-between space-y-1.5">
             <div class="flex items-center justify-between text-xs font-bold text-amber-300">
               <span id="footerContactTitlePrimary"><i class="fa-solid fa-share-nodes mr-1"></i>Kontakt & Kanäle</span>
-              <span id="footerContactTitleSecondary" class="font-dari-body text-amber-100" dir="rtl">ارتباط و صفحات ما</span>
             </div>
 
             <a href="https://wa.me/491777391275" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/40 text-xs text-white transition" dir="ltr">
@@ -548,8 +546,7 @@
         </div>
 
         <div class="mt-3 pt-2 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-1 text-[10px] text-stone-400">
-          <span class="font-stylish-de italic text-xs" dir="ltr">© 2026 MAZAR 𓆩M𓆪 RESTAURANT — Leitung: Elyas Karimi • Deutschland</span>
-          <span class="font-dari-body" dir="rtl">رستورانت مزار — مدیریت: الیاس کریمی</span>
+          <span id="footerCopyrightText" class="font-stylish-de italic text-xs" dir="ltr">© 2026 MAZAR 𓆩M𓆪 RESTAURANT — Leitung: Elyas Karimi • Deutschland</span>
         </div>
       </footer>
 
@@ -561,8 +558,8 @@
     <div onclick="event.stopPropagation()" class="w-full max-w-xl rounded-2xl bg-stone-950 border border-amber-400/70 p-4 shadow-2xl space-y-3">
       <div class="flex items-center justify-between border-b border-stone-800 pb-2">
         <div>
-          <h4 id="lightboxTitleDe" class="font-stylish-de italic font-bold text-xl text-amber-300 leading-tight"></h4>
-          <p id="lightboxTitleFa" class="font-title-fa text-xl text-amber-100 leading-none mt-0.5" dir="rtl"></p>
+          <h4 id="lightboxTitlePrimary" class="font-stylish-de italic font-bold text-xl text-amber-300 leading-tight"></h4>
+          <p id="lightboxTitleSecondary" class="text-sm text-amber-100/90 leading-snug mt-0.5"></p>
         </div>
         <button onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-stone-900 hover:bg-rose-900 text-white flex items-center justify-center text-xs">
           <i class="fa-solid fa-xmark"></i>
@@ -575,10 +572,10 @@
 
       <div id="lightboxAdminControls" class="hidden items-center justify-between gap-2 pt-1">
         <button onclick="triggerDishPhotoUploadFromLightbox()" class="flex-1 py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">
-          <i class="fa-solid fa-camera mr-1"></i>Foto ändern
+          <i class="fa-solid fa-camera mr-1"></i><span id="lightboxChangePhotoText">Foto ändern</span>
         </button>
         <button onclick="removeDishPhotoFromLightbox()" class="py-2 px-3 rounded-xl bg-rose-950 hover:bg-rose-800 border border-rose-500/50 text-rose-200 font-bold text-xs">
-          <i class="fa-solid fa-trash mr-1"></i>Standardbild
+          <i class="fa-solid fa-trash mr-1"></i><span id="lightboxResetPhotoText">Standardbild</span>
         </button>
       </div>
     </div>
@@ -597,28 +594,27 @@
           <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400 mx-auto flex items-center justify-center text-amber-300 text-lg mb-2">
             <i class="fa-solid fa-shield-halved"></i>
           </div>
-          <h3 class="font-bold text-base text-white">Manager-Login (Elyas Karimi)</h3>
-          <p class="font-dari-body text-xs text-amber-300 mt-0.5" dir="rtl">ورود مدیر سایت — الیاس کریمی</p>
+          <h3 id="adminLoginTitle" class="font-bold text-base text-white">Manager-Login (Elyas Karimi)</h3>
         </div>
 
         <form onsubmit="handleAdminLogin(event)" class="space-y-3">
           <div>
-            <label class="block text-xs text-amber-200 mb-1">Passwort / رمز عبور مدیر:</label>
+            <label id="adminPassLabel" class="block text-xs text-amber-200 mb-1">Passwort:</label>
             <input id="adminPasswordInput" type="password" required autocomplete="off" placeholder="••••••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-900 border border-amber-400/50 text-white text-sm focus:outline-none focus:border-amber-400" />
           </div>
 
           <div id="adminLoginError" class="hidden p-2 rounded-lg bg-rose-950 border border-rose-500 text-xs text-rose-200 text-center">
-            Falsches Passwort! / رمز عبور اشتباه است!
+            Falsches Passwort!
           </div>
 
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-xs hover:brightness-110">
-            Anmelden / ورود مدیر
+          <button id="adminLoginSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-xs hover:brightness-110">
+            Anmelden
           </button>
         </form>
 
         <div class="mt-3 pt-2.5 border-t border-stone-800 text-center">
-          <button onclick="showPasswordResetView()" class="text-[11px] text-amber-300 hover:text-yellow-200 underline">
-            Passwort ändern / تغییر رمز عبور مدیر
+          <button id="openResetViewBtn" onclick="showPasswordResetView()" class="text-[11px] text-amber-300 hover:text-yellow-200 underline">
+            Passwort ändern
           </button>
         </div>
       </div>
@@ -626,27 +622,26 @@
       <!-- Password Reset View -->
       <div id="adminResetView" class="hidden">
         <div class="text-center mb-3">
-          <h3 class="font-bold text-base text-amber-300">Neues Manager-Passwort</h3>
-          <p class="font-dari-body text-xs text-white" dir="rtl">تنظیم رمز عبور جدید مدیر</p>
+          <h3 id="resetViewTitle" class="font-bold text-base text-amber-300">Neues Manager-Passwort</h3>
         </div>
 
         <form onsubmit="handleSetNewPassword(event)" class="space-y-3">
           <div>
-            <label class="block text-xs text-stone-300 mb-1">Sicherheitscode / کد امنیتی:</label>
+            <label id="recoveryCodeLabel" class="block text-xs text-stone-300 mb-1">Sicherheitscode:</label>
             <input id="masterRecoveryInput" type="password" required autocomplete="off" placeholder="••••••••••••" class="w-full px-3 py-2 rounded-xl bg-stone-900 border border-amber-400/40 text-white text-xs" />
           </div>
           <div>
-            <label class="block text-xs text-stone-300 mb-1">Neues Passwort / رمز جدید:</label>
+            <label id="newPassLabel" class="block text-xs text-stone-300 mb-1">Neues Passwort:</label>
             <input id="newAdminPasswordInput" type="password" required minlength="6" autocomplete="off" placeholder="Min. 6 Zeichen" class="w-full px-3 py-2 rounded-xl bg-stone-900 border border-amber-400/40 text-white text-xs" />
           </div>
 
           <div id="resetFeedback" class="hidden p-2 rounded-lg text-xs text-center"></div>
 
           <div class="flex gap-2">
-            <button type="button" onclick="showLoginView()" class="w-1/3 py-2 rounded-xl bg-stone-800 text-stone-200 text-xs">
+            <button id="resetBackBtn" type="button" onclick="showLoginView()" class="w-1/3 py-2 rounded-xl bg-stone-800 text-stone-200 text-xs">
               Zurück
             </button>
-            <button type="submit" class="w-2/3 py-2 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">
+            <button id="resetSaveBtn" type="submit" class="w-2/3 py-2 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">
               Speichern
             </button>
           </div>
@@ -657,43 +652,43 @@
       <div id="adminDashboardView" class="hidden space-y-4">
         <div class="flex items-center justify-between border-b border-stone-800 pb-2.5">
           <div>
-            <h3 class="text-sm font-extrabold text-amber-400">Manager-Steuerung — Elyas Karimi</h3>
-            <p class="text-[11px] text-amber-200">Fotos, Gerichte & Veröffentlichung</p>
+            <h3 id="dashTitle" class="text-sm font-extrabold text-amber-400">Manager-Steuerung — Elyas Karimi</h3>
+            <p id="dashSubtitle" class="text-[11px] text-amber-200">Fotos, Gerichte & Veröffentlichung</p>
           </div>
           <button onclick="logoutAdmin()" class="px-2.5 py-1 rounded-lg bg-rose-900/70 hover:bg-rose-800 text-[11px] text-white">
-            Logout
+            <span id="dashLogoutText">Logout</span>
           </button>
         </div>
 
         <div class="p-3 rounded-xl bg-stone-900 border border-amber-400/40 space-y-2">
-          <div class="text-xs font-bold text-amber-300">Cover, Profil & Veröffentlichung</div>
+          <div id="dashCoverSectionTitle" class="text-xs font-bold text-amber-300">Cover, Profil & Veröffentlichung</div>
           <div class="grid grid-cols-2 gap-2">
             <button onclick="closeAdminModal(); document.getElementById('coverFileInput').click();" class="py-2 px-2.5 rounded-lg bg-stone-950 hover:bg-stone-800 border border-amber-400/40 text-xs text-white font-semibold">
-              <i class="fa-solid fa-panorama mr-1 text-amber-300"></i>Cover ändern
+              <i class="fa-solid fa-panorama mr-1 text-amber-300"></i><span id="dashChangeCoverText">Cover ändern</span>
             </button>
             <button onclick="closeAdminModal(); document.getElementById('profileFileInput').click();" class="py-2 px-2.5 rounded-lg bg-stone-950 hover:bg-stone-800 border border-amber-400/40 text-xs text-white font-semibold">
-              <i class="fa-solid fa-user-circle mr-1 text-amber-300"></i>Profil ändern
+              <i class="fa-solid fa-user-circle mr-1 text-amber-300"></i><span id="dashChangeProfileText">Profil ändern</span>
             </button>
           </div>
           <button onclick="restoreDefaultMedia()" class="w-full py-2 rounded-lg bg-stone-950 hover:bg-stone-800 border border-amber-400/35 text-xs text-amber-200 font-semibold">
-            <i class="fa-solid fa-rotate-left mr-1"></i>Standardbilder wiederherstellen
+            <i class="fa-solid fa-rotate-left mr-1"></i><span id="dashRestoreDefaultsText">Standardbilder wiederherstellen</span>
           </button>
           <button onclick="saveAllChangesExplicitly(true)" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-extrabold text-xs">
-            <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Veröffentlichen (Für alle Geräte)
+            <i class="fa-solid fa-cloud-arrow-up mr-1"></i><span id="dashPublishText">Veröffentlichen</span>
           </button>
         </div>
 
         <div class="p-3 rounded-xl bg-stone-900 border border-amber-400/35">
-          <div class="text-xs font-bold text-amber-300 mb-2">Gerichtsfotos & Verwaltung</div>
+          <div id="dashMenuSectionTitle" class="text-xs font-bold text-amber-300 mb-2">Gerichtsfotos & Verwaltung</div>
           <div id="adminMenuList" class="max-h-44 overflow-y-auto space-y-1.5 pr-1"></div>
         </div>
 
         <div class="p-3 rounded-xl bg-stone-900 border border-amber-400/35 space-y-2">
-          <div class="text-xs font-bold text-amber-300">Manager-Passwort ändern</div>
+          <div id="dashPassSectionTitle" class="text-xs font-bold text-amber-300">Manager-Passwort ändern</div>
           <div class="flex gap-1.5">
             <input id="dashNewPassInput" type="password" placeholder="Neues Passwort" class="w-2/3 px-2.5 py-1.5 rounded-lg bg-stone-950 border border-stone-700 text-white text-xs" />
             <button onclick="adminChangePasswordDirect()" class="w-1/3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-xs">
-              Speichern
+              <span id="dashSavePassText">Speichern</span>
             </button>
           </div>
           <p id="dashPassMsg" class="hidden text-[11px] text-amber-300"></p>
@@ -706,14 +701,11 @@
   <div id="iosInstallModal" onclick="closeIosInstallModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
     <div onclick="event.stopPropagation()" class="w-full max-w-sm rounded-2xl bg-stone-950 border border-amber-400/70 p-4 shadow-2xl space-y-3 text-xs">
       <div class="flex items-center justify-between border-b border-stone-800 pb-2">
-        <span class="font-bold text-amber-300">App auf iPhone / iPad installieren</span>
+        <span id="iosModalTitle" class="font-bold text-amber-300">App auf iPhone / iPad installieren</span>
         <button onclick="closeIosInstallModal()" class="text-stone-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <p class="text-amber-100 leading-relaxed">
+      <p id="iosModalBody" class="text-amber-100 leading-relaxed">
         Tippen Sie in Safari auf das <strong>Teilen-Symbol</strong> und wählen Sie <strong>„Zum Home-Bildschirm“</strong>, um MAZAR RESTAURANT als App zu speichern.
-      </p>
-      <p class="font-dari-body text-[11px] text-amber-200/90 leading-relaxed" dir="rtl">
-        در مرورگر Safari دکمه Share را بزنید و گزینه Add to Home Screen را انتخاب کنید.
       </p>
       <button onclick="closeIosInstallModal()" class="w-full py-2 rounded-lg bg-amber-400 text-slate-950 font-extrabold">OK</button>
     </div>
@@ -722,14 +714,30 @@
   <!-- Toast Notification -->
   <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-xs px-3.5 py-2.5 rounded-xl bg-stone-950/95 border border-amber-400 text-white shadow-xl backdrop-blur-md">
     <p id="toastTextPrimary" class="text-xs font-bold text-amber-300"></p>
-    <p id="toastTextSecondary" class="text-[11px] text-amber-100 mt-0.5"></p>
   </div>
 
   <script>
     /* =========================================================================
-       0. GLOBAL DATABASE ENDPOINT FOR ALL VISITORS & INSTALLED APPS
+       0. SAFE STORAGE & GLOBAL DATABASE ENDPOINT
        ========================================================================= */
     const GLOBAL_SYNC_URL = '';
+    const memoryStorage = {};
+
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+      }
+    }
+
+    function safeSetStorage(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {
+        memoryStorage[key] = String(val);
+      }
+    }
 
     /* =========================================================================
        1. LIVE PREVIEW VIEWPORT CONTROLS
@@ -746,9 +754,9 @@
       frame.classList.add(`mode-${currentPreviewMode}`);
 
       const modes = {
-        desktop: { btn: 'vpDesktopBtn', label: 'Desktop (100%)' },
-        tablet: { btn: 'vpTabletBtn', label: 'Tablet (768px)' },
-        mobile: { btn: 'vpMobileBtn', label: 'Mobil (412px)' }
+        desktop: { btn: 'vpDesktopBtn', label: currentLang === 'fa' ? 'دسکتاپ (۱۰۰٪)' : 'Desktop (100%)' },
+        tablet: { btn: 'vpTabletBtn', label: currentLang === 'fa' ? 'تبلت (۷۶۸px)' : 'Tablet (768px)' },
+        mobile: { btn: 'vpMobileBtn', label: currentLang === 'fa' ? 'موبایل (۴۱۲px)' : 'Mobil (412px)' }
       };
 
       Object.keys(modes).forEach((key) => {
@@ -775,98 +783,168 @@
 
       if (exitBtn) exitBtn.classList.toggle('hidden', !isFull);
       if (icon) icon.className = isFull ? 'fa-solid fa-compress' : 'fa-solid fa-up-right-and-down-left-from-center';
-      if (text) text.textContent = isFull ? 'Beenden' : 'Vollbild';
+      if (text) text.textContent = isFull
+        ? (currentLang === 'fa' ? 'خروج' : 'Beenden')
+        : (currentLang === 'fa' ? 'تمام‌صفحه' : 'Vollbild');
     }
 
     /* =========================================================================
-       2. LANGUAGE STATE: GERMAN PRIMARY ('de'), DARI SECONDARY ('fa')
+       2. LANGUAGE STATE: GERMAN ('de') OR DARI ('fa')
        ========================================================================= */
     let currentLang = 'de';
 
     const UI_TEXT = {
       de: {
+        previewBadge: 'Live-Vorschau',
+        exitFullscreen: 'Vorschauleiste anzeigen',
         topPrimary: 'Afghanisches Restaurant in Deutschland',
-        topSecondary: 'رستورانت افغانی در آلمان',
         installBtn: 'App installieren',
         soundBtn: 'Ton',
         adminBtn: 'Admin',
         adminBannerBadge: 'Manager-Bearbeitung aktiv',
         adminBannerHint: 'Änderungen vornehmen und auf „Veröffentlichen“ klicken.',
+        bannerCoverBtn: 'Cover-Foto',
+        bannerProfileBtn: 'Profilfoto',
         restoreDefaults: 'Standardbilder',
         publishBtn: 'Veröffentlichen',
         logoutBtn: 'Logout',
-        coverBadge: 'روضه مبارک مزار شریف • MAZAR 𓆩M𓆪 RESTAURANT',
-        heroPrimaryTitle: 'MAZAR 𓆩M𓆪 RESTAURANT',
-        heroSecondaryTitle: 'رستورانت مزار 𓆩M𓆪',
-        heroHoursPrimary: 'Di – So: 14:00 – 20:00 Uhr',
-        heroHoursSecondary: 'سه‌شنبه تا یکشنبه: ۱۴:۰۰ تا ۲۰:۰۰',
+        coverBadge: 'Blaue Moschee Masar-i-Scharif • MAZAR 𓆩M𓆪 RESTAURANT',
+        coverChangeBtn: 'Cover ändern',
+        heroManagerBadge: 'Leitung: <strong class="text-white not-italic">Elyas Karimi</strong>',
+        heroHoursPrimary: 'Di – So: 14:00 – 21:00 Uhr',
         clockTitlePrimary: 'Live Weltzeit (24h)',
-        clockTitleSecondary: 'ساعت و تاریخ آنلاین ۲۴ ساعته',
+        clockDe: '🇩🇪 Deutschland',
+        clockAf: '🇦🇫 Afghanistan',
+        clockTr: '🇹🇷 Türkei',
+        clockIr: '🇮🇷 Iran',
         menuHeadingPrimary: 'Speisekarte & Bestellung — Direkt per WhatsApp',
-        menuHeadingSecondary: 'فهرست غذاهای افغانی و سفارش آنلاین در واتس‌اپ',
+        addDishPanelTitle: 'Neues Gericht hinzufügen',
+        chooseDishPhotoBtn: 'Gerichtsfoto wählen',
+        removeNewDishPhoto: 'Entfernen',
+        addToListBtn: 'Zur Liste hinzufügen',
         orderBadge: 'Bestellen',
-        foodQtyLabel: 'Anzahl Gericht',
-        naanQtyLabel: 'Naan-Brot',
-        drinkLabel: 'Alkoholfreies Getränk',
+        step1Label: '1. Anzahl der Gerichte',
+        step2Label: '2. Alkoholfreies Getränk',
+        step3Label: '3. Sonderwunsch / Notiz (optional)',
+        noDrinkOption: 'Ohne Getränk',
+        noDrinkShortBtn: 'Ohne Getränk',
+        notePlaceholder: 'z. B. extra scharf oder ohne Zwiebeln...',
         addToBasketBtn: '+ In den Warenkorb',
         orderSingleBtn: 'Per WhatsApp bestellen',
         basketTitlePrimary: 'Bestellliste',
-        basketTitleSecondary: 'سبد سفارش انتخاب‌شده',
+        basketSummary: (dishCount, drinkCount) => `${dishCount} Gericht(e) • ${drinkCount} Getränk(e)`,
         clearBasketBtn: 'Liste leeren',
         sendBasketBtn: 'Bestellung & Preisanfrage per WhatsApp senden',
-        footerHoursPrimary: 'Öffnungszeiten',
-        footerHoursSecondary: 'اوقات کاری',
-        footerAddrPrimary: 'Adresse in Deutschland',
-        footerAddrSecondary: 'آدرس در آلمان',
+        footerHoursTitlePrimary: 'Öffnungszeiten',
+        footerHoursOpen: 'Dienstag – Sonntag: <strong class="font-digital text-white">14:00 – 21:00 Uhr</strong>',
+        footerHoursClosed: 'Montag geschlossen',
+        footerAddrTitlePrimary: 'Adresse in Deutschland',
         mapsBtn: 'Auf Google Maps öffnen',
-        footerContactPrimary: 'Kontakt & Kanäle',
-        footerContactSecondary: 'ارتباط و صفحات ما',
+        footerContactTitlePrimary: 'Kontakt & Kanäle',
+        footerCopyright: '© 2026 MAZAR 𓆩M𓆪 RESTAURANT — Leitung: Elyas Karimi • Deutschland',
+        lightboxChangePhoto: 'Foto ändern',
+        lightboxResetPhoto: 'Standardbild',
+        adminLoginTitle: 'Manager-Login (Elyas Karimi)',
+        adminPassLabel: 'Passwort:',
+        adminLoginError: 'Falsches Passwort!',
+        adminLoginSubmit: 'Anmelden',
+        openResetView: 'Passwort ändern',
+        resetViewTitle: 'Neues Manager-Passwort',
+        recoveryCodeLabel: 'Sicherheitscode:',
+        newPassLabel: 'Neues Passwort:',
+        resetBackBtn: 'Zurück',
+        resetSaveBtn: 'Speichern',
+        dashTitle: 'Manager-Steuerung — Elyas Karimi',
+        dashSubtitle: 'Fotos, Gerichte & Veröffentlichung',
+        dashLogoutText: 'Logout',
+        dashCoverSectionTitle: 'Cover, Profil & Veröffentlichung',
+        dashChangeCoverText: 'Cover ändern',
+        dashChangeProfileText: 'Profil ändern',
+        dashRestoreDefaultsText: 'Standardbilder wiederherstellen',
+        dashPublishText: 'Veröffentlichen',
+        dashMenuSectionTitle: 'Gerichtsfotos & Verwaltung',
+        dashPassSectionTitle: 'Manager-Passwort ändern',
+        dashSavePassText: 'Speichern',
+        iosModalTitle: 'App auf iPhone / iPad installieren',
+        iosModalBody: 'Tippen Sie in Safari auf das <strong>Teilen-Symbol</strong> und wählen Sie <strong>„Zum Home-Bildschirm“</strong>, um MAZAR RESTAURANT als App zu speichern.',
         addedToastPrimary: (name) => `„${name}“ zur Bestellliste hinzugefügt.`,
-        addedToastSecondary: (name) => `«${name}» به سبد سفارش اضافه شد.`,
-        installToastPrimary: 'Bitte im Browser-Menü „App installieren“ oder „Zum Startbildschirm“ wählen.',
-        installToastSecondary: 'از منوی مرورگر گزینه Install App یا Add to Home Screen را بزنید.'
+        installToastPrimary: 'Bitte im Browser-Menü „App installieren“ oder „Zum Startbildschirm“ wählen.'
       },
       fa: {
+        previewBadge: 'پیش‌نمایش زنده',
+        exitFullscreen: 'نمایش نوار ابزار',
         topPrimary: 'رستورانت افغانی در آلمان',
-        topSecondary: 'Afghanisches Restaurant in Deutschland',
         installBtn: 'نصب اپ',
         soundBtn: 'صدا',
         adminBtn: 'مدیر',
         adminBannerBadge: 'حالت ویرایش مدیر فعال است',
         adminBannerHint: 'تغییرات را انجام دهید و دکمه «ثبت نهایی عمومی» را بزنید.',
+        bannerCoverBtn: 'عکس کاور',
+        bannerProfileBtn: 'عکس پروفایل',
         restoreDefaults: 'عکس‌های پیش‌فرض',
         publishBtn: 'ثبت نهایی عمومی',
         logoutBtn: 'خروج',
         coverBadge: 'روضه مبارک مزار شریف • رستورانت مزار 𓆩M𓆪',
-        heroPrimaryTitle: 'رستورانت مزار 𓆩M𓆪',
-        heroSecondaryTitle: 'MAZAR 𓆩M𓆪 RESTAURANT',
-        heroHoursPrimary: 'سه‌شنبه تا یکشنبه: ۱۴:۰۰ تا ۲۰:۰۰',
-        heroHoursSecondary: 'Di – So: 14:00 – 20:00 Uhr',
+        coverChangeBtn: 'تغییر کاور',
+        heroManagerBadge: 'مدیریت: <strong class="text-white">الیاس کریمی</strong>',
+        heroHoursPrimary: 'سه‌شنبه الی یکشنبه: ۱۴:۰۰ تا ۲۱:۰۰',
         clockTitlePrimary: 'ساعت و تاریخ آنلاین ۲۴ ساعته',
-        clockTitleSecondary: 'Live Weltzeit (24h)',
+        clockDe: '🇩🇪 آلمان',
+        clockAf: '🇦🇫 افغانستان',
+        clockTr: '🇹🇷 ترکیه',
+        clockIr: '🇮🇷 ایران',
         menuHeadingPrimary: 'فهرست غذاهای افغانی و سفارش آنلاین در واتس‌اپ',
-        menuHeadingSecondary: 'Speisekarte & Bestellung — Direkt per WhatsApp',
+        addDishPanelTitle: 'افزودن غذای جدید',
+        chooseDishPhotoBtn: 'انتخاب عکس غذا',
+        removeNewDishPhoto: 'حذف',
+        addToListBtn: 'افزودن به لیست',
         orderBadge: 'سفارش',
-        foodQtyLabel: 'تعداد غذا',
-        naanQtyLabel: 'نان خشک',
-        drinkLabel: 'نوشیدنی غیرالکولی',
+        step1Label: '۱. تعداد غذا',
+        step2Label: '۲. نوشیدنی غیرالکولی',
+        step3Label: '۳. توضیحات یا سفارش ویژه (اختیاری)',
+        noDrinkOption: 'بدون نوشیدنی',
+        noDrinkShortBtn: 'بدون نوشیدنی',
+        notePlaceholder: 'مثال: کمی تند یا بدون پیاز...',
         addToBasketBtn: '+ افزودن به سبد',
         orderSingleBtn: 'سفارش در واتس‌اپ',
         basketTitlePrimary: 'سبد سفارش انتخاب‌شده',
-        basketTitleSecondary: 'Bestellliste',
+        basketSummary: (dishCount, drinkCount) => `${dishCount} غذا • ${drinkCount} نوشیدنی`,
         clearBasketBtn: 'پاک کردن لیست',
         sendBasketBtn: 'ارسال سفارش و استعلام قیمت در واتس‌اپ',
-        footerHoursPrimary: 'اوقات کاری',
-        footerHoursSecondary: 'Öffnungszeiten',
-        footerAddrPrimary: 'آدرس در آلمان',
-        footerAddrSecondary: 'Adresse in Deutschland',
+        footerHoursTitlePrimary: 'اوقات کاری',
+        footerHoursOpen: 'سه‌شنبه الی یکشنبه: <strong class="font-digital text-white">۱۴:۰۰ تا ۲۱:۰۰</strong>',
+        footerHoursClosed: 'دوشنبه تعطیل',
+        footerAddrTitlePrimary: 'آدرس در آلمان',
         mapsBtn: 'مشاهده در گوگل‌مپ',
-        footerContactPrimary: 'ارتباط و صفحات ما',
-        footerContactSecondary: 'Kontakt & Kanäle',
+        footerContactTitlePrimary: 'ارتباط و صفحات ما',
+        footerCopyright: '© 2026 رستورانت مزار 𓆩M𓆪 — مدیریت: الیاس کریمی • آلمان',
+        lightboxChangePhoto: 'تغییر عکس',
+        lightboxResetPhoto: 'عکس پیش‌فرض',
+        adminLoginTitle: 'ورود مدیر سایت (الیاس کریمی)',
+        adminPassLabel: 'رمز عبور:',
+        adminLoginError: 'رمز عبور اشتباه است!',
+        adminLoginSubmit: 'ورود مدیر',
+        openResetView: 'تغییر رمز عبور مدیر',
+        resetViewTitle: 'تنظیم رمز عبور جدید مدیر',
+        recoveryCodeLabel: 'کد امنیتی:',
+        newPassLabel: 'رمز جدید:',
+        resetBackBtn: 'بازگشت',
+        resetSaveBtn: 'ذخیره',
+        dashTitle: 'کنترل مدیر — الیاس کریمی',
+        dashSubtitle: 'عکس‌ها، غذاها و انتشار عمومی',
+        dashLogoutText: 'خروج',
+        dashCoverSectionTitle: 'کاور، پروفایل و انتشار',
+        dashChangeCoverText: 'تغییر کاور',
+        dashChangeProfileText: 'تغییر پروفایل',
+        dashRestoreDefaultsText: 'بازگردانی عکس‌های پیش‌فرض',
+        dashPublishText: 'ثبت نهایی عمومی',
+        dashMenuSectionTitle: 'عکس غذاها و مدیریت منو',
+        dashPassSectionTitle: 'تغییر رمز عبور مدیر',
+        dashSavePassText: 'ذخیره',
+        iosModalTitle: 'نصب اپ در آیفون / آیپد',
+        iosModalBody: 'در مرورگر Safari دکمه <strong>Share</strong> را بزنید و گزینه <strong>Add to Home Screen</strong> را انتخاب کنید.',
         addedToastPrimary: (name) => `«${name}» به سبد سفارش اضافه شد.`,
-        addedToastSecondary: (name) => `„${name}“ zur Bestellliste hinzugefügt.`,
-        installToastPrimary: 'از منوی مرورگر گزینه Install App یا Add to Home Screen را بزنید.',
-        installToastSecondary: 'Bitte im Browser-Menü „App installieren“ wählen.'
+        installToastPrimary: 'از منوی مرورگر گزینه Install App یا Add to Home Screen را بزنید.'
       }
     };
 
@@ -880,45 +958,145 @@
       if (currentLang === 'de') {
         btnDe.className = 'px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 transition';
         btnFa.className = 'px-2 py-0.5 rounded-md text-amber-200 hover:text-white font-dari-body transition';
+        document.body.classList.remove('font-dari-body');
       } else {
         btnFa.className = 'px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-dari-body transition';
         btnDe.className = 'px-2 py-0.5 rounded-md text-amber-200 hover:text-white transition';
+        document.body.classList.add('font-dari-body');
       }
 
       const t = UI_TEXT[currentLang];
+      document.getElementById('previewBadgeText').textContent = t.previewBadge;
+      document.getElementById('exitFullscreenText').textContent = t.exitFullscreen;
       document.getElementById('topBarPrimaryLabel').textContent = t.topPrimary;
-      document.getElementById('topBarSecondaryLabel').textContent = t.topSecondary;
       document.getElementById('installBtnText').textContent = t.installBtn;
       document.getElementById('soundBtnText').textContent = t.soundBtn;
       document.getElementById('adminBtnText').textContent = t.adminBtn;
       document.getElementById('adminBannerBadge').textContent = t.adminBannerBadge;
       document.getElementById('adminBannerHint').textContent = t.adminBannerHint;
+      document.getElementById('bannerCoverBtnText').textContent = t.bannerCoverBtn;
+      document.getElementById('bannerProfileBtnText').textContent = t.bannerProfileBtn;
       document.getElementById('restoreDefaultsBtnText').textContent = t.restoreDefaults;
       document.getElementById('publishBtnText').textContent = t.publishBtn;
       document.getElementById('logoutBtnText').textContent = t.logoutBtn;
       document.getElementById('coverBadgeText').textContent = t.coverBadge;
-      document.getElementById('heroPrimaryTitle').textContent = t.heroPrimaryTitle;
-      document.getElementById('heroSecondaryTitle').textContent = t.heroSecondaryTitle;
+      document.getElementById('coverChangeBtnText').textContent = t.coverChangeBtn;
+      document.getElementById('heroManagerBadge').innerHTML = t.heroManagerBadge;
       document.getElementById('heroHoursPrimary').textContent = t.heroHoursPrimary;
-      document.getElementById('heroHoursSecondary').textContent = t.heroHoursSecondary;
       document.getElementById('clockTitlePrimary').innerHTML = `<i class="fa-regular fa-clock mr-1"></i>${t.clockTitlePrimary}`;
-      document.getElementById('clockTitleSecondary').textContent = t.clockTitleSecondary;
+      document.getElementById('clockLabelDe').textContent = t.clockDe;
+      document.getElementById('clockLabelAf').textContent = t.clockAf;
+      document.getElementById('clockLabelTr').textContent = t.clockTr;
+      document.getElementById('clockLabelIr').textContent = t.clockIr;
       document.getElementById('menuHeadingPrimary').textContent = t.menuHeadingPrimary;
-      document.getElementById('menuHeadingSecondary').textContent = t.menuHeadingSecondary;
+      document.getElementById('addDishPanelTitle').innerHTML = `<i class="fa-solid fa-plus-circle mr-1"></i>${t.addDishPanelTitle}`;
+      document.getElementById('chooseDishPhotoBtnText').textContent = t.chooseDishPhotoBtn;
+      document.getElementById('removeNewDishPhotoText').textContent = t.removeNewDishPhoto;
+      document.getElementById('addToListBtnText').textContent = t.addToListBtn;
       document.getElementById('basketTitlePrimary').textContent = t.basketTitlePrimary;
-      document.getElementById('basketTitleSecondary').textContent = t.basketTitleSecondary;
       document.getElementById('clearBasketBtnText').textContent = t.clearBasketBtn;
       document.getElementById('sendBasketBtnText').textContent = t.sendBasketBtn;
-      document.getElementById('footerHoursTitlePrimary').innerHTML = `<i class="fa-regular fa-clock mr-1"></i>${t.footerHoursPrimary}`;
-      document.getElementById('footerHoursTitleSecondary').textContent = t.footerHoursSecondary;
-      document.getElementById('footerAddrTitlePrimary').innerHTML = `<i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${t.footerAddrPrimary}`;
-      document.getElementById('footerAddrTitleSecondary').textContent = t.footerAddrSecondary;
+      document.getElementById('footerHoursTitlePrimary').innerHTML = `<i class="fa-regular fa-clock mr-1"></i>${t.footerHoursTitlePrimary}`;
+      document.getElementById('footerHoursOpenText').innerHTML = t.footerHoursOpen;
+      document.getElementById('footerHoursClosedText').textContent = t.footerHoursClosed;
+      document.getElementById('footerAddrTitlePrimary').innerHTML = `<i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${t.footerAddrTitlePrimary}`;
       document.getElementById('mapsBtnText').textContent = t.mapsBtn;
-      document.getElementById('footerContactTitlePrimary').innerHTML = `<i class="fa-solid fa-share-nodes mr-1"></i>${t.footerContactPrimary}`;
-      document.getElementById('footerContactTitleSecondary').textContent = t.footerContactSecondary;
+      document.getElementById('footerContactTitlePrimary').innerHTML = `<i class="fa-solid fa-share-nodes mr-1"></i>${t.footerContactTitlePrimary}`;
+      document.getElementById('footerCopyrightText').textContent = t.footerCopyright;
+      document.getElementById('lightboxChangePhotoText').textContent = t.lightboxChangePhoto;
+      document.getElementById('lightboxResetPhotoText').textContent = t.lightboxResetPhoto;
+      document.getElementById('adminLoginTitle').textContent = t.adminLoginTitle;
+      document.getElementById('adminPassLabel').textContent = t.adminPassLabel;
+      document.getElementById('adminLoginError').textContent = t.adminLoginError;
+      document.getElementById('adminLoginSubmitBtn').textContent = t.adminLoginSubmit;
+      document.getElementById('openResetViewBtn').textContent = t.openResetView;
+      document.getElementById('resetViewTitle').textContent = t.resetViewTitle;
+      document.getElementById('recoveryCodeLabel').textContent = t.recoveryCodeLabel;
+      document.getElementById('newPassLabel').textContent = t.newPassLabel;
+      document.getElementById('resetBackBtn').textContent = t.resetBackBtn;
+      document.getElementById('resetSaveBtn').textContent = t.resetSaveBtn;
+      document.getElementById('dashTitle').textContent = t.dashTitle;
+      document.getElementById('dashSubtitle').textContent = t.dashSubtitle;
+      document.getElementById('dashLogoutText').textContent = t.dashLogoutText;
+      document.getElementById('dashCoverSectionTitle').textContent = t.dashCoverSectionTitle;
+      document.getElementById('dashChangeCoverText').textContent = t.dashChangeCoverText;
+      document.getElementById('dashChangeProfileText').textContent = t.dashChangeProfileText;
+      document.getElementById('dashRestoreDefaultsText').textContent = t.dashRestoreDefaultsText;
+      document.getElementById('dashPublishText').textContent = t.dashPublishText;
+      document.getElementById('dashMenuSectionTitle').textContent = t.dashMenuSectionTitle;
+      document.getElementById('dashPassSectionTitle').textContent = t.dashPassSectionTitle;
+      document.getElementById('dashSavePassText').textContent = t.dashSavePassText;
+      document.getElementById('iosModalTitle').textContent = t.iosModalTitle;
+      document.getElementById('iosModalBody').innerHTML = t.iosModalBody;
 
+      setPreviewMode(currentPreviewMode);
+      renderBrandTypewriterFrame();
       renderMenu();
       renderBasket();
+    }
+
+    /* =========================================================================
+       2B. SLOW SEQUENTIAL ENGLISH <-> PERSIAN BRAND NAME TYPEWRITER LOOP
+       ========================================================================= */
+    const BRAND_SEQUENCES = [
+      { lang: 'en', text: 'MAZAR 𓆩M𓆪 RESTAURANT', dir: 'ltr', cls: 'font-royal-en' },
+      { lang: 'fa', text: 'رستورانت مزار 𓆩M𓆪', dir: 'rtl', cls: 'font-title-fa' }
+    ];
+
+    let brandSeqIndex = 0;
+    let brandCharCount = BRAND_SEQUENCES[0].text.length;
+    let brandPhase = 'hold'; // 'typing' | 'hold' | 'erasing' | 'pause'
+    let brandTimer = null;
+
+    function renderBrandTypewriterFrame() {
+      const titleEl = document.getElementById('heroAnimatedBrandTitle');
+      const textEl = document.getElementById('heroAnimatedBrandText');
+      if (!titleEl || !textEl) return;
+
+      const seq = BRAND_SEQUENCES[brandSeqIndex];
+      const chars = Array.from(seq.text);
+      const visibleText = chars.slice(0, Math.max(0, Math.min(brandCharCount, chars.length))).join('');
+
+      titleEl.setAttribute('dir', seq.dir);
+      titleEl.className = `${seq.cls} text-2xl sm:text-3xl font-black text-amber-300 leading-tight drop-shadow transition-colors`;
+      textEl.textContent = visibleText;
+    }
+
+    function stepBrandTypewriter() {
+      const seq = BRAND_SEQUENCES[brandSeqIndex];
+      const totalChars = Array.from(seq.text).length;
+      let delay = 140;
+
+      if (brandPhase === 'typing') {
+        if (brandCharCount < totalChars) {
+          brandCharCount += 1;
+          renderBrandTypewriterFrame();
+          delay = seq.lang === 'fa' ? 145 : 125;
+        } else {
+          brandPhase = 'hold';
+          delay = 1900;
+        }
+      } else if (brandPhase === 'hold') {
+        brandPhase = 'erasing';
+        delay = 140;
+      } else if (brandPhase === 'erasing') {
+        if (brandCharCount > 0) {
+          brandCharCount -= 1;
+          renderBrandTypewriterFrame();
+          delay = seq.lang === 'fa' ? 105 : 90;
+        } else {
+          brandPhase = 'pause';
+          delay = 550;
+        }
+      } else if (brandPhase === 'pause') {
+        brandSeqIndex = (brandSeqIndex + 1) % BRAND_SEQUENCES.length;
+        brandCharCount = 0;
+        brandPhase = 'typing';
+        renderBrandTypewriterFrame();
+        delay = 160;
+      }
+
+      brandTimer = setTimeout(stepBrandTypewriter, delay);
     }
 
     /* =========================================================================
@@ -930,7 +1108,9 @@
     function playClickSound() {
       if (!soundEnabled) return;
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
         if (audioCtx.state === 'suspended') audioCtx.resume();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -955,10 +1135,9 @@
       if (soundEnabled) playClickSound();
     }
 
-    function showToast(primaryMsg, secondaryMsg = '') {
+    function showToast(primaryMsg) {
       const box = document.getElementById('toastBox');
       document.getElementById('toastTextPrimary').textContent = primaryMsg;
-      document.getElementById('toastTextSecondary').textContent = secondaryMsg;
       box.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3400);
@@ -976,6 +1155,7 @@
 
     (function injectManifest() {
       try {
+        if (!window.Blob || !window.URL || !window.URL.createObjectURL) return;
         const manifest = {
           name: 'MAZAR 𓆩M𓆪 RESTAURANT | رستورانت مزار',
           short_name: 'MAZAR 𓆩M𓆪',
@@ -1014,7 +1194,7 @@
         document.getElementById('iosInstallModal').classList.add('flex');
       } else {
         const t = UI_TEXT[currentLang];
-        showToast(t.installToastPrimary, t.installToastSecondary);
+        showToast(t.installToastPrimary);
       }
     }
 
@@ -1028,17 +1208,19 @@
        5. SPARKLING DIAMOND PARTICLES
        ========================================================================= */
     const canvas = document.getElementById('diamondCanvas');
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas ? canvas.getContext('2d') : null;
     let diamonds = [];
     let lastScrollY = window.scrollY;
     let scrollVelocity = 0;
 
     function resizeCanvas() {
+      if (!canvas) return;
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
 
     function initDiamonds() {
+      if (!canvas) return;
       diamonds = [];
       const count = Math.min(55, Math.floor((window.innerWidth * window.innerHeight) / 20000));
       const palette = ['#ffffff', '#fde68a', '#fbbf24', '#fdba74'];
@@ -1063,6 +1245,7 @@
     }, { passive: true });
 
     function animateDiamonds() {
+      if (!canvas || !ctx) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       scrollVelocity *= 0.9;
       for (const d of diamonds) {
@@ -1106,20 +1289,26 @@
       ];
       zones.forEach(z => {
         try {
-          document.getElementById(`clock-${z.id}`).textContent = new Intl.DateTimeFormat('de-DE', {
-            timeZone: z.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-          }).format(now);
-          document.getElementById(`date-${z.id}`).textContent = new Intl.DateTimeFormat('de-DE', {
-            timeZone: z.tz, weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric'
-          }).format(now);
+          const clockEl = document.getElementById(`clock-${z.id}`);
+          const dateEl = document.getElementById(`date-${z.id}`);
+          if (clockEl) {
+            clockEl.textContent = new Intl.DateTimeFormat('de-DE', {
+              timeZone: z.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+            }).format(now);
+          }
+          if (dateEl) {
+            dateEl.textContent = new Intl.DateTimeFormat('de-DE', {
+              timeZone: z.tz, weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric'
+            }).format(now);
+          }
         } catch (err) {}
       });
     }
 
     /* =========================================================================
-       7. GLOBAL SYNC, DEFAULT MEDIA & UNCHANGED BILINGUAL DISH NAMES
+       7. GLOBAL SYNC, DEFAULT MEDIA & AFGHAN DISHES
        ========================================================================= */
-    const PUBLISHED_STATE_KEY = 'mazar_published_state_v6';
+    const PUBLISHED_STATE_KEY = 'mazar_published_state_v10';
 
     const DEFAULT_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/c/c9/Blue_Mosque_in_the_northern_Afghan_city_in_2012.jpg';
 
@@ -1157,57 +1346,57 @@
       {
         id: 1,
         fa: 'قورمه لوبیا',
-        de: 'Qorma-e-Lubia (Bohneneintopf)',
-        infoDe: 'Traditioneller afghanischer Bohneneintopf mit aromatischen Gewürzen.',
-        infoFa: 'خورشت سنتی لوبیا قرمز با ادویه معطر و گوشت تازه.',
-        photo: 'https://www.thecuriouschickpea.com/wp-content/uploads/2018/06/afghan-kidney-bean-curry-lubya-3.jpg'
+        de: 'Qorma-e-Lubia',
+        infoDe: 'Afghanischer Bohneneintopf mit aromatischen Gewürzen und zartem Fleisch.',
+        infoFa: 'خورشت لوبیای افغانی با ادویه معطر و گوشت تازه.',
+        photo: 'https://www.thecuriouschickpea.com/wp-content/uploads/2018/06/afghan-kidney-bean-curry-lubya-3-480x480.jpg'
       },
       {
         id: 2,
         fa: 'قورمه بامیه',
-        de: 'Qorma-e-Bamia (Okra-Eintopf)',
-        infoDe: 'Würziger Okra-Eintopf mit Tomaten und feinen Kräutern.',
-        infoFa: 'خورشت اصیل بامیه تازه با گوجه‌فرنگی و چاشنی خانگی.',
-        photo: 'https://everylittlecrumb.com/wp-content/uploads/bamia-8.jpg'
+        de: 'Qorma-e-Bamia',
+        infoDe: 'Afghanischer Okra-Eintopf mit Tomaten und feinen Gewürzen.',
+        infoFa: 'خورشت بامیه افغانی با گوجه‌فرنگی و چاشنی سنتی.',
+        photo: 'https://veganmiddleeast.com/wp-content/uploads/2022/10/bamieh-in-pan-900x650.jpeg'
       },
       {
         id: 3,
         fa: 'آشک افغانی',
-        de: 'Ashak (Afghanische Teigtaschen)',
-        infoDe: 'Gefüllte Teigtaschen mit Kräutern, Joghurt-Qurut und Minze.',
-        infoFa: 'آشک دست‌ساز با گندم، قروت، نعناع داغ و قورمه مخصوص.',
+        de: 'Ashak',
+        infoDe: 'Afghanische Teigtaschen mit Kräutern, Joghurt-Qurut und Minze.',
+        infoFa: 'آشک اصیل افغانی با گندنه، ماست و قروت و نعناع.',
         photo: 'https://halfghanfoodremix.com/wp-content/uploads/2023/10/ashak-blog.jpg'
       },
       {
         id: 4,
         fa: 'بولانی افغانی',
-        de: 'Bolani (Gefülltes Fladenbrot)',
-        infoDe: 'Knusprig gebackenes Fladenbrot mit Kartoffel- oder Gemüsemix.',
-        infoFa: 'نان نازک و برشته با مغز کدو، گندنه یا کچالو و ادویه.',
+        de: 'Bolani',
+        infoDe: 'Knusprig gebackenes afghanisches Fladenbrot mit würziger Füllung.',
+        infoFa: 'بولانی برشته افغانی با مغز خوش‌عطر و خانگی.',
         photo: 'https://cdn.pickuplimes.com/cache/4a/01/4a017910b6c44643d57d459299de9e31.jpg'
       },
       {
         id: 5,
-        fa: 'منتو افغانی',
-        de: 'Mantu (Gedämpfte Teigtaschen)',
-        infoDe: 'Gedämpfte Teigtaschen mit gewürztem Fleisch und Joghurtsoße.',
-        infoFa: 'منتو بخارپز با گوشت چرخ‌کرده، پیاز، چکه و سس مخصوص.',
-        photo: 'https://sekaigohan.com/images/sekai-gohan/south-asia/afghanistan/mantu/hero.webp'
+        fa: 'منتؤ افغانی',
+        de: 'Mantu',
+        infoDe: 'Gedämpfte afghanische Teigtaschen mit gewürztem Fleisch und Joghurtsoße.',
+        infoFa: 'منتؤ بخارپز افغانی با گوشت چرخ‌کرده، چکه و سس.',
+        photo: 'https://myriadrecipes.com/wp-content/uploads/2022/01/IMG_1664.jpg'
       },
       {
         id: 6,
         fa: 'قابلی پلو',
         de: 'Qabili Palau',
-        infoDe: 'Aromatischer Reis mit zartem Fleisch, Karottenstreifen und Rosinen.',
-        infoFa: 'برنج اعلای معطر با گوشت نرم، هویج خلالی شیرین و کشمش.',
+        infoDe: 'Afghanisches Nationalgericht mit Reis, zartem Fleisch, Karotten und Rosinen.',
+        infoFa: 'قابلی پلو اصیل افغانی با برنج معطر، گوشت، زردک و کشمش.',
         photo: 'https://www.thedeliciouscrescent.com/wp-content/uploads/2024/08/Kabuli-Pulao-6.jpg'
       },
       {
         id: 7,
         fa: 'ماهیچه پلو زردک کشمش',
-        de: 'Mahicha Palau (Lammhaxe mit Karotten & Rosinen)',
-        infoDe: 'Zarte Lammhaxe serviert mit Reis, Karotten und Rosinen.',
-        infoFa: 'ماهیچه پخته‌شده با برنج زعفرانی و زردک و کشمش خوش‌عطر.',
+        de: 'Mahicha Palau',
+        infoDe: 'Zarte Lammhaxe serviert mit afghanischem Reis, Karotten und Rosinen.',
+        infoFa: 'ماهیچه پلو افغانی با برنج خوش‌عطر، زردک و کشمش.',
         photo: 'https://thecaspianchef.com/wp-content/uploads/2021/09/kb1-768x1024.jpeg'
       },
       {
@@ -1215,72 +1404,76 @@
         fa: 'کباب گوشت گوسفند',
         de: 'Lammfleisch-Kebab',
         infoDe: 'Frisch gegrillte Lammspieße nach afghanischer Art.',
-        infoFa: 'کباب سیخی گوشت تازه گوسفندی کباب‌شده روی آتش.',
-        photo: 'https://static.wixstatic.com/media/0dfdce_388d8fa0365646e980afca18153dee9c~mv2.jpg/v1/fill/w_640,h_778,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Image-empty-state.jpg'
+        infoFa: 'کباب گوشت گوسفند تازه به سبک افغانی.',
+        photo: 'https://colavitarecipes.com/wp-content/uploads/2017/01/lambskewers.jpg'
       },
       {
         id: 9,
         fa: 'کباب سینه مرغ',
         de: 'Hähnchenbrust-Kebab',
-        infoDe: 'Zarte gegrillte Hähnchenbrustspieße mit milder Würze.',
-        infoFa: 'تکه‌های مرینیت‌شده سینه مرغ کبابی با عطر زعفران و لیمو.',
-        photo: 'https://www.ruchiskitchen.com/wp-content/uploads/2015/10/afghani-kebab-recipe-22.jpg.webp'
+        infoDe: 'Zarte gegrillte Hähnchenbrustspieße nach afghanischer Art.',
+        infoFa: 'کباب سینه مرغ کبابی با ادویه معطر افغانی.',
+        photo: 'https://www.recipetineats.com/tachyon/2026/03/Kebab-shop-chicken-skewers_4.jpg'
       },
       {
         id: 10,
         fa: 'کباب مکس',
         de: 'Mix-Kebab',
-        infoDe: 'Spezielle Kombination aus Lamm- und Hähnchen-Kebab.',
-        infoFa: 'ترکیب ویژه کباب گوسفند و مرغ برای تجربه کامل طعم کباب.',
+        infoDe: 'Afghanische Grillplatte mit Lamm- und Hähnchen-Kebab.',
+        infoFa: 'کباب مکس افغانی شامل کباب گوسفند و مرغ.',
         photo: 'https://res.cloudinary.com/hellochef/image/upload/c_fit/q_auto/dpr_auto/hkl536sihszm5y7xvslb?_a=E'
       },
       {
         id: 11,
         fa: 'سوپ افغانی',
         de: 'Afghanische Suppe',
-        infoDe: 'Wärmende Suppe mit frischen Kräutern und Gewürzen.',
-        infoFa: 'سوپ گرم و مقوی با سبزیجات تازه و ادویه سنتی.',
-        photo: 'https://www.hungrypaprikas.com/wp-content/uploads/2025/02/Afghan-Aush-2.jpg'
+        infoDe: 'Wärmende afghanische Suppe mit Kräutern und Gewürzen.',
+        infoFa: 'سوپ گرم افغانی با سبزیجات معطر و ادویه اصیل.',
+        photo: 'https://cdn.pickuplimes.com/cache/27/4d/274da9b7f4769a570246aaeffd4cc76f.jpg'
       },
       {
         id: 12,
         fa: 'کراهی گوشت مرغ',
         de: 'Hähnchen-Karahi',
         infoDe: 'Hähnchen-Karahi mit Tomaten, Paprika und feinen Gewürzen.',
-        infoFa: 'کراهی مرغ تازه با گوجه‌فرنگی، فلفل و ادویه معطر.',
-        photo: 'https://simplefreshnyum.com/wp-content/uploads/2021/03/Karahi-Chicken-recipe-featured-image.jpg'
+        infoFa: 'کراهی گوشت مرغ با گوجه‌فرنگی، مرچ و ادویه معطر.',
+        photo: 'https://images.177milkstreet.com/production/e115bc78944435a5bce872afcc84dd4aeac60a7a-7962x5311.jpg?w=3840&h=2561&q=80&auto=format&fit=max'
       },
       {
         id: 13,
         fa: 'کراهی',
         de: 'Spezial Karahi',
-        infoDe: 'Hausgemachtes Spezial-Karahi mit kräftigem Aroma.',
-        infoFa: 'کراهی مخصوص مزار رستورانت با طعم اصیل و غلیظ.',
-        photo: 'https://indianambrosia.com/wp-content/uploads/2018/04/Lamb-Karahi-Gosht-1915.jpg'
+        infoDe: 'Hausgemachtes afghanisches Spezial-Karahi mit kräftigem Aroma.',
+        infoFa: 'کراهی مخصوص افغانی با عطر و طعم غلیظ.',
+        photo: 'https://www.greedygourmet.com/wp-content/uploads/2019/10/lambtomatocurry.jpg'
       },
       {
         id: 14,
         fa: 'فرنی افغانی',
-        de: 'Afghanischer Firni (Pudding)',
-        infoDe: 'Feiner Milchpudding mit Kardamom, Rosenwasser und Pistazien.',
-        infoFa: 'دسر لطیف و خوش‌عطر با شیر، هل، گلاب و پسته.',
-        photo: 'https://halfghanfoodremix.com/wp-content/uploads/2024/11/firni-blog-1.jpg'
+        de: 'Afghanischer Firni',
+        infoDe: 'Afghanischer Milchpudding mit Kardamom, Rosenwasser und Pistazien.',
+        infoFa: 'فرنی افغانی با هیل، گلاب و پسته.',
+        photo: 'https://togetherwomenrise.org/wp-content/uploads/2021/12/Recipe-Firni.jpg'
       },
       {
         id: 15,
         fa: 'برگر افغانی',
         de: 'Afghanischer Burger',
-        infoDe: 'Herzhafter Burger mit frischen Zutaten und hausgemachter Note.',
-        infoFa: 'برگر ویژه با نان تازه و چاشنی‌های خوش‌طعم.',
-        photo: 'https://cdn.prod.website-files.com/66f2d8f2bb136224e938e385/6883215a5add3db6659e21c1_afghan-burger.jpeg'
+        infoDe: 'Afghanischer Burger mit würzigem Fleisch und frischen Zutaten.',
+        infoFa: 'برگر افغانی ویژه با گوشت خوش‌طعم و مواد تازه.',
+        badgeDe: 'Afghanischer Burger',
+        badgeFa: 'برگر افغانی',
+        photo: 'https://images.squarespace-cdn.com/content/v1/543aa467e4b0075aa785cbb8/1414554958629-Y4GHV9RTXU1G7SM1UJJ6/6a01157090fab6970b013480b8969d970c-800wi'
       },
       {
         id: 16,
-        fa: 'کیک وطنی',
-        de: 'Kuchen (Traditioneller Kuchen)',
-        infoDe: 'Traditioneller Kuchen frisch zubereitet.',
-        infoFa: 'کیک سنتی خانگی مناسب همراه چای یا پایان وعده غذایی.',
-        photo: 'https://www.unicornsinthekitchen.com/wp-content/uploads/2024/08/Cake-Sharbati-1200px-2.jpg'
+        fa: 'کیک افغانی',
+        de: 'Afghanischer Kuchen',
+        infoDe: 'Afghanischer Kuchen mit Kardamom, Rosenwasser und Pistazien.',
+        infoFa: 'کیک افغانی سنتی با عطر هیل، گلاب و پسته.',
+        badgeDe: 'Afghanischer Kuchen',
+        badgeFa: 'کیک افغانی',
+        photo: 'https://img.apmcdn.org/419db6f52caab13c6263668f898a8f789fdef572/widescreen/13b869-20241216-tst-cake-jawari-from-league-of-kitchens-1000.jpg'
       }
     ];
 
@@ -1310,6 +1503,8 @@
               ...item,
               fa: def ? def.fa : item.fa,
               de: def ? def.de : item.de,
+              badgeDe: def ? def.badgeDe : item.badgeDe,
+              badgeFa: def ? def.badgeFa : item.badgeFa,
               photo: typeof item.photo === 'string' && item.photo.trim() !== ''
                 ? item.photo
                 : (DEFAULT_PHOTO_MAP[item.id] || FALLBACK_COVER_PHOTO)
@@ -1336,7 +1531,7 @@
 
     function loadLocalState() {
       try {
-        const raw = localStorage.getItem(PUBLISHED_STATE_KEY);
+        const raw = safeGetStorage(PUBLISHED_STATE_KEY);
         if (!raw) return getDefaultState();
         return normalizeState(JSON.parse(raw));
       } catch (e) {
@@ -1346,13 +1541,13 @@
 
     function saveLocalCache(stateObj) {
       try {
-        localStorage.setItem(PUBLISHED_STATE_KEY, JSON.stringify(stateObj));
+        safeSetStorage(PUBLISHED_STATE_KEY, JSON.stringify(stateObj));
       } catch (e) {}
     }
 
     async function pullGlobalState() {
       const endpoint = (GLOBAL_SYNC_URL || '').trim();
-      if (!endpoint) return null;
+      if (!endpoint || typeof fetch !== 'function') return null;
       const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
@@ -1362,7 +1557,7 @@
 
     async function pushGlobalState(stateObj) {
       const endpoint = (GLOBAL_SYNC_URL || '').trim();
-      if (!endpoint) {
+      if (!endpoint || typeof fetch !== 'function') {
         return { ok: false, reason: 'missing-url' };
       }
       const res = await fetch(endpoint, {
@@ -1402,7 +1597,7 @@
       applyHeroPhotosToDOM();
       renderMenu();
       renderAdminMenuList();
-      showToast('Standardbilder wiederhergestellt.', 'عکس‌های پیش‌فرض بازگردانی شدند.');
+      showToast(currentLang === 'fa' ? 'عکس‌های پیش‌فرض بازگردانی شدند.' : 'Standardbilder wiederhergestellt.');
     }
 
     function updateSyncBadge() {
@@ -1429,14 +1624,14 @@
         if (showFeedback) {
           playClickSound();
           if (result.ok) {
-            showToast('Änderungen für alle Besucher veröffentlicht.', 'تغییرات عمومی ثبت شد.');
+            showToast(currentLang === 'fa' ? 'تغییرات عمومی ثبت شد.' : 'Änderungen für alle Besucher veröffentlicht.');
           } else {
-            showToast('GLOBAL_SYNC_URL ist nicht gesetzt (lokal gespeichert).', 'آدرس دیتابیس عمومی تنظیم نشده است.');
+            showToast(currentLang === 'fa' ? 'آدرس دیتابیس عمومی تنظیم نشده است (ذخیره محلی).' : 'GLOBAL_SYNC_URL ist nicht gesetzt (lokal gespeichert).');
           }
         }
       } catch (err) {
         if (showFeedback) {
-          showToast('Fehler beim Veröffentlichen: ' + err.message, 'خطا در ارسال به سرور عمومی.');
+          showToast(currentLang === 'fa' ? 'خطا در ارسال به سرور عمومی.' : 'Fehler beim Veröffentlichen: ' + err.message);
         }
       }
     }
@@ -1463,13 +1658,21 @@
     function handleCoverClick() {
       playClickSound();
       const src = workingState.coverPhoto || DEFAULT_COVER_PHOTO;
-      openLightbox(src, 'روضه مبارک مزار شریف — Blaue Moschee', 'روضه مبارک مزار شریف');
+      openLightbox(
+        src,
+        currentLang === 'fa' ? 'روضه مبارک مزار شریف' : 'Blaue Moschee Masar-i-Scharif',
+        currentLang === 'fa' ? 'مزار شریف • افغانستان' : 'Mazar-i-Scharif • Afghanistan'
+      );
     }
 
     function handleProfileClick() {
       playClickSound();
       const src = workingState.profilePhoto || DEFAULT_PROFILE_PHOTO;
-      openLightbox(src, 'MAZAR RESTAURANT — Emblem & Profil', 'نشان و پروفایل رستورانت مزار');
+      openLightbox(
+        src,
+        currentLang === 'fa' ? 'رستورانت مزار 𓆩M𓆪' : 'MAZAR 𓆩M𓆪 RESTAURANT',
+        currentLang === 'fa' ? 'مدیریت: الیاس کریمی' : 'Leitung: Elyas Karimi'
+      );
     }
 
     function removeHeroPhoto(type) {
@@ -1478,10 +1681,11 @@
       if (type === 'cover') workingState.coverPhoto = DEFAULT_COVER_PHOTO;
       if (type === 'profile') workingState.profilePhoto = DEFAULT_PROFILE_PHOTO;
       applyHeroPhotosToDOM();
-      showToast('Standardbild gesetzt — bitte veröffentlichen.', 'عکس به حالت پیش‌فرض بازگشت.');
+      showToast(currentLang === 'fa' ? 'عکس به حالت پیش‌فرض بازگشت.' : 'Standardbild gesetzt — bitte veröffentlichen.');
     }
 
     function compressImageFile(file, maxWidth, quality, callback) {
+      if (!window.FileReader || !window.Image) return;
       const reader = new FileReader();
       reader.onload = function (ev) {
         const img = new Image();
@@ -1513,11 +1717,11 @@
         if (targetType === 'cover') {
           workingState.coverPhoto = dataUrl;
           applyHeroPhotosToDOM();
-          showToast('Cover gewählt — bitte „Veröffentlichen“ klicken.', 'عکس کاور انتخاب شد.');
+          showToast(currentLang === 'fa' ? 'عکس کاور انتخاب شد.' : 'Cover gewählt — bitte „Veröffentlichen“ klicken.');
         } else if (targetType === 'profile') {
           workingState.profilePhoto = dataUrl;
           applyHeroPhotosToDOM();
-          showToast('Profilbild gewählt — bitte „Veröffentlichen“ klicken.', 'عکس پروفایل انتخاب شد.');
+          showToast(currentLang === 'fa' ? 'عکس پروفایل انتخاب شد.' : 'Profilbild gewählt — bitte „Veröffentlichen“ klicken.');
         } else if (targetType === 'dish' && pendingDishPhotoTargetId !== null) {
           const item = workingState.menuItems.find(m => m.id === pendingDishPhotoTargetId);
           if (item) {
@@ -1527,7 +1731,7 @@
             if (lightboxDishId === item.id) {
               document.getElementById('lightboxImg').src = dataUrl;
             }
-            showToast(`Foto für „${item.de}“ gewählt — bitte veröffentlichen.`, `عکس «${item.fa}» انتخاب شد.`);
+            showToast(currentLang === 'fa' ? `عکس «${item.fa}» انتخاب شد.` : `Foto für „${item.de}“ gewählt — bitte veröffentlichen.`);
           }
           pendingDishPhotoTargetId = null;
         } else if (targetType === 'newDish') {
@@ -1550,15 +1754,19 @@
     /* =========================================================================
        8. LIGHTBOX PREVIEW
        ========================================================================= */
-    function openLightbox(src, titleDe, titleFa, dishId = null) {
+    function openLightbox(src, titlePrimary, titleSecondary, dishId = null) {
       if (!src) return;
       playClickSound();
       lightboxDishId = dishId;
       const lbImg = document.getElementById('lightboxImg');
       lbImg.src = src;
       lbImg.onerror = () => { lbImg.src = FALLBACK_COVER_PHOTO; };
-      document.getElementById('lightboxTitleDe').textContent = titleDe || '';
-      document.getElementById('lightboxTitleFa').textContent = titleFa || '';
+      document.getElementById('lightboxTitlePrimary').textContent = titlePrimary || '';
+      const secEl = document.getElementById('lightboxTitleSecondary');
+      secEl.textContent = titleSecondary || '';
+      secEl.className = currentLang === 'fa'
+        ? 'font-stylish-de italic text-sm text-amber-100/90 leading-snug mt-0.5'
+        : 'font-title-fa text-lg text-amber-100/95 leading-snug mt-0.5';
 
       const adminCtrls = document.getElementById('lightboxAdminControls');
       if (isAdminAuthenticated && dishId !== null) {
@@ -1595,23 +1803,29 @@
         renderMenu();
         renderAdminMenuList();
         closeLightbox();
-        showToast('Standardbild gesetzt — bitte veröffentlichen.', 'عکس به حالت پیش‌فرض بازگشت.');
+        showToast(currentLang === 'fa' ? 'عکس به حالت پیش‌فرض بازگشت.' : 'Standardbild gesetzt — bitte veröffentlichen.');
       }
     }
 
     /* =========================================================================
-       9. MENU RENDERING & GERMAN WHATSAPP ORDERING
+       9. ORGANIZED MENU RENDERING & WHATSAPP ORDERING
        ========================================================================= */
     const DRINK_OPTIONS = [
-      { value: 'Kein Getränk', label: 'Kein Getränk | بدون نوشیدنی' },
-      { value: 'Mineralwasser', label: 'Mineralwasser | آب معدنی' },
-      { value: 'Coca-Cola', label: 'Coca-Cola | کوکاکولا' },
-      { value: 'Fanta', label: 'Fanta | فانتا' },
-      { value: 'Sprite', label: 'Sprite | اسپرایت' }
+      { value: 'Kein Getränk', labelDe: 'Ohne Getränk', labelFa: 'بدون نوشیدنی' },
+      { value: 'Mineralwasser', labelDe: 'Mineralwasser', labelFa: 'آب معدنی' },
+      { value: 'Coca-Cola', labelDe: 'Coca-Cola', labelFa: 'کوکاکولا' },
+      { value: 'Fanta', labelDe: 'Fanta', labelFa: 'فانتا' },
+      { value: 'Sprite', labelDe: 'Sprite', labelFa: 'اسپرایت' }
     ];
 
     function escapeAttr(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function getDrinkLabel(drinkValue) {
+      const found = DRINK_OPTIONS.find(d => d.value === drinkValue);
+      if (!found) return drinkValue;
+      return currentLang === 'fa' ? found.labelFa : found.labelDe;
     }
 
     function renderMenu() {
@@ -1621,8 +1835,15 @@
 
       workingState.menuItems.forEach((item, index) => {
         const isOpen = activeDishId === item.id;
-        const drinkSelectHtml = DRINK_OPTIONS.map(d => `<option value="${escapeAttr(d.value)}">${escapeAttr(d.label)}</option>`).join('');
+        const drinkSelectHtml = DRINK_OPTIONS.map(d => {
+          const optLabel = currentLang === 'fa' ? d.labelFa : d.labelDe;
+          return `<option value="${escapeAttr(d.value)}">${escapeAttr(optLabel)}</option>`;
+        }).join('');
         const dishPhotoSrc = item.photo || DEFAULT_PHOTO_MAP[item.id] || FALLBACK_COVER_PHOTO;
+
+        const dishBadgeText = item.badgeDe || item.badgeFa
+          ? (currentLang === 'fa' ? (item.badgeFa || item.badgeDe) : (item.badgeDe || item.badgeFa))
+          : '';
 
         const photoBoxHtml = `
           <div class="relative shrink-0">
@@ -1644,12 +1865,12 @@
           ? `<div onclick="event.stopPropagation()" class="mt-2 pt-2 border-t border-amber-400/25 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
                <div class="flex items-center gap-1.5">
                  <button type="button" onclick="pendingDishPhotoTargetId = ${item.id}; document.getElementById('dishFileInput').click();" class="px-2 py-1 rounded bg-amber-800/80 hover:bg-amber-700 text-white font-semibold">
-                   <i class="fa-solid fa-image mr-1"></i>Foto ändern
+                   <i class="fa-solid fa-image mr-1"></i>${t.lightboxChangePhoto}
                  </button>
-                 <button type="button" onclick="openLightbox(workingState.menuItems.find(m=>m.id===${item.id})?.photo || '${escapeAttr(FALLBACK_COVER_PHOTO)}', workingState.menuItems.find(m=>m.id===${item.id})?.de || '', workingState.menuItems.find(m=>m.id===${item.id})?.fa || '', ${item.id})" class="px-2 py-1 rounded bg-stone-800 hover:bg-stone-700 text-amber-300 font-semibold">Vorschau</button>
+                 <button type="button" onclick="openLightbox(workingState.menuItems.find(m=>m.id===${item.id})?.photo || '${escapeAttr(FALLBACK_COVER_PHOTO)}', workingState.menuItems.find(m=>m.id===${item.id})?.de || '', workingState.menuItems.find(m=>m.id===${item.id})?.fa || '', ${item.id})" class="px-2 py-1 rounded bg-stone-800 hover:bg-stone-700 text-amber-300 font-semibold">${currentLang === 'fa' ? 'نمایش' : 'Vorschau'}</button>
                </div>
                <button type="button" onclick="deleteDishFromAdmin(${item.id})" class="px-2 py-1 rounded bg-rose-950 hover:bg-rose-800 border border-rose-500/40 text-rose-200 font-semibold">
-                 <i class="fa-solid fa-trash mr-1"></i>Löschen
+                 <i class="fa-solid fa-trash mr-1"></i>${currentLang === 'fa' ? 'حذف' : 'Löschen'}
                </button>
              </div>`
           : '';
@@ -1689,6 +1910,14 @@
                   ${escapeAttr(secondaryDishName)}
                 </div>
 
+                ${dishBadgeText ? `
+                  <div class="mt-1">
+                    <span class="inline-block px-2 py-0.5 rounded-md bg-amber-400/15 border border-amber-400/45 text-[10px] font-bold text-amber-300 ${currentLang === 'fa' ? 'font-dari-body' : ''}">
+                      ${escapeAttr(dishBadgeText)}
+                    </span>
+                  </div>
+                ` : ''}
+
                 ${descText ? `
                   <p class="text-[11px] text-stone-300 mt-1 leading-relaxed ${currentLang === 'fa' ? 'font-dari-body' : ''}" dir="${currentLang === 'fa' ? 'rtl' : 'ltr'}">
                     ${escapeAttr(descText)}
@@ -1700,52 +1929,63 @@
             ${adminDishBar}
           </div>
 
-          <div class="${isOpen ? 'block' : 'hidden'} mt-3 pt-2.5 border-t border-amber-400/35 space-y-2.5 bg-stone-950/90 rounded-lg p-2.5">
-            <div class="grid grid-cols-2 gap-2">
-              <div class="p-2 rounded-lg bg-amber-950/40 border border-amber-400/35">
-                <div class="flex justify-between text-[10px] mb-1">
-                  <span class="text-amber-300 font-bold">${t.foodQtyLabel}</span>
-                </div>
-                <div class="flex items-center justify-between bg-stone-950 rounded border border-stone-700 px-1.5 py-0.5" dir="ltr">
-                  <button type="button" onclick="adjustInputVal('qty-food-${item.id}', -1, 1)" class="w-6 h-6 rounded bg-stone-800 hover:bg-amber-700 text-white text-xs font-bold">-</button>
-                  <input id="qty-food-${item.id}" type="number" value="1" min="1" max="50" class="w-10 text-center bg-transparent font-digital text-xs text-white font-bold focus:outline-none" />
-                  <button type="button" onclick="adjustInputVal('qty-food-${item.id}', 1, 1)" class="w-6 h-6 rounded bg-stone-800 hover:bg-amber-700 text-white text-xs font-bold">+</button>
+          <div class="${isOpen ? 'block' : 'hidden'} mt-3 pt-3 border-t border-amber-400/35 space-y-2.5 bg-stone-950/95 rounded-xl p-3">
+            <!-- Step 1: Portion Quantity & Quick Presets -->
+            <div class="p-2.5 rounded-lg bg-amber-950/35 border border-amber-400/35 space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-amber-300 font-bold ${currentLang === 'fa' ? 'font-dari-body' : ''}">${t.step1Label}</span>
+                <div class="flex items-center gap-1" dir="ltr">
+                  <button type="button" onclick="setInputVal('qty-food-${item.id}', 1, 1)" class="px-1.5 py-0.5 rounded bg-stone-900 hover:bg-amber-500/30 border border-amber-400/30 text-[10px] font-digital text-amber-200">1x</button>
+                  <button type="button" onclick="setInputVal('qty-food-${item.id}', 2, 1)" class="px-1.5 py-0.5 rounded bg-stone-900 hover:bg-amber-500/30 border border-amber-400/30 text-[10px] font-digital text-amber-200">2x</button>
+                  <button type="button" onclick="setInputVal('qty-food-${item.id}', 4, 1)" class="px-1.5 py-0.5 rounded bg-stone-900 hover:bg-amber-500/30 border border-amber-400/30 text-[10px] font-digital text-amber-200">4x</button>
                 </div>
               </div>
-
-              <div class="p-2 rounded-lg bg-amber-950/35 border border-amber-400/35">
-                <div class="flex justify-between text-[10px] mb-1">
-                  <span class="text-amber-200 font-bold">${t.naanQtyLabel}</span>
-                </div>
-                <div class="flex items-center justify-between bg-stone-950 rounded border border-stone-700 px-1.5 py-0.5" dir="ltr">
-                  <button type="button" onclick="adjustInputVal('qty-naan-${item.id}', -1, 0)" class="w-6 h-6 rounded bg-stone-800 hover:bg-amber-600 text-white text-xs font-bold">-</button>
-                  <input id="qty-naan-${item.id}" type="number" value="1" min="0" max="50" class="w-10 text-center bg-transparent font-digital text-xs text-white font-bold focus:outline-none" />
-                  <button type="button" onclick="adjustInputVal('qty-naan-${item.id}', 1, 0)" class="w-6 h-6 rounded bg-stone-800 hover:bg-amber-600 text-white text-xs font-bold">+</button>
-                </div>
+              <div class="flex items-center justify-between bg-stone-950 rounded-lg border border-stone-700 px-2 py-1" dir="ltr">
+                <button type="button" onclick="adjustInputVal('qty-food-${item.id}', -1, 1)" class="w-7 h-7 rounded bg-stone-800 hover:bg-amber-700 text-white text-xs font-bold">-</button>
+                <input id="qty-food-${item.id}" type="number" value="1" min="1" max="50" class="w-12 text-center bg-transparent font-digital text-sm text-white font-bold focus:outline-none" />
+                <button type="button" onclick="adjustInputVal('qty-food-${item.id}', 1, 1)" class="w-7 h-7 rounded bg-stone-800 hover:bg-amber-700 text-white text-xs font-bold">+</button>
               </div>
             </div>
 
-            <div class="p-2 rounded-lg bg-stone-900/80 border border-amber-400/35">
-              <div class="flex justify-between text-[10px] mb-1">
-                <span class="text-amber-300 font-bold">${t.drinkLabel}</span>
+            <!-- Step 2: Drink Selection & Quantity -->
+            <div class="p-2.5 rounded-lg bg-stone-900/85 border border-amber-400/35 space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-amber-300 font-bold ${currentLang === 'fa' ? 'font-dari-body' : ''}">${t.step2Label}</span>
+                <button type="button" onclick="clearDrinkSelection(${item.id})" class="px-2 py-0.5 rounded bg-stone-950 hover:bg-stone-800 border border-amber-400/30 text-[10px] text-amber-200 font-semibold ${currentLang === 'fa' ? 'font-dari-body' : ''}">
+                  ${t.noDrinkShortBtn}
+                </button>
               </div>
-              <div class="grid grid-cols-12 gap-1.5" dir="ltr">
-                <select id="drink-type-${item.id}" class="col-span-8 px-2 py-1 rounded bg-stone-950 border border-amber-400/40 text-[11px] text-white focus:outline-none">
+              <div class="grid grid-cols-12 gap-2 items-center" dir="ltr">
+                <select id="drink-type-${item.id}" onchange="handleDrinkTypeChange(${item.id})" class="col-span-7 px-2.5 py-1.5 rounded-lg bg-stone-950 border border-amber-400/40 text-xs text-white focus:outline-none focus:border-amber-400">
                   ${drinkSelectHtml}
                 </select>
-                <div class="col-span-4 flex items-center justify-between bg-stone-950 rounded border border-stone-700 px-1 py-0.5">
-                  <button type="button" onclick="adjustInputVal('qty-drink-${item.id}', -1, 0)" class="w-5 h-5 rounded bg-stone-800 hover:bg-amber-700 text-white text-xs font-bold">-</button>
-                  <input id="qty-drink-${item.id}" type="number" value="1" min="0" max="50" class="w-8 text-center bg-transparent font-digital text-xs text-white font-bold focus:outline-none" />
-                  <button type="button" onclick="adjustInputVal('qty-drink-${item.id}', 1, 0)" class="w-5 h-5 rounded bg-stone-800 hover:bg-amber-700 text-white text-xs font-bold">+</button>
+                <div class="col-span-5 flex items-center justify-between bg-stone-950 rounded-lg border border-stone-700 px-1.5 py-1">
+                  <button type="button" onclick="adjustDrinkQty(${item.id}, -1)" class="w-6 h-6 rounded bg-stone-800 hover:bg-amber-700 text-white text-xs font-bold">-</button>
+                  <input id="qty-drink-${item.id}" type="number" value="0" min="0" max="50" class="w-9 text-center bg-transparent font-digital text-xs text-white font-bold focus:outline-none" />
+                  <button type="button" onclick="adjustDrinkQty(${item.id}, 1)" class="w-6 h-6 rounded bg-stone-800 hover:bg-amber-700 text-white text-xs font-bold">+</button>
                 </div>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="addDishToBasket(${item.id})" class="py-1.5 px-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-[11px] font-bold text-amber-200 transition active:scale-95">
+            <!-- Step 3: Optional Dish Note -->
+            <div class="p-2.5 rounded-lg bg-stone-900/60 border border-stone-800 space-y-1.5">
+              <label for="note-dish-${item.id}" class="block text-[11px] text-amber-200 font-semibold ${currentLang === 'fa' ? 'font-dari-body' : ''}">${t.step3Label}</label>
+              <input
+                id="note-dish-${item.id}"
+                type="text"
+                maxlength="120"
+                placeholder="${escapeAttr(t.notePlaceholder)}"
+                dir="${currentLang === 'fa' ? 'rtl' : 'ltr'}"
+                class="w-full px-2.5 py-1.5 rounded-lg bg-stone-950 border border-stone-700 focus:border-amber-400 text-xs text-white focus:outline-none ${currentLang === 'fa' ? 'font-dari-body' : ''}"
+              />
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
+              <button type="button" onclick="addDishToBasket(${item.id})" class="py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-xs font-bold text-amber-200 transition active:scale-95 ${currentLang === 'fa' ? 'font-dari-body' : ''}">
                 ${t.addToBasketBtn}
               </button>
-              <button type="button" onclick="orderSingleDishWhatsApp(${item.id})" class="py-1.5 px-2 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-110 text-slate-950 font-extrabold text-[11px] flex items-center justify-center gap-1 transition active:scale-95">
+              <button type="button" onclick="orderSingleDishWhatsApp(${item.id})" class="py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-110 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 ${currentLang === 'fa' ? 'font-dari-body' : ''}">
                 <i class="fa-brands fa-whatsapp text-sm"></i>
                 <span>${t.orderSingleBtn}</span>
               </button>
@@ -1763,6 +2003,13 @@
       renderMenu();
     }
 
+    function setInputVal(inputId, nextVal, minVal = 1) {
+      playClickSound();
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      input.value = Math.max(minVal, Math.min(50, nextVal));
+    }
+
     function adjustInputVal(inputId, delta, minVal = 1) {
       playClickSound();
       const input = document.getElementById(inputId);
@@ -1772,13 +2019,52 @@
       input.value = Math.max(minVal, Math.min(50, val + delta));
     }
 
+    function handleDrinkTypeChange(id) {
+      playClickSound();
+      const selectEl = document.getElementById(`drink-type-${id}`);
+      const qtyEl = document.getElementById(`qty-drink-${id}`);
+      if (!selectEl || !qtyEl) return;
+      if (selectEl.value === 'Kein Getränk') {
+        qtyEl.value = 0;
+      } else if ((parseInt(qtyEl.value, 10) || 0) === 0) {
+        qtyEl.value = 1;
+      }
+    }
+
+    function adjustDrinkQty(id, delta) {
+      playClickSound();
+      const selectEl = document.getElementById(`drink-type-${id}`);
+      const qtyEl = document.getElementById(`qty-drink-${id}`);
+      if (!selectEl || !qtyEl) return;
+      let currentQty = parseInt(qtyEl.value, 10);
+      if (isNaN(currentQty)) currentQty = 0;
+      const nextQty = Math.max(0, Math.min(50, currentQty + delta));
+      qtyEl.value = nextQty;
+      if (nextQty > 0 && selectEl.value === 'Kein Getränk') {
+        selectEl.value = 'Mineralwasser';
+      } else if (nextQty === 0) {
+        selectEl.value = 'Kein Getränk';
+      }
+    }
+
+    function clearDrinkSelection(id) {
+      playClickSound();
+      const selectEl = document.getElementById(`drink-type-${id}`);
+      const qtyEl = document.getElementById(`qty-drink-${id}`);
+      if (selectEl) selectEl.value = 'Kein Getränk';
+      if (qtyEl) qtyEl.value = 0;
+    }
+
     function getDishOrderDetails(id) {
       const dish = workingState.menuItems.find(m => m.id === id);
       const foodQty = Math.max(1, parseInt(document.getElementById(`qty-food-${id}`)?.value, 10) || 1);
-      const naanQty = Math.max(0, parseInt(document.getElementById(`qty-naan-${id}`)?.value, 10) || 0);
-      const drinkType = document.getElementById(`drink-type-${id}`)?.value || DRINK_OPTIONS[0].value;
-      const drinkQty = Math.max(0, parseInt(document.getElementById(`qty-drink-${id}`)?.value, 10) || 0);
-      return { dish, foodQty, naanQty, drinkType, drinkQty };
+      const rawDrinkType = document.getElementById(`drink-type-${id}`)?.value || 'Kein Getränk';
+      const rawDrinkQty = Math.max(0, parseInt(document.getElementById(`qty-drink-${id}`)?.value, 10) || 0);
+      const hasDrink = rawDrinkQty > 0 && rawDrinkType !== 'Kein Getränk';
+      const drinkType = hasDrink ? rawDrinkType : 'Kein Getränk';
+      const drinkQty = hasDrink ? rawDrinkQty : 0;
+      const note = (document.getElementById(`note-dish-${id}`)?.value || '').trim();
+      return { dish, foodQty, drinkType, drinkQty, note };
     }
 
     function addDishToBasket(id) {
@@ -1788,12 +2074,14 @@
       orderBasket.push(details);
       renderBasket();
       const t = UI_TEXT[currentLang];
-      showToast(t.addedToastPrimary(details.dish.de), t.addedToastSecondary(details.dish.fa));
+      const displayDishName = currentLang === 'fa' ? details.dish.fa : details.dish.de;
+      showToast(t.addedToastPrimary(displayDishName));
     }
 
     function renderBasket() {
       const container = document.getElementById('orderBasketContainer');
       const list = document.getElementById('basketItemsList');
+      const summaryEl = document.getElementById('basketSummaryBadge');
       if (orderBasket.length === 0) {
         container.classList.add('hidden');
         return;
@@ -1801,20 +2089,40 @@
       container.classList.remove('hidden');
       list.innerHTML = '';
 
+      const t = UI_TEXT[currentLang];
+      const totalDishes = orderBasket.reduce((sum, item) => sum + (item.foodQty || 1), 0);
+      const totalDrinks = orderBasket.reduce((sum, item) => sum + (item.drinkQty || 0), 0);
+      if (summaryEl) {
+        summaryEl.textContent = t.basketSummary(totalDishes, totalDrinks);
+      }
+
       orderBasket.forEach((entry, idx) => {
         const hasDrink = entry.drinkQty > 0 && entry.drinkType !== 'Kein Getränk';
-        const drinkDisplay = hasDrink ? `${entry.drinkQty}x ${entry.drinkType}` : 'Kein Getränk';
+        const drinkDisplay = hasDrink ? `${entry.drinkQty}x ${getDrinkLabel(entry.drinkType)}` : t.noDrinkOption;
+        const dishTitle = currentLang === 'fa' ? entry.dish.fa : entry.dish.de;
+        const qtyLabel = currentLang === 'fa' ? 'تعداد' : 'Anzahl';
+        const drinkLabel = currentLang === 'fa' ? 'نوشیدنی' : 'Getränk';
+        const noteLabel = currentLang === 'fa' ? 'توضیح' : 'Notiz';
+
         const row = document.createElement('div');
-        row.className = 'px-2.5 py-2 rounded-lg bg-stone-900 border border-amber-400/30 flex items-center justify-between gap-2 text-[11px]';
+        row.className = 'px-3 py-2.5 rounded-xl bg-stone-900/95 border border-amber-400/35 flex items-start justify-between gap-2 text-xs';
         row.innerHTML = `
-          <div>
-            <span class="text-amber-300 font-bold">${escapeAttr(entry.dish.de)}</span> |
-            <span class="font-dari-body text-white font-semibold" dir="rtl">${escapeAttr(entry.dish.fa)}</span>
-            <div class="text-stone-300 mt-0.5">
-              Anzahl: <strong>${entry.foodQty}</strong> • Naan-Brot: <strong>${entry.naanQty}</strong> • Getränk: <strong class="text-amber-300">${escapeAttr(drinkDisplay)}</strong>
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 font-digital text-[10px] font-bold">#${idx + 1}</span>
+              <span class="text-white font-bold ${currentLang === 'fa' ? 'font-dari-body text-sm' : ''}">${escapeAttr(dishTitle)}</span>
             </div>
+            <div class="text-[11px] text-stone-300 flex flex-wrap items-center gap-x-3 gap-y-0.5">
+              <span>${qtyLabel}: <strong class="text-amber-200 font-digital">${entry.foodQty}x</strong></span>
+              <span>${drinkLabel}: <strong class="text-amber-300">${escapeAttr(drinkDisplay)}</strong></span>
+            </div>
+            ${entry.note ? `
+              <div class="text-[11px] text-amber-200/90 ${currentLang === 'fa' ? 'font-dari-body' : ''}">
+                ${noteLabel}: <span class="italic">${escapeAttr(entry.note)}</span>
+              </div>
+            ` : ''}
           </div>
-          <button onclick="removeBasketItem(${idx})" class="px-2 py-1 rounded bg-rose-950 text-rose-300 border border-rose-500/40">
+          <button onclick="removeBasketItem(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-950 hover:bg-rose-800 text-rose-200 border border-rose-500/40 shrink-0 transition" title="${currentLang === 'fa' ? 'حذف' : 'Entfernen'}">
             <i class="fa-solid fa-trash-can"></i>
           </button>
         `;
@@ -1847,14 +2155,15 @@
         ? `${d.drinkQty}x ${d.drinkType}`
         : 'Kein Getränk';
 
+      const noteLine = d.note ? `\n📝 *Notiz:* ${d.note}` : '';
+
       const msg =
 `👑 *MAZAR 𓆩M𓆪 RESTAURANT (Deutschland)* 👑
 Guten Tag! Ich möchte bestellen und nach dem Preis fragen:
 
 🍽 *Gericht:* ${d.dish.de} (${d.dish.fa})
 🔢 *Anzahl:* ${d.foodQty}
-🫓 *Naan-Brot:* ${d.naanQty}
-🥤 *Alkoholfreies Getränk:* ${drinkLine}
+🥤 *Alkoholfreies Getränk:* ${drinkLine}${noteLine}
 
 💬 Bitte teilen Sie mir den Preis für diese Bestellung mit. Vielen Dank!`;
 
@@ -1871,7 +2180,8 @@ Guten Tag! Ich möchte bestellen und nach dem Preis fragen:
         const drinkLine = d.drinkQty > 0 && d.drinkType !== 'Kein Getränk'
           ? `${d.drinkQty}x ${d.drinkType}`
           : 'Kein Getränk';
-        lines += `\n${i + 1}. *${d.dish.de} (${d.dish.fa})*\n   • Anzahl: ${d.foodQty} | Naan-Brot: ${d.naanQty} | Getränk: ${drinkLine}\n`;
+        const notePart = d.note ? `\n   • Notiz: ${d.note}` : '';
+        lines += `\n${i + 1}. *${d.dish.de} (${d.dish.fa})*\n   • Anzahl: ${d.foodQty} | Getränk: ${drinkLine}${notePart}\n`;
       });
 
       const msg =
@@ -1890,8 +2200,8 @@ ${lines}
     const DEFAULT_ENC_PASS = btoa('Mazar@2026#Admin');
     const MASTER_RECOVERY_ENC = btoa('ELYAS-MAZAR-76');
 
-    if (!localStorage.getItem(STORAGE_PASS_KEY)) {
-      localStorage.setItem(STORAGE_PASS_KEY, DEFAULT_ENC_PASS);
+    if (!safeGetStorage(STORAGE_PASS_KEY)) {
+      safeSetStorage(STORAGE_PASS_KEY, DEFAULT_ENC_PASS);
     }
 
     function applyAdminUIState() {
@@ -1962,7 +2272,7 @@ ${lines}
       e.preventDefault();
       playClickSound();
       const entered = document.getElementById('adminPasswordInput').value;
-      const stored = localStorage.getItem(STORAGE_PASS_KEY) || DEFAULT_ENC_PASS;
+      const stored = safeGetStorage(STORAGE_PASS_KEY) || DEFAULT_ENC_PASS;
 
       if (btoa(entered) === stored) {
         isAdminAuthenticated = true;
@@ -1971,7 +2281,7 @@ ${lines}
         document.getElementById('adminLoginError').classList.add('hidden');
         document.getElementById('adminLoginView').classList.add('hidden');
         document.getElementById('adminDashboardView').classList.remove('hidden');
-        showToast('Manager-Modus aktiv.', 'حالت کنترل مدیر فعال شد.');
+        showToast(currentLang === 'fa' ? 'حالت کنترل مدیر فعال شد.' : 'Manager-Modus aktiv.');
       } else {
         document.getElementById('adminLoginError').classList.remove('hidden');
       }
@@ -1983,7 +2293,7 @@ ${lines}
       applyStateToUI(loadLocalState());
       applyAdminUIState();
       closeAdminModal();
-      showToast('Abgemeldet.', 'از حالت مدیر خارج شدید.');
+      showToast(currentLang === 'fa' ? 'از حالت مدیر خارج شدید.' : 'Abgemeldet.');
     }
 
     function handleSetNewPassword(e) {
@@ -1995,21 +2305,21 @@ ${lines}
 
       if (btoa(masterVal) !== MASTER_RECOVERY_ENC) {
         feedback.className = 'p-2 rounded-lg text-xs text-center bg-rose-950 border border-rose-500 text-rose-200';
-        feedback.textContent = 'Sicherheitscode ungültig! / کد امنیتی نادرست است!';
+        feedback.textContent = currentLang === 'fa' ? 'کد امنیتی نادرست است!' : 'Sicherheitscode ungültig!';
         feedback.classList.remove('hidden');
         return;
       }
       if (newPass.length < 6) {
         feedback.className = 'p-2 rounded-lg text-xs text-center bg-rose-950 border border-rose-500 text-rose-200';
-        feedback.textContent = 'Mindestens 6 Zeichen! / حداقل ۶ کاراکتر!';
+        feedback.textContent = currentLang === 'fa' ? 'حداقل ۶ کاراکتر!' : 'Mindestens 6 Zeichen!';
         feedback.classList.remove('hidden');
         return;
       }
-      localStorage.setItem(STORAGE_PASS_KEY, btoa(newPass));
+      safeSetStorage(STORAGE_PASS_KEY, btoa(newPass));
       document.getElementById('masterRecoveryInput').value = '';
       document.getElementById('newAdminPasswordInput').value = '';
       feedback.className = 'p-2 rounded-lg text-xs text-center bg-amber-950 border border-amber-400 text-amber-200';
-      feedback.textContent = 'Passwort gespeichert! / رمز عبور جدید ثبت شد!';
+      feedback.textContent = currentLang === 'fa' ? 'رمز عبور جدید ثبت شد!' : 'Passwort gespeichert!';
       feedback.classList.remove('hidden');
       setTimeout(showLoginView, 1300);
     }
@@ -2021,14 +2331,14 @@ ${lines}
       const msg = document.getElementById('dashPassMsg');
       if (newPass.length < 6) {
         msg.className = 'text-[11px] text-rose-400';
-        msg.textContent = 'Mindestens 6 Zeichen! / حداقل ۶ کاراکتر!';
+        msg.textContent = currentLang === 'fa' ? 'حداقل ۶ کاراکتر!' : 'Mindestens 6 Zeichen!';
         msg.classList.remove('hidden');
         return;
       }
-      localStorage.setItem(STORAGE_PASS_KEY, btoa(newPass));
+      safeSetStorage(STORAGE_PASS_KEY, btoa(newPass));
       document.getElementById('dashNewPassInput').value = '';
       msg.className = 'text-[11px] text-amber-300';
-      msg.textContent = 'Passwort aktualisiert! / رمز عبور تغییر یافت!';
+      msg.textContent = currentLang === 'fa' ? 'رمز عبور تغییر یافت!' : 'Passwort aktualisiert!';
       msg.classList.remove('hidden');
     }
 
@@ -2041,7 +2351,7 @@ ${lines}
       const infoFa = document.getElementById('addDishInfoFaInput').value.trim();
 
       if (!de && !fa) {
-        showToast('Bitte Gerichtsnamen eingeben.', 'نام غذا را وارد کنید.');
+        showToast(currentLang === 'fa' ? 'نام غذا را وارد کنید.' : 'Bitte Gerichtsnamen eingeben.');
         return;
       }
 
@@ -2055,7 +2365,7 @@ ${lines}
         fa: fa || de,
         infoDe: infoDe || infoFa || '',
         infoFa: infoFa || infoDe || '',
-        photo: pendingNewDishPhoto || DEFAULT_COVER_PHOTO
+        photo: pendingNewDishPhoto || FALLBACK_COVER_PHOTO
       });
 
       document.getElementById('addDishDeInput').value = '';
@@ -2066,7 +2376,7 @@ ${lines}
 
       renderMenu();
       renderAdminMenuList();
-      showToast('Hinzugefügt — bitte „Veröffentlichen“ klicken.', 'غذا اضافه شد — ثبت نهایی را بزنید.');
+      showToast(currentLang === 'fa' ? 'غذا اضافه شد — ثبت نهایی را بزنید.' : 'Hinzugefügt — bitte „Veröffentlichen“ klicken.');
     }
 
     function deleteDishFromAdmin(dishId) {
@@ -2078,7 +2388,7 @@ ${lines}
       renderMenu();
       renderAdminMenuList();
       renderBasket();
-      showToast('Gelöscht — bitte „Veröffentlichen“ klicken.', 'غذا حذف شد — ثبت نهایی را بزنید.');
+      showToast(currentLang === 'fa' ? 'غذا حذف شد — ثبت نهایی را بزنید.' : 'Gelöscht — bitte „Veröffentlichen“ klicken.');
     }
 
     function renderAdminMenuList() {
@@ -2088,18 +2398,19 @@ ${lines}
 
       workingState.menuItems.forEach((item) => {
         const pSrc = item.photo || DEFAULT_PHOTO_MAP[item.id] || FALLBACK_COVER_PHOTO;
+        const label = currentLang === 'fa' ? `${item.fa} • ${item.de}` : `${item.de} • ${item.fa}`;
         const row = document.createElement('div');
         row.className = 'flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-stone-950 border border-stone-800 text-[11px]';
         row.innerHTML = `
           <div class="flex items-center gap-2 min-w-0">
             <img src="${escapeAttr(pSrc)}" alt="${escapeAttr(item.de)}" onerror="this.src='${escapeAttr(FALLBACK_COVER_PHOTO)}'" class="w-8 h-8 rounded object-cover border border-amber-400/60 shrink-0" />
-            <span class="text-amber-300 font-bold break-words">${escapeAttr(item.de)} • ${escapeAttr(item.fa)}</span>
+            <span class="text-amber-300 font-bold break-words">${escapeAttr(label)}</span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="pendingDishPhotoTargetId = ${item.id}; document.getElementById('dishFileInput').click();" class="px-2 py-1 rounded bg-amber-800/80 hover:bg-amber-700 text-white" title="Foto ändern">
+            <button type="button" onclick="pendingDishPhotoTargetId = ${item.id}; document.getElementById('dishFileInput').click();" class="px-2 py-1 rounded bg-amber-800/80 hover:bg-amber-700 text-white" title="${UI_TEXT[currentLang].lightboxChangePhoto}">
               <i class="fa-solid fa-camera"></i>
             </button>
-            <button type="button" onclick="deleteDishFromAdmin(${item.id})" class="px-2 py-1 rounded bg-rose-900/80 hover:bg-rose-700 text-white" title="Löschen">
+            <button type="button" onclick="deleteDishFromAdmin(${item.id})" class="px-2 py-1 rounded bg-rose-900/80 hover:bg-rose-700 text-white" title="${currentLang === 'fa' ? 'حذف' : 'Löschen'}">
               <i class="fa-solid fa-trash"></i>
             </button>
           </div>
@@ -2130,7 +2441,10 @@ ${lines}
       } catch (e) {}
     }
 
-    window.onload = function () {
+    function initAppOnce() {
+      if (window.__mazarAppInitialized) return;
+      window.__mazarAppInitialized = true;
+
       resizeCanvas();
       initDiamonds();
       animateDiamonds();
@@ -2143,9 +2457,16 @@ ${lines}
       setLanguage('de');
       setPreviewMode('desktop');
 
+      renderBrandTypewriterFrame();
+      clearTimeout(brandTimer);
+      brandTimer = setTimeout(stepBrandTypewriter, 1900);
+
       refreshFromGlobalIfNeeded(true);
       setInterval(() => refreshFromGlobalIfNeeded(false), 30000);
-    };
+    }
+
+    window.addEventListener('DOMContentLoaded', initAppOnce);
+    window.addEventListener('load', initAppOnce);
   </script>
 </body>
 </html>
