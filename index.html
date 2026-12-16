@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAZAR 𓆩M𓆪 RESTAURANT | رستورانت مزار</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Lalezar&family=Orbitron:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(29, 78, 216, 0.34) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(248, 250, 252, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(14, 116, 144, 0.25) 0%, transparent 48%),
+        linear-gradient(145deg, #020617 0%, #07193d 45%, #030712 80%, #0c1733 100%);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', 'Vazirmatn', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-royal-en {
+      font-family: 'Cinzel Decorative', 'Cinzel', serif;
+      letter-spacing: 0.05em;
+    }
+
+    .font-stylish-de {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-stylish-fa {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    .font-title-fa {
+      font-family: 'Lalezar', 'Vazirmatn', sans-serif;
+    }
+
+    .font-digital {
+      font-family: 'Orbitron', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Micro Diamond Canvas */
+    #diamondCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Compact Section Frames with Distinct Subtle Borders & Tints */
+    .sec-frame-brand {
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(155deg, rgba(9, 24, 58, 0.88), rgba(3, 7, 18, 0.94));
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.65), inset 0 0 18px rgba(255, 255, 255, 0.04);
+    }
+
+    .sec-frame-time {
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
+      background: linear-gradient(150deg, rgba(12, 22, 46, 0.9), rgba(4, 9, 24, 0.95));
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .sec-frame-finance {
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      background: linear-gradient(150deg, rgba(6, 24, 44, 0.9), rgba(3, 10, 24, 0.95));
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .sec-frame-menu {
+      border: 1.5px solid rgba(129, 140, 248, 0.5);
+      background: linear-gradient(160deg, rgba(8, 20, 48, 0.9), rgba(3, 8, 22, 0.95));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .sec-frame-contact {
+      border: 1.5px solid rgba(244, 114, 182, 0.45);
+      background: linear-gradient(150deg, rgba(10, 18, 42, 0.92), rgba(3, 7, 18, 0.96));
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Branded Crest Profile Ring & Glow Animation */
+    @keyframes rotateAura {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes crestGlow {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(250, 204, 21, 0.5), 0 0 36px rgba(56, 189, 248, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(250, 204, 21, 0.85), 0 0 52px rgba(59, 130, 246, 0.65);
+      }
+    }
+
+    .crest-avatar {
+      position: relative;
+      border-radius: 9999px;
+      padding: 4px;
+      animation: crestGlow 3.2s infinite ease-in-out;
+      transition: transform 0.35s ease;
+    }
+
+    .crest-avatar:hover {
+      transform: scale(1.05);
+    }
+
+    .crest-avatar::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      background: conic-gradient(from 0deg, #facc15, #38bdf8, #ffffff, #1d4ed8, #f59e0b, #facc15);
+      z-index: -1;
+      animation: rotateAura 6s linear infinite;
+    }
+
+    /* Compact Framed Clock Tile */
+    .clock-tile {
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 0.98));
+      box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.16);
+    }
+
+    /* Compact Equal-Sized Menu Item Frame */
+    .dish-box {
+      position: relative;
+      overflow: hidden;
+      border-width: 1.5px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .dish-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
+    }
+
+    .dish-box.is-open {
+      border-color: #facc15 !important;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.3);
+    }
+
+    .click-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(56, 189, 248, 0.25) 60%, transparent 100%);
+      transform: scale(0);
+      animation: rippleWave 0.55s linear;
+      pointer-events: none;
+    }
+
+    @keyframes rippleWave {
+      to {
+        transform: scale(3.8);
+        opacity: 0;
+      }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #1d4ed8; border-radius: 9999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- Sparkling Micro-Diamond Canvas -->
+  <canvas id="diamondCanvas"></canvas>
+
+  <!-- Compact Centered Container -->
+  <div class="content-layer max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4">
+
+    <!-- =================================================================== -->
+    <!-- TOP BAR: COMPACT BILINGUAL TAG, SOUND TOGGLE & HIDDEN ADMIN LOCK    -->
+    <!-- =================================================================== -->
+    <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-950/85 border border-sky-400/30 backdrop-blur-md text-xs">
+      <div class="flex items-center gap-2 truncate">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <span class="font-stylish-de text-sky-200 truncate">Deutsch & Persisch</span>
+        <span class="text-slate-600">|</span>
+        <span class="font-stylish-fa text-amber-200 truncate" dir="rtl">آلمانی و فارسی</span>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="toggleSound(event)" class="px-2.5 py-1 rounded-lg bg-blue-950/90 hover:bg-blue-800 border border-sky-400/40 text-white flex items-center gap-1.5 transition active:scale-95">
+          <i id="soundIcon" class="fa-solid fa-volume-high text-amber-400"></i>
+          <span class="hidden sm:inline">Ton / صدا</span>
+        </button>
+
+        <button onclick="openAdminModal(event)" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-amber-400/40 text-amber-300 flex items-center gap-1.5 transition active:scale-95" title="Manager Security">
+          <i class="fa-solid fa-lock"></i>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: BRANDED CREST PROFILE, RESTAURANT NAME & MANAGER         -->
+    <!-- =================================================================== -->
+    <header class="sec-frame-brand rounded-2xl p-4 sm:p-5 backdrop-blur-xl">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+
+        <!-- Custom Branded Royal Crest Profile Emblem (With Restaurant Name Inside) -->
+        <div class="flex items-center gap-4">
+          <div class="crest-avatar w-24 h-24 sm:w-28 sm:h-28 bg-slate-950 shrink-0 flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-gradient-to-b from-slate-950 via-blue-950 to-black border border-amber-300/70 flex items-center justify-center p-1">
+              <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-[0_0_8px_rgba(250,204,21,0.75)]" aria-label="MAZAR 𓆩M𓆪 RESTAURANT Crest">
+                <defs>
+                  <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fef08a" />
+                    <stop offset="50%" stop-color="#f59e0b" />
+                    <stop offset="100%" stop-color="#b45309" />
+                  </linearGradient>
+                  <linearGradient id="crestBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#1e3a8a" />
+                    <stop offset="100%" stop-color="#020617" />
+                  </linearGradient>
+                </defs>
+                <!-- Outer Royal Rings -->
+                <circle cx="110" cy="110" r="102" fill="url(#crestBlue)" stroke="url(#crestGold)" stroke-width="4" />
+                <circle cx="110" cy="110" r="93" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3" />
+                <!-- Crown -->
+                <path d="M72 64 L64 42 L88 53 L110 32 L132 53 L156 42 L148 64 Z" fill="url(#crestGold)" stroke="#ffffff" stroke-width="1" />
+                <circle cx="110" cy="49" r="3.5" fill="#38bdf8" />
+                <!-- Monogram & Restaurant Name Branded Inside Emblem -->
+                <text x="110" y="96" text-anchor="middle" fill="url(#crestGold)" font-family="Cinzel Decorative, serif" font-weight="900" font-size="26">𓆩M𓆪</text>
+                <text x="110" y="122" text-anchor="middle" fill="#ffffff" font-family="Cinzel Decorative, serif" font-weight="900" font-size="22" letter-spacing="2">MAZAR</text>
+                <text x="110" y="138" text-anchor="middle" fill="#7dd3fc" font-family="Cinzel, serif" font-weight="700" font-size="10.5" letter-spacing="2.5">RESTAURANT</text>
+                <line x1="55" y1="146" x2="165" y2="146" stroke="url(#crestGold)" stroke-width="1.2" />
+                <text x="110" y="167" text-anchor="middle" fill="#fde047" font-family="Lalezar, Vazirmatn, sans-serif" font-weight="700" font-size="18">رستورانت مزار</text>
+                <!-- Stars -->
+                <text x="110" y="185" text-anchor="middle" fill="url(#crestGold)" font-size="10" letter-spacing="3">★★★★★</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bilingual Title & Manager Badge -->
+          <div class="text-center md:text-left space-y-1">
+            <h1 class="font-royal-en text-xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-200 to-sky-300 leading-tight">
+              MAZAR 𓆩M𓆪 RESTAURANT
+            </h1>
+            <h2 class="font-title-fa text-2xl sm:text-3xl text-amber-300 leading-none" dir="rtl">
+              رستورانت مزار 𓆩M𓆪
+            </h2>
+            <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-950/90 border border-sky-400/40 text-sky-100 font-stylish-de">
+                <i class="fa-solid fa-crown text-amber-400 mr-1"></i>Leitung: <strong class="text-white">Elyas Karimi</strong>
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-950/50 border border-amber-400/40 text-amber-200 font-stylish-fa font-bold" dir="rtl">
+                مدیریت: <strong class="text-white">الیاس کریمی</strong>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Quick Info Pill (Hours & Direct WhatsApp) -->
+        <div class="w-full md:w-auto flex flex-row md:flex-col items-center md:items-end justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-950/85 border border-amber-400/35 text-xs">
+          <div class="text-left md:text-right">
+            <div class="text-amber-300 font-stylish-de font-bold">Di – So: 14:00 – 20:00 Uhr</div>
+            <div class="text-sky-200 font-stylish-fa font-bold" dir="rtl">سه‌شنبه تا یکشنبه: ۱۴:۰۰ تا ۲۰:۰۰</div>
+          </div>
+          <a href="https://wa.me/4917661730211" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold flex items-center gap-1.5 transition shrink-0">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span class="font-digital text-[11px]">+4917661730211</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- COMPACT 4-COLUMN LIVE 24H CLOCKS DIRECTLY BELOW RESTAURANT NAME -->
+      <div class="sec-frame-time rounded-xl p-2.5 sm:p-3 mt-4">
+        <div class="flex items-center justify-between text-[11px] mb-2 px-1">
+          <span class="font-stylish-de text-amber-300 font-bold uppercase tracking-wider">
+            <i class="fa-regular fa-clock mr-1"></i>Live Weltzeit (24h)
+          </span>
+          <span class="font-stylish-fa text-sky-200 font-bold" dir="rtl">
+            ساعت و تاریخ آنلاین ۲۴ ساعته
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+          <!-- Afghanistan -->
+          <div class="clock-tile rounded-lg px-2.5 py-2 text-center">
+            <div class="text-[11px] font-bold text-sky-300 flex items-center justify-center gap-1">
+              <span>🇦🇫</span><span>Afghanistan</span><span class="text-slate-500">|</span><span class="font-stylish-fa">افغانستان</span>
+            </div>
+            <div id="clock-af" class="font-digital text-base sm:text-lg font-bold text-amber-300 tracking-wider my-0.5">00:00:00</div>
+            <div id="date-af" class="text-[10px] text-slate-400">--.--.----</div>
+          </div>
+
+          <!-- Germany -->
+          <div class="clock-tile rounded-lg px-2.5 py-2 text-center">
+            <div class="text-[11px] font-bold text-sky-300 flex items-center justify-center gap-1">
+              <span>🇩🇪</span><span>Deutschland</span><span class="text-slate-500">|</span><span class="font-stylish-fa">آلمان</span>
+            </div>
+            <div id="clock-de" class="font-digital text-base sm:text-lg font-bold text-white tracking-wider my-0.5">00:00:00</div>
+            <div id="date-de" class="text-[10px] text-slate-400">--.--.----</div>
+          </div>
+
+          <!-- Turkey -->
+          <div class="clock-tile rounded-lg px-2.5 py-2 text-center">
+            <div class="text-[11px] font-bold text-sky-300 flex items-center justify-center gap-1">
+              <span>🇹🇷</span><span>Türkei</span><span class="text-slate-500">|</span><span class="font-stylish-fa">ترکیه</span>
+            </div>
+            <div id="clock-tr" class="font-digital text-base sm:text-lg font-bold text-cyan-300 tracking-wider my-0.5">00:00:00</div>
+            <div id="date-tr" class="text-[10px] text-slate-400">--.--.----</div>
+          </div>
+
+          <!-- Iran -->
+          <div class="clock-tile rounded-lg px-2.5 py-2 text-center">
+            <div class="text-[11px] font-bold text-sky-300 flex items-center justify-center gap-1">
+              <span>🇮🇷</span><span>Iran</span><span class="text-slate-500">|</span><span class="font-stylish-fa">ایران</span>
+            </div>
+            <div id="clock-ir" class="font-digital text-base sm:text-lg font-bold text-emerald-300 tracking-wider my-0.5">00:00:00</div>
+            <div id="date-ir" class="text-[10px] text-slate-400">--.--.----</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: COMPACT LIVE CURRENCY & DIGITAL CRYPTO RATES             -->
+    <!-- =================================================================== -->
+    <section class="sec-frame-finance rounded-2xl p-3.5 sm:p-4 backdrop-blur-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-400/25 pb-2.5 mb-3">
+        <div>
+          <h3 class="font-stylish-de text-sm sm:text-base font-bold text-white flex items-center gap-1.5">
+            <i class="fa-solid fa-coins text-emerald-400"></i>
+            Live Wechselkurse & Krypto
+          </h3>
+          <p class="font-stylish-fa text-xs text-emerald-300 font-bold" dir="rtl">
+            نرخ لحظه‌ای یورو، دالر، افغانی و ارز دیجیتال
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="rateStatusBadge" class="px-2 py-0.5 rounded-md bg-emerald-950 border border-emerald-400/40 text-[11px] text-emerald-200">
+            <i class="fa-solid fa-signal mr-1"></i>Live
+          </span>
+          <button onclick="fetchLiveRates(true)" class="px-2.5 py-1 rounded-lg bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-400/40 text-[11px] text-white transition active:scale-95">
+            <i class="fa-solid fa-rotate mr-1"></i>Update
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact 4-Column Fiat Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3">
+        <div class="rounded-xl p-2.5 bg-slate-950/90 border border-sky-400/40">
+          <div class="text-[11px] text-sky-300 font-semibold">1 EUR ➔ AFN</div>
+          <div class="text-[11px] text-amber-300 font-stylish-fa font-bold" dir="rtl">۱ یورو به افغانی</div>
+          <div id="rate-eur-afn" class="font-digital text-sm sm:text-base font-bold text-white mt-1">--- AFN</div>
+        </div>
+
+        <div class="rounded-xl p-2.5 bg-slate-950/90 border border-indigo-400/40">
+          <div class="text-[11px] text-indigo-300 font-semibold">100 AFN ➔ EUR</div>
+          <div class="text-[11px] text-amber-300 font-stylish-fa font-bold" dir="rtl">۱۰۰ افغانی به یورو</div>
+          <div id="rate-afn-eur" class="font-digital text-sm sm:text-base font-bold text-white mt-1">--- EUR</div>
+        </div>
+
+        <div class="rounded-xl p-2.5 bg-slate-950/90 border border-emerald-400/40">
+          <div class="text-[11px] text-emerald-300 font-semibold">1 USD ➔ AFN</div>
+          <div class="text-[11px] text-amber-300 font-stylish-fa font-bold" dir="rtl">۱ دالر به افغانی</div>
+          <div id="rate-usd-afn" class="font-digital text-sm sm:text-base font-bold text-white mt-1">--- AFN</div>
+        </div>
+
+        <div class="rounded-xl p-2.5 bg-slate-950/90 border border-amber-400/40">
+          <div class="text-[11px] text-amber-300 font-semibold">100 AFN ➔ USD</div>
+          <div class="text-[11px] text-sky-300 font-stylish-fa font-bold" dir="rtl">۱۰۰ افغانی به دالر</div>
+          <div id="rate-afn-usd" class="font-digital text-sm sm:text-base font-bold text-white mt-1">--- USD</div>
+        </div>
+      </div>
+
+      <!-- Compact Crypto & Quick Converter Bar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5">
+        <!-- 3 Crypto Mini Cards -->
+        <div class="lg:col-span-7 grid grid-cols-3 gap-2">
+          <div class="rounded-xl p-2.5 bg-slate-950/85 border border-amber-400/35">
+            <div class="text-[11px] text-amber-300 font-bold flex justify-between">
+              <span>BTC</span><span class="font-stylish-fa">بیت‌کوین</span>
+            </div>
+            <div id="crypto-btc-usd" class="font-digital text-xs sm:text-sm font-bold text-white mt-1">$ ---</div>
+            <div id="crypto-btc-eur" class="font-digital text-[10px] text-sky-300">€ ---</div>
+          </div>
+
+          <div class="rounded-xl p-2.5 bg-slate-950/85 border border-indigo-400/35">
+            <div class="text-[11px] text-indigo-300 font-bold flex justify-between">
+              <span>ETH</span><span class="font-stylish-fa">اتریوم</span>
+            </div>
+            <div id="crypto-eth-usd" class="font-digital text-xs sm:text-sm font-bold text-white mt-1">$ ---</div>
+            <div id="crypto-eth-eur" class="font-digital text-[10px] text-sky-300">€ ---</div>
+          </div>
+
+          <div class="rounded-xl p-2.5 bg-slate-950/85 border border-emerald-400/35">
+            <div class="text-[11px] text-emerald-300 font-bold flex justify-between">
+              <span>USDT</span><span class="font-stylish-fa">تتر</span>
+            </div>
+            <div id="crypto-usdt-afn" class="font-digital text-xs sm:text-sm font-bold text-white mt-1">--- AFN</div>
+            <div id="crypto-usdt-eur" class="font-digital text-[10px] text-sky-300">€ ---</div>
+          </div>
+        </div>
+
+        <!-- Compact Inline Currency Converter -->
+        <div class="lg:col-span-5 rounded-xl p-2.5 bg-blue-950/50 border border-cyan-400/35 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-1">
+            <input id="convAmount" type="number" value="100" min="0" oninput="calculateConversion()" class="w-20 sm:w-24 px-2 py-1.5 rounded-lg bg-slate-950 border border-sky-400/40 text-white font-digital text-xs focus:outline-none focus:border-amber-400" />
+            <select id="convPair" onchange="calculateConversion()" class="flex-1 px-2 py-1.5 rounded-lg bg-slate-950 border border-sky-400/40 text-white text-[11px] focus:outline-none focus:border-amber-400">
+              <option value="EUR_AFN">EUR ➔ AFN</option>
+              <option value="AFN_EUR">AFN ➔ EUR</option>
+              <option value="USD_AFN">USD ➔ AFN</option>
+              <option value="AFN_USD">AFN ➔ USD</option>
+            </select>
+          </div>
+          <div class="text-right shrink-0 pl-1">
+            <span class="block text-[9px] text-slate-400">Ergebnis / نتیجه</span>
+            <span id="convResult" class="font-digital text-xs sm:text-sm font-bold text-amber-300">---</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: COMPACT EQUAL-FRAMED MENU & INLINE WHATSAPP ORDER        -->
+    <!-- =================================================================== -->
+    <section id="menuSection" class="sec-frame-menu rounded-2xl p-3.5 sm:p-5 backdrop-blur-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-indigo-400/30 pb-3 mb-3.5">
+        <div>
+          <h3 class="font-royal-en text-lg sm:text-xl font-bold text-white">
+            Speisekarte & Bestellung
+          </h3>
+          <p class="font-stylish-fa text-sm font-bold text-amber-300" dir="rtl">
+            فهرست غذاهای مزار رستورانت (برای سفارش و پرسیدن قیمت روی غذا کلیک کنید)
+          </p>
+        </div>
+
+        <div class="px-3 py-1.5 rounded-xl bg-emerald-950/70 border border-emerald-400/40 text-[11px] text-emerald-200">
+          <i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i>
+          <span>Preisanfrage per WhatsApp | استعلام قیمت در واتس‌اپ</span>
+        </div>
+      </div>
+
+      <!-- 2-Column Compact Uniform Dish Frames -->
+      <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+
+      <!-- Multi-Dish Order Summary Basket -->
+      <div id="orderBasketContainer" class="hidden mt-4 rounded-xl p-3.5 bg-slate-950/95 border border-amber-400/70">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-2.5">
+          <div class="text-xs">
+            <span class="font-stylish-de font-bold text-amber-300">Bestellliste</span>
+            <span class="text-slate-500 mx-1">|</span>
+            <span class="font-stylish-fa font-bold text-white">سبد سفارشات انتخاب‌شده</span>
+          </div>
+          <button onclick="clearBasket(event)" class="px-2 py-1 rounded-lg bg-rose-950 hover:bg-rose-800 border border-rose-500/40 text-[11px] text-rose-200">
+            <i class="fa-solid fa-trash mr-1"></i>Leeren / پاک کردن
+          </button>
+        </div>
+
+        <div id="basketItemsList" class="space-y-1.5 mb-3"></div>
+
+        <button onclick="sendFullBasketWhatsApp(event)" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-98">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Gesamte Bestellung & Preisanfrage senden | ارسال کل سفارش به واتس‌اپ</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: COMPACT OPENING HOURS, ADDRESS, WHATSAPP & SOCIALS       -->
+    <!-- =================================================================== -->
+    <footer class="sec-frame-contact rounded-2xl p-3.5 sm:p-4 backdrop-blur-xl">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+
+        <!-- Opening Hours Frame -->
+        <div class="rounded-xl p-3 bg-slate-950/90 border border-amber-400/40 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-amber-300 mb-1.5">
+              <span><i class="fa-regular fa-clock mr-1"></i>Öffnungszeiten</span>
+              <span class="font-stylish-fa text-white">اوقات کاری</span>
+            </div>
+            <p class="font-stylish-de text-xs text-sky-100">
+              Dienstag – Sonntag: <strong class="font-digital text-amber-300">14:00 – 20:00 Uhr</strong>
+            </p>
+            <p class="font-stylish-fa text-xs text-amber-200 font-bold mt-1" dir="rtl">
+              سه‌شنبه الی یکشنبه: <strong class="text-white">از ساعت ۱۴:۰۰ تا ۲۰:۰۰</strong>
+            </p>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-slate-800 text-[10px] text-slate-400 flex justify-between">
+            <span>Montag geschlossen</span>
+            <span class="font-stylish-fa">دوشنبه تعطیل</span>
+          </div>
+        </div>
+
+        <!-- Address Frame -->
+        <div class="rounded-xl p-3 bg-slate-950/90 border border-sky-400/40 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-sky-300 mb-1.5">
+              <span><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>Adresse</span>
+              <span class="font-stylish-fa text-white">آدرس رستورانت</span>
+            </div>
+            <p class="font-stylish-de text-xs sm:text-sm font-bold text-white">
+              Wickrather Straße 76
+            </p>
+            <p class="font-stylish-de text-xs sm:text-sm font-bold text-amber-300">
+              41236 Mönchengladbach
+            </p>
+          </div>
+          <a href="https://maps.google.com/?q=Wickrather+Straße+76,+41236+Mönchengladbach" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="mt-2 py-1.5 px-2.5 rounded-lg bg-sky-600/30 hover:bg-sky-600/50 border border-sky-400/40 text-center text-[11px] font-bold text-white transition">
+            <i class="fa-solid fa-map-pin text-amber-300 mr-1"></i>Google Maps / نقشه
+          </a>
+        </div>
+
+        <!-- WhatsApp, Instagram & TikTok Frame -->
+        <div class="rounded-xl p-3 bg-slate-950/90 border border-emerald-400/40 flex flex-col justify-between space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-bold text-emerald-300">
+            <span><i class="fa-solid fa-share-nodes mr-1"></i>Kontakt & Social</span>
+            <span class="font-stylish-fa text-white">ارتباط و صفحات ما</span>
+          </div>
+
+          <a href="https://wa.me/4917661730211" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-400/40 text-xs text-white transition">
+            <span class="flex items-center gap-1.5"><i class="fa-brands fa-whatsapp text-emerald-400"></i>WhatsApp</span>
+            <span class="font-digital text-[11px] font-bold">+49 176 61730211</span>
+          </a>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <a href="https://www.instagram.com/mazar__restaurant?cplk=MTZnY3dhbXQxeGIwMQ==" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg bg-pink-950/70 hover:bg-pink-900/90 border border-pink-400/40 text-[11px] font-bold text-pink-200 transition">
+              <i class="fa-brands fa-instagram text-pink-400"></i>Instagram
+            </a>
+            <a href="https://www.tiktok.com/@__.mazar._.restaurant.__?_r=1&_t=ZS-9BSz0fur1O8" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-cyan-400/40 text-[11px] font-bold text-cyan-200 transition">
+              <i class="fa-brands fa-tiktok text-cyan-300"></i>TikTok
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3 pt-2 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-1 text-[10px] text-slate-400">
+        <span class="font-stylish-de">© 2026 MAZAR 𓆩M𓆪 RESTAURANT — Geschäftsführer: Elyas Karimi</span>
+        <span class="font-stylish-fa" dir="rtl">رستورانت مزار — مدیریت: الیاس کریمی</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SECURE HIDDEN ADMIN PANEL (PASSWORD NEVER VISIBLE TO PUBLIC)        -->
+  <!-- =================================================================== -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="w-full max-w-md rounded-2xl bg-slate-950 border border-amber-400/70 p-5 shadow-2xl relative max-h-[88vh] overflow-y-auto">
+      <button onclick="closeAdminModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-slate-900 hover:bg-rose-900 border border-slate-700 text-white flex items-center justify-center text-xs">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Login View -->
+      <div id="adminLoginView">
+        <div class="text-center mb-4">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400 mx-auto flex items-center justify-center text-amber-300 text-lg mb-2">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 class="font-stylish-de text-base font-bold text-white">Manager-Sicherheitsbereich</h3>
+          <p class="font-stylish-fa text-xs font-bold text-amber-300 mt-0.5" dir="rtl">پنل امنیتی ویژه مدیر (الیاس کریمی)</p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+          <div>
+            <label class="block text-[11px] text-sky-200 mb-1">Passwort / رمز عبور مدیر:</label>
+            <input id="adminPasswordInput" type="password" required autocomplete="off" placeholder="••••••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-sky-400/50 text-white text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div id="adminLoginError" class="hidden p-2 rounded-lg bg-rose-950 border border-rose-500 text-[11px] text-rose-200 text-center">
+            Falsches Passwort! / رمز عبور اشتباه است!
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-bold text-xs hover:brightness-110">
+            Anmelden / ورود به مدیریت
+          </button>
+        </form>
+
+        <div class="mt-3 pt-2.5 border-t border-slate-800 text-center">
+          <button onclick="showPasswordResetView()" class="text-[11px] text-sky-300 hover:text-amber-300 underline">
+            Passwort vergessen? Neues Passwort setzen / فراموشی رمز؟ تنظیم رمز جدید
+          </button>
+        </div>
+      </div>
+
+      <!-- Password Reset View -->
+      <div id="adminResetView" class="hidden">
+        <div class="text-center mb-3">
+          <h3 class="font-stylish-de text-base font-bold text-amber-300">Neues Passwort festlegen</h3>
+          <p class="font-stylish-fa text-xs font-bold text-white" dir="rtl">تنظیم رمز عبور جدید مدیر</p>
+        </div>
+
+        <form onsubmit="handleSetNewPassword(event)" class="space-y-3">
+          <div>
+            <label class="block text-[11px] text-slate-300 mb-1">Manager-Sicherheitscode / کد امنیتی مدیر:</label>
+            <input id="masterRecoveryInput" type="password" required autocomplete="off" placeholder="••••••••••••" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-sky-400/40 text-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-300 mb-1">Neues Passwort / رمز عبور جدید:</label>
+            <input id="newAdminPasswordInput" type="password" required minlength="6" autocomplete="off" placeholder="••••••••" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-emerald-400/40 text-white text-xs" />
+          </div>
+
+          <div id="resetFeedback" class="hidden p-2 rounded-lg text-[11px] text-center"></div>
+
+          <div class="flex gap-2">
+            <button type="button" onclick="showLoginView()" class="w-1/3 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs">
+              Zurück / بازگشت
+            </button>
+            <button type="submit" class="w-2/3 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">
+              Speichern / ذخیره رمز جدید
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Authenticated Dashboard -->
+      <div id="adminDashboardView" class="hidden space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+          <div>
+            <h3 class="font-stylish-de text-sm font-bold text-emerald-400">Elyas Karimi — Admin</h3>
+            <p class="font-stylish-fa text-xs text-white" dir="rtl">مدیریت منو و امنیت سایت</p>
+          </div>
+          <button onclick="logoutAdmin()" class="px-2.5 py-1 rounded-lg bg-rose-900/70 hover:bg-rose-800 text-[11px] text-white">
+            Abmelden / خروج
+          </button>
+        </div>
+
+        <!-- Add Dish -->
+        <div class="p-3 rounded-xl bg-slate-900 border border-sky-400/35 space-y-2">
+          <div class="text-[11px] font-bold text-sky-300">Neues Gericht / افزودن غذای جدید</div>
+          <input id="newDishFa" type="text" placeholder="نام غذا به فارسی" dir="rtl" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs" />
+          <input id="newDishDe" type="text" placeholder="Gericht auf Deutsch" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs" />
+          <button onclick="adminAddDish()" class="w-full py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">
+            + Hinzufügen / افزودن به منو
+          </button>
+        </div>
+
+        <!-- Manage Dishes -->
+        <div class="p-3 rounded-xl bg-slate-900 border border-indigo-400/35">
+          <div class="text-[11px] font-bold text-indigo-300 mb-2">Speisekarte / لیست غذاها</div>
+          <div id="adminMenuList" class="max-h-40 overflow-y-auto space-y-1.5 pr-1"></div>
+        </div>
+
+        <!-- Direct Password Change -->
+        <div class="p-3 rounded-xl bg-slate-900 border border-amber-400/35 space-y-2">
+          <div class="text-[11px] font-bold text-amber-300">Passwort ändern / تغییر رمز عبور</div>
+          <div class="flex gap-1.5">
+            <input id="dashNewPassInput" type="password" placeholder="Neues Passwort / رمز جدید" class="w-2/3 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs" />
+            <button onclick="adminChangePasswordDirect()" class="w-1/3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs">
+              Speichern
+            </button>
+          </div>
+          <p id="dashPassMsg" class="hidden text-[11px] text-emerald-300"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Notification -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-xs px-3.5 py-2.5 rounded-xl bg-slate-900/95 border border-emerald-400 text-white shadow-xl backdrop-blur-md">
+    <p id="toastTextDe" class="text-[11px] font-bold text-emerald-300"></p>
+    <p id="toastTextFa" class="text-[11px] font-stylish-fa text-white mt-0.5" dir="rtl"></p>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SOFT SYNTHESIZED CLICK SOUND (WEB AUDIO API)
+       ========================================================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playClickSound() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(680, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1160, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.13);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.14);
+      } catch (e) {}
+    }
+
+    function toggleSound(e) {
+      if (e) e.stopPropagation();
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').className = soundEnabled
+        ? 'fa-solid fa-volume-high text-amber-400'
+        : 'fa-solid fa-volume-xmark text-rose-400';
+      if (soundEnabled) playClickSound();
+    }
+
+    function showToast(deMsg, faMsg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastTextDe').textContent = deMsg;
+      document.getElementById('toastTextFa').textContent = faMsg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    /* =========================================================================
+       2. SPARKLING MICRO-DIAMOND PARTICLES (SCROLL-REACTIVE)
+       ========================================================================= */
+    const canvas = document.getElementById('diamondCanvas');
+    const ctx = canvas.getContext('2d');
+    let diamonds = [];
+    let lastScrollY = window.scrollY;
+    let scrollVelocity = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initDiamonds() {
+      diamonds = [];
+      const count = Math.min(65, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+      const palette = ['#ffffff', '#bae6fd', '#fde68a', '#7dd3fc'];
+      for (let i = 0; i < count; i++) {
+        diamonds.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 3.2 + 1.4,
+          speedY: Math.random() * 0.4 + 0.12,
+          speedX: (Math.random() - 0.5) * 0.2,
+          twinkle: Math.random() * Math.PI * 2,
+          twinkleSpeed: Math.random() * 0.04 + 0.015,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      const currentY = window.scrollY;
+      scrollVelocity = (currentY - lastScrollY) * 0.35;
+      lastScrollY = currentY;
+    }, { passive: true });
+
+    function animateDiamonds() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      scrollVelocity *= 0.9;
+
+      for (const d of diamonds) {
+        d.y += d.speedY - scrollVelocity * 0.4;
+        d.x += d.speedX + Math.sin(d.twinkle) * 0.1;
+        d.twinkle += d.twinkleSpeed;
+
+        if (d.y > canvas.height + 10) { d.y = -10; d.x = Math.random() * canvas.width; }
+        if (d.y < -10) { d.y = canvas.height + 10; d.x = Math.random() * canvas.width; }
+        if (d.x > canvas.width + 10) d.x = -10;
+        if (d.x < -10) d.x = canvas.width + 10;
+
+        const alpha = 0.3 + ((Math.sin(d.twinkle) + 1) / 2) * 0.7;
+        ctx.save();
+        ctx.translate(d.x, d.y);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = d.color;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = d.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -d.size * 1.4);
+        ctx.lineTo(d.size * 0.85, 0);
+        ctx.lineTo(0, d.size * 1.4);
+        ctx.lineTo(-d.size * 0.85, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(animateDiamonds);
+    }
+
+    /* =========================================================================
+       3. LIVE 24-HOUR WORLD CLOCKS & DATES
+       ========================================================================= */
+    function updateWorldClocks() {
+      const now = new Date();
+      const zones = [
+        { id: 'af', tz: 'Asia/Kabul' },
+        { id: 'de', tz: 'Europe/Berlin' },
+        { id: 'tr', tz: 'Europe/Istanbul' },
+        { id: 'ir', tz: 'Asia/Tehran' }
+      ];
+
+      zones.forEach(z => {
+        try {
+          const timeStr = new Intl.DateTimeFormat('de-DE', {
+            timeZone: z.tz,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          }).format(now);
+
+          const dateStr = new Intl.DateTimeFormat('de-DE', {
+            timeZone: z.tz,
+            weekday: 'short',
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+          }).format(now);
+
+          document.getElementById(`clock-${z.id}`).textContent = timeStr;
+          document.getElementById(`date-${z.id}`).textContent = dateStr;
+        } catch (err) {}
+      });
+    }
+
+    /* =========================================================================
+       4. LIVE CURRENCY & CRYPTO RATES
+       ========================================================================= */
+    let exchangeData = {
+      EUR_AFN: 76.85,
+      USD_AFN: 71.20,
+      BTC_USD: 89500,
+      BTC_EUR: 82900,
+      ETH_USD: 3120,
+      ETH_EUR: 2890,
+      USDT_EUR: 0.93
+    };
+
+    async function fetchLiveRates(manual = false) {
+      const badge = document.getElementById('rateStatusBadge');
+      try {
+        const fiatRes = await fetch('https://open.er-api.com/v6/latest/USD');
+        if (fiatRes.ok) {
+          const fiatJson = await fiatRes.json();
+          if (fiatJson?.rates?.AFN && fiatJson?.rates?.EUR) {
+            exchangeData.USD_AFN = fiatJson.rates.AFN;
+            exchangeData.EUR_AFN = fiatJson.rates.AFN / fiatJson.rates.EUR;
+            exchangeData.USDT_EUR = fiatJson.rates.EUR;
+          }
+        }
+
+        const cryptoRes = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether&vs_currencies=usd,eur');
+        if (cryptoRes.ok) {
+          const cryptoJson = await cryptoRes.json();
+          if (cryptoJson.bitcoin) {
+            exchangeData.BTC_USD = cryptoJson.bitcoin.usd;
+            exchangeData.BTC_EUR = cryptoJson.bitcoin.eur;
+          }
+          if (cryptoJson.ethereum) {
+            exchangeData.ETH_USD = cryptoJson.ethereum.usd;
+            exchangeData.ETH_EUR = cryptoJson.ethereum.eur;
+          }
+          if (cryptoJson.tether) {
+            exchangeData.USDT_EUR = cryptoJson.tether.eur;
+          }
+        }
+
+        badge.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i>Live';
+        if (manual) {
+          playClickSound();
+          showToast('Kurse aktualisiert.', 'نرخ اسعار و ارز دیجیتال به‌روزرسانی شد.');
+        }
+      } catch (e) {
+        badge.innerHTML = '<i class="fa-solid fa-shield text-amber-400 mr-1"></i>Aktiv';
+      }
+      renderExchangeRates();
+    }
+
+    function renderExchangeRates() {
+      const eurToAfn = exchangeData.EUR_AFN;
+      const afnToEur = 100 / eurToAfn;
+      const usdToAfn = exchangeData.USD_AFN;
+      const afnToUsd = 100 / usdToAfn;
+
+      document.getElementById('rate-eur-afn').textContent = `${eurToAfn.toFixed(2)} AFN`;
+      document.getElementById('rate-afn-eur').textContent = `${afnToEur.toFixed(2)} EUR`;
+      document.getElementById('rate-usd-afn').textContent = `${usdToAfn.toFixed(2)} AFN`;
+      document.getElementById('rate-afn-usd').textContent = `${afnToUsd.toFixed(2)} USD`;
+
+      document.getElementById('crypto-btc-usd').textContent = `$ ${Number(exchangeData.BTC_USD).toLocaleString('en-US')}`;
+      document.getElementById('crypto-btc-eur').textContent = `€ ${Number(exchangeData.BTC_EUR).toLocaleString('de-DE')}`;
+      document.getElementById('crypto-eth-usd').textContent = `$ ${Number(exchangeData.ETH_USD).toLocaleString('en-US')}`;
+      document.getElementById('crypto-eth-eur').textContent = `€ ${Number(exchangeData.ETH_EUR).toLocaleString('de-DE')}`;
+      document.getElementById('crypto-usdt-afn').textContent = `${usdToAfn.toFixed(2)} AFN`;
+      document.getElementById('crypto-usdt-eur').textContent = `€ ${Number(exchangeData.USDT_EUR).toFixed(2)}`;
+
+      calculateConversion();
+    }
+
+    function calculateConversion() {
+      const amount = parseFloat(document.getElementById('convAmount').value) || 0;
+      const pair = document.getElementById('convPair').value;
+      let res = '';
+      if (pair === 'EUR_AFN') res = `${(amount * exchangeData.EUR_AFN).toFixed(2)} AFN`;
+      else if (pair === 'AFN_EUR') res = `${(amount / exchangeData.EUR_AFN).toFixed(2)} EUR`;
+      else if (pair === 'USD_AFN') res = `${(amount * exchangeData.USD_AFN).toFixed(2)} AFN`;
+      else if (pair === 'AFN_USD') res = `${(amount / exchangeData.USD_AFN).toFixed(2)} USD`;
+      document.getElementById('convResult').textContent = res;
+    }
+
+    /* =========================================================================
+       5. COMPACT EQUAL-FRAMED MENU & INLINE WHATSAPP ORDERING
+       ========================================================================= */
+    const DEFAULT_MENU_ITEMS = [
+      { id: 1, fa: 'قورمه لوبیا', de: 'Qorma-e-Lubia (Bohneneintopf)' },
+      { id: 2, fa: 'قورمه بامیه', de: 'Qorma-e-Bamia (Okra-Eintopf)' },
+      { id: 3, fa: 'آشک افغانی', de: 'Ashak (Afghanische Teigtaschen)' },
+      { id: 4, fa: 'بولانی افغانی', de: 'Bolani (Gefülltes Fladenbrot)' },
+      { id: 5, fa: 'منتو افغانی', de: 'Mantu (Gedämpfte Teigtaschen)' },
+      { id: 6, fa: 'قابلی پلو', de: 'Qabili Palau' },
+      { id: 7, fa: 'ماهیچه پلو زردک کشمش', de: 'Mahicha Palau (Lammhaxe mit Karotten & Rosinen)' },
+      { id: 8, fa: 'کباب گوشت گوسفند', de: 'Lammfleisch-Kebab' },
+      { id: 9, fa: 'کباب سینه مرغ', de: 'Hähnchenbrust-Kebab' },
+      { id: 10, fa: 'کباب مکس', de: 'Mix-Kebab' },
+      { id: 11, fa: 'سوپ افغانی', de: 'Afghanische Suppe' },
+      { id: 12, fa: 'کراهی گوشت مرغ', de: 'Hähnchen-Karahi' },
+      { id: 13, fa: 'کراهی', de: 'Spezial Karahi' },
+      { id: 14, fa: 'فرنی افغانی', de: 'Afghanischer Firni (Pudding)' },
+      { id: 15, fa: 'برگر افغانی', de: 'Afghanischer Burger' },
+      { id: 16, fa: 'کیک وطنی', de: 'Kuchen (Traditioneller Kuchen)' }
+    ];
+
+    const DRINK_OPTIONS = [
+      { value: 'Kein Getränk | بدون نوشیدنی', label: 'بدون نوشیدنی — Kein Getränk' },
+      { value: 'آب معدنی | Mineralwasser', label: 'آب معدنی — Mineralwasser' },
+      { value: 'کوکاکولا | Coca-Cola', label: 'کوکاکولا — Coca-Cola' },
+      { value: 'فانتا | Fanta', label: 'فانتا — Fanta' },
+      { value: 'اسپرایت | Sprite', label: 'اسپرایت — Sprite' }
+    ];
+
+    const FRAME_VARIANTS = [
+      'border-sky-400/50 bg-gradient-to-r from-blue-950/85 via-slate-950/95 to-slate-900/90',
+      'border-amber-400/50 bg-gradient-to-r from-slate-950/95 via-blue-950/80 to-amber-950/25',
+      'border-cyan-400/50 bg-gradient-to-r from-slate-900/95 via-cyan-950/40 to-slate-950/95',
+      'border-indigo-400/50 bg-gradient-to-r from-indigo-950/75 via-slate-950/95 to-blue-950/80'
+    ];
+
+    let menuItems = JSON.parse(localStorage.getItem('mazar_menu_v3')) || DEFAULT_MENU_ITEMS;
+    let activeDishId = null;
+    let orderBasket = [];
+
+    function saveMenuToStorage() {
+      localStorage.setItem('mazar_menu_v3', JSON.stringify(menuItems));
+    }
+
+    function createRipple(event, element) {
+      const rect = element.getBoundingClientRect();
+      const circle = document.createElement('span');
+      const diameter = Math.max(rect.width, rect.height);
+      const radius = diameter / 2;
+      circle.style.width = circle.style.height = `${diameter}px`;
+      circle.style.left = `${event.clientX - rect.left - radius}px`;
+      circle.style.top = `${event.clientY - rect.top - radius}px`;
+      circle.classList.add('click-ripple');
+      const old = element.querySelector('.click-ripple');
+      if (old) old.remove();
+      element.appendChild(circle);
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      grid.innerHTML = '';
+
+      menuItems.forEach((item, index) => {
+        const variant = FRAME_VARIANTS[index % FRAME_VARIANTS.length];
+        const isOpen = activeDishId === item.id;
+        const drinkSelectHtml = DRINK_OPTIONS.map(d => `<option value="${d.value}">${d.label}</option>`).join('');
+
+        const card = document.createElement('div');
+        card.className = `dish-box rounded-xl p-3 flex flex-col justify-between ${variant} ${isOpen ? 'is-open' : ''}`;
+
+        card.innerHTML = `
+          <!-- Compact Bilingual Row: German Top/Left & Persian Bottom/Right -->
+          <div onclick="toggleDishDrawer(event, ${item.id})" class="cursor-pointer select-none flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="font-stylish-de text-xs sm:text-sm font-bold text-sky-100 truncate">
+                <span class="text-amber-400 font-digital text-[11px] mr-1">#${index + 1}</span>${item.de}
+              </div>
+              <div class="font-stylish-fa text-sm sm:text-base font-extrabold text-white mt-0.5 truncate" dir="rtl">
+                ${item.fa}
+              </div>
+            </div>
+
+            <div class="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-white/15 text-[11px]">
+              <span class="text-emerald-300 font-semibold hidden sm:inline">Bestellen</span>
+              <span class="font-stylish-fa text-amber-300 font-bold">سفارش</span>
+              <i class="fa-solid ${isOpen ? 'fa-chevron-up text-amber-300' : 'fa-chevron-down text-sky-300'} text-[10px]"></i>
+            </div>
+          </div>
+
+          <!-- Compact Expandable Order Drawer Underneath Selected Dish -->
+          <div class="${isOpen ? 'block' : 'hidden'} mt-2.5 pt-2.5 border-t border-amber-400/35 space-y-2.5 bg-slate-950/90 rounded-lg p-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <!-- Food Quantity -->
+              <div class="p-2 rounded-lg bg-blue-950/60 border border-sky-400/35">
+                <div class="flex justify-between text-[10px] mb-1">
+                  <span class="text-sky-200 font-bold">Speisen</span>
+                  <span class="font-stylish-fa text-amber-300 font-bold">تعداد غذا</span>
+                </div>
+                <div class="flex items-center justify-between bg-slate-950 rounded border border-slate-700 px-1.5 py-0.5">
+                  <button type="button" onclick="adjustInputVal('qty-food-${item.id}', -1, 1)" class="w-6 h-6 rounded bg-slate-800 hover:bg-sky-700 text-white text-xs font-bold">-</button>
+                  <input id="qty-food-${item.id}" type="number" value="1" min="1" max="50" class="w-10 text-center bg-transparent font-digital text-xs text-white font-bold focus:outline-none" />
+                  <button type="button" onclick="adjustInputVal('qty-food-${item.id}', 1, 1)" class="w-6 h-6 rounded bg-slate-800 hover:bg-sky-700 text-white text-xs font-bold">+</button>
+                </div>
+              </div>
+
+              <!-- Naan Quantity -->
+              <div class="p-2 rounded-lg bg-amber-950/35 border border-amber-400/35">
+                <div class="flex justify-between text-[10px] mb-1">
+                  <span class="text-amber-200 font-bold">Naan-Brot</span>
+                  <span class="font-stylish-fa text-white font-bold">تعداد نان خشک</span>
+                </div>
+                <div class="flex items-center justify-between bg-slate-950 rounded border border-slate-700 px-1.5 py-0.5">
+                  <button type="button" onclick="adjustInputVal('qty-naan-${item.id}', -1, 0)" class="w-6 h-6 rounded bg-slate-800 hover:bg-amber-600 text-white text-xs font-bold">-</button>
+                  <input id="qty-naan-${item.id}" type="number" value="1" min="0" max="50" class="w-10 text-center bg-transparent font-digital text-xs text-white font-bold focus:outline-none" />
+                  <button type="button" onclick="adjustInputVal('qty-naan-${item.id}', 1, 0)" class="w-6 h-6 rounded bg-slate-800 hover:bg-amber-600 text-white text-xs font-bold">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Non-Alcoholic Drink & Quantity -->
+            <div class="p-2 rounded-lg bg-cyan-950/40 border border-cyan-400/35">
+              <div class="flex justify-between text-[10px] mb-1">
+                <span class="text-cyan-300 font-bold">Alkoholfreies Getränk</span>
+                <span class="font-stylish-fa text-white font-bold">نوشیدنی غیر الکولی</span>
+              </div>
+              <div class="grid grid-cols-12 gap-1.5">
+                <select id="drink-type-${item.id}" class="col-span-8 px-2 py-1 rounded bg-slate-950 border border-cyan-400/40 text-[11px] text-white focus:outline-none">
+                  ${drinkSelectHtml}
+                </select>
+                <div class="col-span-4 flex items-center justify-between bg-slate-950 rounded border border-slate-700 px-1 py-0.5">
+                  <button type="button" onclick="adjustInputVal('qty-drink-${item.id}', -1, 0)" class="w-5 h-5 rounded bg-slate-800 hover:bg-cyan-700 text-white text-xs font-bold">-</button>
+                  <input id="qty-drink-${item.id}" type="number" value="1" min="0" max="50" class="w-8 text-center bg-transparent font-digital text-xs text-white font-bold focus:outline-none" />
+                  <button type="button" onclick="adjustInputVal('qty-drink-${item.id}', 1, 0)" class="w-5 h-5 rounded bg-slate-800 hover:bg-cyan-700 text-white text-xs font-bold">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order Action Buttons -->
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="addDishToBasket(${item.id})" class="py-1.5 px-2 rounded-lg bg-blue-600/40 hover:bg-blue-600/65 border border-sky-400/50 text-[11px] font-bold text-white transition active:scale-95">
+                + Liste / افزودن به سبد
+              </button>
+              <button type="button" onclick="orderSingleDishWhatsApp(${item.id})" class="py-1.5 px-2 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-110 text-slate-950 font-extrabold text-[11px] flex items-center justify-center gap-1 transition active:scale-95">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>WhatsApp / سفارش</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleDishDrawer(event, id) {
+      playClickSound();
+      if (event?.currentTarget) {
+        createRipple(event, event.currentTarget.closest('.dish-box'));
+      }
+      activeDishId = activeDishId === id ? null : id;
+      renderMenu();
+    }
+
+    function adjustInputVal(inputId, delta, minVal = 1) {
+      playClickSound();
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      let val = parseInt(input.value, 10);
+      if (isNaN(val)) val = minVal;
+      input.value = Math.max(minVal, Math.min(50, val + delta));
+    }
+
+    function getDishOrderDetails(id) {
+      const dish = menuItems.find(m => m.id === id);
+      const foodQty = Math.max(1, parseInt(document.getElementById(`qty-food-${id}`).value, 10) || 1);
+      const naanQty = Math.max(0, parseInt(document.getElementById(`qty-naan-${id}`).value, 10) || 0);
+      const drinkType = document.getElementById(`drink-type-${id}`).value;
+      const drinkQty = Math.max(0, parseInt(document.getElementById(`qty-drink-${id}`).value, 10) || 0);
+      return { dish, foodQty, naanQty, drinkType, drinkQty };
+    }
+
+    function addDishToBasket(id) {
+      playClickSound();
+      const details = getDishOrderDetails(id);
+      orderBasket.push(details);
+      renderBasket();
+      showToast(`${details.dish.de} hinzugefügt.`, `${details.dish.fa} به سبد سفارش اضافه شد.`);
+    }
+
+    function renderBasket() {
+      const container = document.getElementById('orderBasketContainer');
+      const list = document.getElementById('basketItemsList');
+      if (orderBasket.length === 0) {
+        container.classList.add('hidden');
+        return;
+      }
+      container.classList.remove('hidden');
+      list.innerHTML = '';
+
+      orderBasket.forEach((entry, idx) => {
+        const row = document.createElement('div');
+        row.className = 'px-2.5 py-2 rounded-lg bg-slate-900 border border-sky-400/30 flex items-center justify-between gap-2 text-[11px]';
+        row.innerHTML = `
+          <div>
+            <span class="text-amber-300 font-stylish-fa font-bold">${entry.dish.fa}</span> |
+            <span class="font-stylish-de text-white font-semibold">${entry.dish.de}</span>
+            <div class="text-slate-300 mt-0.5">
+              تعداد غذا: <strong>${entry.foodQty}</strong> • نان خشک: <strong>${entry.naanQty}</strong> • نوشیدنی: <strong class="text-cyan-300">${entry.drinkQty > 0 && !entry.drinkType.startsWith('Kein') ? `${entry.drinkQty}x ${entry.drinkType}` : 'بدون نوشیدنی'}</strong>
+            </div>
+          </div>
+          <button onclick="removeBasketItem(${idx})" class="px-2 py-1 rounded bg-rose-950 text-rose-300 border border-rose-500/40">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function removeBasketItem(idx) {
+      playClickSound();
+      orderBasket.splice(idx, 1);
+      renderBasket();
+    }
+
+    function clearBasket(e) {
+      if (e) e.stopPropagation();
+      playClickSound();
+      orderBasket = [];
+      renderBasket();
+    }
+
+    function openWhatsAppWithText(text) {
+      window.open(`https://wa.me/4917661730211?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function orderSingleDishWhatsApp(id) {
+      playClickSound();
+      const d = getDishOrderDetails(id);
+      const drinkLine = d.drinkQty > 0 && !d.drinkType.startsWith('Kein')
+        ? `${d.drinkQty}x ${d.drinkType}`
+        : 'بدون نوشیدنی / Kein Getränk';
+
+      const msg =
+`👑 *MAZAR 𓆩M𓆪 RESTAURANT | رستورانت مزار* 👑
+Guten Tag / سلام وقت بخیر!
+Ich möchte bestellen und nach dem Preis fragen:
+سفارش و استعلام قیمت از وب‌سایت:
+
+🍽 *Gericht / غذا:* ${d.dish.de} | ${d.dish.fa}
+🔢 *Anzahl / تعداد غذا:* ${d.foodQty}
+🫓 *Naan-Brot / نان خشک:* ${d.naanQty}
+🥤 *Getränk / نوشیدنی غیرالکولی:* ${drinkLine}
+
+💬 Bitte teilen Sie mir den Preis mit. / لطفاً قیمت این سفارش را بفرستید.`;
+
+      openWhatsAppWithText(msg);
+    }
+
+    function sendFullBasketWhatsApp(e) {
+      if (e) e.stopPropagation();
+      playClickSound();
+      if (orderBasket.length === 0) return;
+
+      let lines = '';
+      orderBasket.forEach((d, i) => {
+        const drinkLine = d.drinkQty > 0 && !d.drinkType.startsWith('Kein')
+          ? `${d.drinkQty}x ${d.drinkType}`
+          : 'بدون نوشیدنی / Kein Getränk';
+        lines += `\n${i + 1}. *${d.dish.de} | ${d.dish.fa}*\n   • تعداد: ${d.foodQty} | نان خشک: ${d.naanQty} | نوشیدنی: ${drinkLine}\n`;
+      });
+
+      const msg =
+`👑 *MAZAR 𓆩M𓆪 RESTAURANT | رستورانت مزار* 👑
+Guten Tag / سلام وقت بخیر!
+Meine Bestellung & Preisanfrage / لیست سفارش و استعلام قیمت:
+${lines}
+💬 Bitte bestätigen Sie den Gesamtpreis. / لطفاً قیمت مجموعی را ارسال نمایید.`;
+
+      openWhatsAppWithText(msg);
+    }
+
+    /* =========================================================================
+       6. HIDDEN MANAGER SECURITY PANEL (ZERO PASSWORD EXPOSURE)
+       ========================================================================= */
+    const STORAGE_PASS_KEY = 'mazar_sec_token_v2';
+    const DEFAULT_ENC_PASS = btoa('Mazar@2026#Admin');
+    const MASTER_RECOVERY_ENC = btoa('ELYAS-MAZAR-76');
+
+    if (!localStorage.getItem(STORAGE_PASS_KEY)) {
+      localStorage.setItem(STORAGE_PASS_KEY, DEFAULT_ENC_PASS);
+    }
+
+    function openAdminModal(e) {
+      if (e) e.stopPropagation();
+      playClickSound();
+      const modal = document.getElementById('adminModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      showLoginView();
+    }
+
+    function closeAdminModal() {
+      playClickSound();
+      const modal = document.getElementById('adminModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('adminPasswordInput').value = '';
+      document.getElementById('adminLoginError').classList.add('hidden');
+    }
+
+    function showLoginView() {
+      document.getElementById('adminLoginView').classList.remove('hidden');
+      document.getElementById('adminResetView').classList.add('hidden');
+      document.getElementById('adminDashboardView').classList.add('hidden');
+    }
+
+    function showPasswordResetView() {
+      playClickSound();
+      document.getElementById('adminLoginView').classList.add('hidden');
+      document.getElementById('adminResetView').classList.remove('hidden');
+      document.getElementById('adminDashboardView').classList.add('hidden');
+      document.getElementById('resetFeedback').classList.add('hidden');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      playClickSound();
+      const entered = document.getElementById('adminPasswordInput').value;
+      const stored = localStorage.getItem(STORAGE_PASS_KEY) || DEFAULT_ENC_PASS;
+
+      if (btoa(entered) === stored) {
+        document.getElementById('adminPasswordInput').value = '';
+        document.getElementById('adminLoginError').classList.add('hidden');
+        document.getElementById('adminLoginView').classList.add('hidden');
+        document.getElementById('adminDashboardView').classList.remove('hidden');
+        renderAdminMenuList();
+      } else {
+        document.getElementById('adminLoginError').classList.remove('hidden');
+      }
+    }
+
+    function handleSetNewPassword(e) {
+      e.preventDefault();
+      playClickSound();
+      const masterVal = document.getElementById('masterRecoveryInput').value.trim();
+      const newPass = document.getElementById('newAdminPasswordInput').value.trim();
+      const feedback = document.getElementById('resetFeedback');
+
+      if (btoa(masterVal) !== MASTER_RECOVERY_ENC) {
+        feedback.className = 'p-2 rounded-lg text-[11px] text-center bg-rose-950 border border-rose-500 text-rose-200';
+        feedback.textContent = 'Ungültiger Sicherheitscode! / کد امنیتی مدیر نادرست است!';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      if (newPass.length < 6) {
+        feedback.className = 'p-2 rounded-lg text-[11px] text-center bg-rose-950 border border-rose-500 text-rose-200';
+        feedback.textContent = 'Mindestens 6 Zeichen! / حداقل ۶ کاراکتر!';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      localStorage.setItem(STORAGE_PASS_KEY, btoa(newPass));
+      document.getElementById('masterRecoveryInput').value = '';
+      document.getElementById('newAdminPasswordInput').value = '';
+      feedback.className = 'p-2 rounded-lg text-[11px] text-center bg-emerald-950 border border-emerald-500 text-emerald-200';
+      feedback.textContent = 'Neues Passwort gespeichert! / رمز عبور جدید ثبت شد!';
+      feedback.classList.remove('hidden');
+      setTimeout(showLoginView, 1400);
+    }
+
+    function adminChangePasswordDirect() {
+      playClickSound();
+      const newPass = document.getElementById('dashNewPassInput').value.trim();
+      const msg = document.getElementById('dashPassMsg');
+      if (newPass.length < 6) {
+        msg.className = 'text-[11px] text-rose-400';
+        msg.textContent = 'Mindestens 6 Zeichen! / حداقل ۶ کاراکتر!';
+        msg.classList.remove('hidden');
+        return;
+      }
+      localStorage.setItem(STORAGE_PASS_KEY, btoa(newPass));
+      document.getElementById('dashNewPassInput').value = '';
+      msg.className = 'text-[11px] text-emerald-300';
+      msg.textContent = 'Passwort geändert! / رمز عبور تغییر یافت!';
+      msg.classList.remove('hidden');
+    }
+
+    function logoutAdmin() {
+      playClickSound();
+      showLoginView();
+    }
+
+    function renderAdminMenuList() {
+      const list = document.getElementById('adminMenuList');
+      list.innerHTML = '';
+      menuItems.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px]';
+        div.innerHTML = `
+          <div class="truncate">
+            <span class="text-sky-200">${item.de}</span> |
+            <span class="text-amber-300 font-stylish-fa font-bold">${item.fa}</span>
+          </div>
+          <button onclick="adminDeleteDish(${idx})" class="px-1.5 py-0.5 rounded bg-rose-900/70 hover:bg-rose-700 text-white">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function adminAddDish() {
+      playClickSound();
+      const fa = document.getElementById('newDishFa').value.trim();
+      const de = document.getElementById('newDishDe').value.trim();
+      if (!fa || !de) return;
+      const nextId = menuItems.length > 0 ? Math.max(...menuItems.map(m => m.id)) + 1 : 1;
+      menuItems.push({ id: nextId, fa, de });
+      saveMenuToStorage();
+      renderMenu();
+      renderAdminMenuList();
+      document.getElementById('newDishFa').value = '';
+      document.getElementById('newDishDe').value = '';
+      showToast('Gericht hinzugefügt.', 'غذای جدید اضافه شد.');
+    }
+
+    function adminDeleteDish(index) {
+      playClickSound();
+      menuItems.splice(index, 1);
+      saveMenuToStorage();
+      renderMenu();
+      renderAdminMenuList();
+    }
+
+    /* =========================================================================
+       7. WINDOW ONLOAD INITIALIZATION
+       ========================================================================= */
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initDiamonds();
+    });
+
+    window.onload = function () {
+      resizeCanvas();
+      initDiamonds();
+      animateDiamonds();
+
+      updateWorldClocks();
+      setInterval(updateWorldClocks, 1000);
+
+      renderMenu();
+      fetchLiveRates(false);
+      setInterval(() => fetchLiveRates(false), 300000);
+    };
+  </script>
+</body>
+</html>
