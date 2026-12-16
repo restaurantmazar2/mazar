@@ -157,8 +157,8 @@
         <span class="font-bold text-amber-200">آلمانی و فارسی</span>
         <span class="text-emerald-700">|</span>
         <span class="font-stylish-de text-emerald-200 italic text-sm" dir="ltr">Deutsch & Persisch</span>
-        <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-950/90 border border-emerald-400/40 text-[10px] text-emerald-300">
-          <i class="fa-solid fa-check-circle"></i>آماده سفارش / Bestellbereit
+        <span id="globalSyncBadge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-950/90 border border-emerald-400/40 text-[10px] text-emerald-300">
+          <i class="fa-solid fa-earth-americas"></i>عمومی / Global Sync
         </span>
       </div>
 
@@ -187,7 +187,7 @@
           <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold">
             <i class="fa-solid fa-user-shield mr-1"></i>حالت ویرایش مدیر فعال است
           </span>
-          <span class="text-amber-100">تغییرات را اعمال کنید و روی «ثبت نهایی» بزنید.</span>
+          <span class="text-amber-100">تغییرات را انجام دهید و روی «ثبت نهایی عمومی» بزنید تا در همه گوشی‌ها و مرورگرها نمایش داده شود.</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2" dir="ltr">
@@ -198,7 +198,7 @@
             <i class="fa-solid fa-user-circle mr-1 text-amber-300"></i>Profil Foto
           </button>
           <button onclick="saveAllChangesExplicitly(true)" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-110 text-slate-950 text-xs font-extrabold shadow">
-            <i class="fa-solid fa-floppy-disk mr-1"></i>ثبت نهایی / Speichern
+            <i class="fa-solid fa-cloud-arrow-up mr-1"></i>ثبت نهایی عمومی / Veröffentlichen
           </button>
           <button onclick="logoutAdmin()" class="px-2.5 py-1.5 rounded-lg bg-rose-950 hover:bg-rose-900 border border-rose-400/50 text-xs text-rose-200 font-semibold">
             خروج / Logout
@@ -582,7 +582,7 @@
         <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
           <div>
             <h3 class="text-sm font-extrabold text-emerald-400">کنترل کامل مدیر — الیاس کریمی</h3>
-            <p class="text-[11px] text-amber-200">مدیریت عکس‌ها، غذاها، معلومات و ثبت نهایی</p>
+            <p class="text-[11px] text-amber-200">مدیریت عکس‌ها، غذاها، معلومات و انتشار عمومی</p>
           </div>
           <button onclick="logoutAdmin()" class="px-2.5 py-1 rounded-lg bg-rose-900/70 hover:bg-rose-800 text-[11px] text-white">
             خروج
@@ -590,7 +590,7 @@
         </div>
 
         <div class="p-3 rounded-xl bg-slate-900 border border-amber-400/40 space-y-2">
-          <div class="text-xs font-bold text-amber-300">عکس کاور، پروفایل و ثبت تغییرات</div>
+          <div class="text-xs font-bold text-amber-300">عکس کاور، پروفایل و ثبت عمومی</div>
           <div class="grid grid-cols-2 gap-2">
             <button onclick="closeAdminModal(); document.getElementById('coverFileInput').click();" class="py-2 px-2.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-emerald-400/40 text-xs text-white font-semibold">
               <i class="fa-solid fa-panorama ml-1 text-amber-300"></i>تغییر کاور
@@ -600,7 +600,7 @@
             </button>
           </div>
           <button onclick="saveAllChangesExplicitly(true)" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-extrabold text-xs">
-            <i class="fa-solid fa-floppy-disk ml-1"></i>ثبت نهایی تغییرات
+            <i class="fa-solid fa-cloud-arrow-up ml-1"></i>ثبت نهایی عمومی (برای همه کاربران)
           </button>
         </div>
 
@@ -645,6 +645,13 @@
 
   <script>
     /* =========================================================================
+       0. GLOBAL DATABASE ENDPOINT FOR ALL VISITORS & INSTALLED APPS
+       آدرس پایگاه داده مشترک را اینجا قرار دهید تا همه کاربران تغییرات را ببینند.
+       مثال: 'https://mazar-restaurant-default-rtdb.europe-west1.firebasedatabase.app/mazar_restaurant.json'
+       ========================================================================= */
+    const GLOBAL_SYNC_URL = '';
+
+    /* =========================================================================
        1. SOUND & TOAST
        ========================================================================= */
     let soundEnabled = true;
@@ -684,7 +691,7 @@
       document.getElementById('toastTextDe').textContent = deMsg;
       box.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3400);
     }
 
     /* =========================================================================
@@ -839,7 +846,7 @@
     }
 
     /* =========================================================================
-       5. STATE & PERSISTENCE
+       5. GLOBAL SYNC & LOCAL CACHE
        ========================================================================= */
     const PUBLISHED_STATE_KEY = 'mazar_published_state_v1';
     const DEFAULT_MENU_ITEMS = [
@@ -861,6 +868,19 @@
       { id: 16, fa: 'کیک وطنی', de: 'Kuchen (Traditioneller Kuchen)', infoFa: 'کیک سنتی خانگی مناسب همراه چای یا پایان وعده غذایی.', infoDe: 'Traditioneller Kuchen frisch zubereitet.', photo: '' }
     ];
 
+    function normalizeState(rawObj) {
+      if (!rawObj || typeof rawObj !== 'object') return getDefaultState();
+      const source = rawObj.record && typeof rawObj.record === 'object' ? rawObj.record : rawObj;
+      return {
+        coverPhoto: typeof source.coverPhoto === 'string' ? source.coverPhoto : '',
+        profilePhoto: typeof source.profilePhoto === 'string' ? source.profilePhoto : '',
+        menuItems: Array.isArray(source.menuItems) && source.menuItems.length > 0
+          ? source.menuItems
+          : JSON.parse(JSON.stringify(DEFAULT_MENU_ITEMS)),
+        lastSavedAt: source.lastSavedAt || new Date().toISOString()
+      };
+    }
+
     function getDefaultState() {
       return {
         coverPhoto: '',
@@ -870,58 +890,94 @@
       };
     }
 
-    function loadPublishedState() {
+    function loadLocalState() {
       try {
         const raw = localStorage.getItem(PUBLISHED_STATE_KEY);
-        if (!raw) {
-          const initial = getDefaultState();
-          localStorage.setItem(PUBLISHED_STATE_KEY, JSON.stringify(initial));
-          return initial;
-        }
-        const parsed = JSON.parse(raw);
-        return {
-          coverPhoto: parsed.coverPhoto || '',
-          profilePhoto: parsed.profilePhoto || '',
-          menuItems: Array.isArray(parsed.menuItems) && parsed.menuItems.length > 0
-            ? parsed.menuItems
-            : JSON.parse(JSON.stringify(DEFAULT_MENU_ITEMS)),
-          lastSavedAt: parsed.lastSavedAt || new Date().toISOString()
-        };
+        if (!raw) return getDefaultState();
+        return normalizeState(JSON.parse(raw));
       } catch (e) {
         return getDefaultState();
       }
     }
 
+    function saveLocalCache(stateObj) {
+      try {
+        localStorage.setItem(PUBLISHED_STATE_KEY, JSON.stringify(stateObj));
+      } catch (e) {}
+    }
+
+    async function pullGlobalState() {
+      const endpoint = (GLOBAL_SYNC_URL || '').trim();
+      if (!endpoint) return null;
+      const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data) return null;
+      return normalizeState(data);
+    }
+
+    async function pushGlobalState(stateObj) {
+      const endpoint = (GLOBAL_SYNC_URL || '').trim();
+      if (!endpoint) {
+        return { ok: false, reason: 'missing-url' };
+      }
+      const res = await fetch(endpoint, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(stateObj)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return { ok: true };
+    }
+
     let isAdminAuthenticated = false;
-    let workingState = loadPublishedState();
+    let workingState = loadLocalState();
     let activeDishId = null;
     let orderBasket = [];
     let pendingDishPhotoTargetId = null;
     let pendingNewDishPhoto = '';
     let lightboxDishId = null;
 
-    function syncWorkingFromPublished() {
-      workingState = loadPublishedState();
+    function applyStateToUI(stateObj) {
+      workingState = normalizeState(stateObj);
       applyHeroPhotosToDOM();
       renderMenu();
       renderAdminMenuList();
+      updateSyncBadge();
     }
 
-    function saveAllChangesExplicitly(showFeedback = true) {
+    function updateSyncBadge() {
+      const badge = document.getElementById('globalSyncBadge');
+      if (!badge) return;
+      if ((GLOBAL_SYNC_URL || '').trim()) {
+        badge.classList.remove('hidden');
+        badge.innerHTML = '<i class="fa-solid fa-earth-americas"></i>عمومی / Global Sync';
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    async function saveAllChangesExplicitly(showFeedback = true) {
       if (!isAdminAuthenticated) return;
       workingState.lastSavedAt = new Date().toISOString();
+      saveLocalCache(workingState);
+      applyHeroPhotosToDOM();
+      renderMenu();
+      renderAdminMenuList();
+
       try {
-        localStorage.setItem(PUBLISHED_STATE_KEY, JSON.stringify(workingState));
-        applyHeroPhotosToDOM();
-        renderMenu();
-        renderAdminMenuList();
+        const result = await pushGlobalState(workingState);
         if (showFeedback) {
           playClickSound();
-          showToast('تغییرات با موفقیت در این مرورگر ثبت شد.', 'Änderungen erfolgreich gespeichert.');
+          if (result.ok) {
+            showToast('تغییرات عمومی ثبت شد و در همه گوشی‌ها و مرورگرها نمایش داده می‌شود.', 'Für alle Geräte veröffentlicht.');
+          } else {
+            showToast('آدرس GLOBAL_SYNC_URL در کد تنظیم نشده است؛ برای نمایش در همه گوشی‌ها آدرس دیتابیس را در کد قرار دهید.', 'GLOBAL_SYNC_URL fehlt im Code.');
+          }
         }
       } catch (err) {
         if (showFeedback) {
-          showToast('فضای ذخیره‌سازی مرورگر پر شده است. حجم عکس‌ها را کمتر کنید.', 'Speicher voll — kleinere Bilder nutzen.');
+          showToast('خطا در ارسال به سرور عمومی: ' + err.message, 'Server-Sync fehlgeschlagen.');
         }
       }
     }
@@ -967,7 +1023,7 @@
       if (type === 'cover') workingState.coverPhoto = '';
       if (type === 'profile') workingState.profilePhoto = '';
       applyHeroPhotosToDOM();
-      showToast('عکس حذف شد. برای ذخیره «ثبت نهایی» را بزنید.', 'Foto entfernt — bitte speichern.');
+      showToast('عکس حذف شد. برای همگانی شدن «ثبت نهایی عمومی» را بزنید.', 'Foto entfernt — bitte veröffentlichen.');
     }
 
     function compressImageFile(file, maxWidth, quality, callback) {
@@ -995,18 +1051,18 @@
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
-      const maxW = targetType === 'cover' ? 960 : 600;
-      const qual = targetType === 'cover' ? 0.72 : 0.75;
+      const maxW = targetType === 'cover' ? 900 : 520;
+      const qual = targetType === 'cover' ? 0.68 : 0.72;
 
       compressImageFile(file, maxW, qual, (dataUrl) => {
         if (targetType === 'cover') {
           workingState.coverPhoto = dataUrl;
           applyHeroPhotosToDOM();
-          showToast('عکس کاور انتخاب شد. روی «ثبت نهایی» کلیک کنید.', 'Cover ausgewählt — bitte speichern.');
+          showToast('عکس کاور انتخاب شد. روی «ثبت نهایی عمومی» کلیک کنید.', 'Cover gewählt — bitte veröffentlichen.');
         } else if (targetType === 'profile') {
           workingState.profilePhoto = dataUrl;
           applyHeroPhotosToDOM();
-          showToast('عکس پروفایل انتخاب شد. روی «ثبت نهایی» کلیک کنید.', 'Profilbild ausgewählt — bitte speichern.');
+          showToast('عکس پروفایل انتخاب شد. روی «ثبت نهایی عمومی» کلیک کنید.', 'Profilbild gewählt — bitte veröffentlichen.');
         } else if (targetType === 'dish' && pendingDishPhotoTargetId !== null) {
           const item = workingState.menuItems.find(m => m.id === pendingDishPhotoTargetId);
           if (item) {
@@ -1016,7 +1072,7 @@
             if (lightboxDishId === item.id) {
               document.getElementById('lightboxImg').src = dataUrl;
             }
-            showToast(`عکس برای «${item.fa}» انتخاب شد. «ثبت نهایی» را بزنید.`, 'Foto gewählt — bitte speichern.');
+            showToast(`عکس برای «${item.fa}» انتخاب شد. «ثبت نهایی عمومی» را بزنید.`, 'Foto gewählt — bitte veröffentlichen.');
           }
           pendingDishPhotoTargetId = null;
         } else if (targetType === 'newDish') {
@@ -1082,7 +1138,7 @@
         renderMenu();
         renderAdminMenuList();
         closeLightbox();
-        showToast('عکس غذا حذف شد. «ثبت نهایی» را بزنید.', 'Foto entfernt.');
+        showToast('عکس غذا حذف شد. «ثبت نهایی عمومی» را بزنید.', 'Foto entfernt.');
       }
     }
 
@@ -1438,7 +1494,6 @@ ${lines}
 
       if (btoa(entered) === stored) {
         isAdminAuthenticated = true;
-        syncWorkingFromPublished();
         applyAdminUIState();
         document.getElementById('adminPasswordInput').value = '';
         document.getElementById('adminLoginError').classList.add('hidden');
@@ -1453,7 +1508,7 @@ ${lines}
     function logoutAdmin() {
       playClickSound();
       isAdminAuthenticated = false;
-      syncWorkingFromPublished();
+      applyStateToUI(loadLocalState());
       applyAdminUIState();
       closeAdminModal();
       showToast('از حالت مدیر خارج شدید.', 'Abgemeldet.');
@@ -1539,7 +1594,7 @@ ${lines}
 
       renderMenu();
       renderAdminMenuList();
-      showToast('غذا اضافه شد. برای ذخیره «ثبت نهایی» را بزنید.', 'Hinzugefügt — bitte speichern.');
+      showToast('غذا اضافه شد. برای نمایش در همه دستگاه‌ها «ثبت نهایی عمومی» را بزنید.', 'Hinzugefügt — bitte veröffentlichen.');
     }
 
     function deleteDishFromAdmin(dishId) {
@@ -1551,7 +1606,7 @@ ${lines}
       renderMenu();
       renderAdminMenuList();
       renderBasket();
-      showToast('غذا حذف شد. برای ذخیره «ثبت نهایی» را بزنید.', 'Gelöscht — bitte speichern.');
+      showToast('غذا حذف شد. برای نمایش در همه دستگاه‌ها «ثبت نهایی عمومی» را بزنید.', 'Gelöscht — bitte veröffentlichen.');
     }
 
     function renderAdminMenuList() {
@@ -1583,12 +1638,26 @@ ${lines}
     }
 
     /* =========================================================================
-       9. INITIALIZATION
+       9. INITIALIZATION & AUTOMATIC GLOBAL REFRESH
        ========================================================================= */
     window.addEventListener('resize', () => {
       resizeCanvas();
       initDiamonds();
     });
+
+    async function refreshFromGlobalIfNeeded(forceApply = false) {
+      try {
+        const remote = await pullGlobalState();
+        if (!remote) return;
+        const currentLocal = loadLocalState();
+        const isNewer = remote.lastSavedAt !== currentLocal.lastSavedAt || forceApply;
+        saveLocalCache(remote);
+        if (isNewer && !isAdminAuthenticated) {
+          applyStateToUI(remote);
+          applyAdminUIState();
+        }
+      } catch (e) {}
+    }
 
     window.onload = function () {
       resizeCanvas();
@@ -1598,8 +1667,11 @@ ${lines}
       updateWorldClocks();
       setInterval(updateWorldClocks, 1000);
 
-      syncWorkingFromPublished();
+      applyStateToUI(loadLocalState());
       applyAdminUIState();
+
+      refreshFromGlobalIfNeeded(true);
+      setInterval(() => refreshFromGlobalIfNeeded(false), 30000);
     };
   </script>
 </body>
