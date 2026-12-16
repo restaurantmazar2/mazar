@@ -44,10 +44,6 @@
       font-family: 'Cormorant Garamond', 'Cinzel', serif;
     }
 
-    .font-stylish-fa {
-      font-family: 'Rubik', sans-serif;
-    }
-
     .font-title-fa {
       font-family: 'Markazi Text', 'Rubik', serif;
     }
@@ -154,15 +150,15 @@
 
   <div class="content-layer max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4">
 
-    <!-- TOP BAR: LANGUAGE BADGE, INSTALL APP BUTTON, SOUND & ADMIN LOCK -->
+    <!-- TOP BAR -->
     <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl panel-emerald backdrop-blur-md text-xs">
       <div class="flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="font-stylish-fa text-amber-200 font-semibold">آلمانی و فارسی</span>
+        <span class="font-bold text-amber-200">آلمانی و فارسی</span>
         <span class="text-emerald-700">|</span>
         <span class="font-stylish-de text-emerald-200 italic text-sm" dir="ltr">Deutsch & Persisch</span>
-        <span id="publishedStatusTag" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-950/90 border border-emerald-400/40 text-[10px] text-emerald-300">
-          <i class="fa-solid fa-cloud-check"></i>ثبت عمومی فعال / Veröffentlicht
+        <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-950/90 border border-emerald-400/40 text-[10px] text-emerald-300">
+          <i class="fa-solid fa-check-circle"></i>آماده سفارش / Bestellbereit
         </span>
       </div>
 
@@ -184,14 +180,14 @@
       </div>
     </div>
 
-    <!-- ACTIVE MANAGER CONTROL BAR (ONLY VISIBLE AFTER ADMIN LOGIN) -->
+    <!-- ACTIVE MANAGER CONTROL BAR -->
     <div id="adminActiveBanner" class="hidden rounded-2xl p-3.5 bg-amber-950/85 border-2 border-amber-400 shadow-xl backdrop-blur-md">
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-2 text-xs">
           <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold">
             <i class="fa-solid fa-user-shield mr-1"></i>حالت ویرایش مدیر فعال است
           </span>
-          <span class="text-amber-100 font-stylish-fa">هر تغییر را انجام دهید و روی «ثبت نهایی» بزنید تا برای همه ثابت بماند.</span>
+          <span class="text-amber-100">تغییرات را اعمال کنید و روی «ثبت نهایی» بزنید.</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2" dir="ltr">
@@ -214,11 +210,9 @@
     <!-- HERO COVER & PROFILE HEADER -->
     <header class="panel-emerald rounded-2xl p-3.5 sm:p-5 backdrop-blur-xl space-y-4">
       <div class="cover-stage p-4 sm:p-6 flex flex-col justify-between">
-        <!-- Custom Cover Image Layer -->
         <img id="coverImageDisplay" alt="MAZAR RESTAURANT Cover" class="hidden absolute inset-0 w-full h-full object-cover z-0" />
         <div id="coverOverlay" class="hidden absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-slate-950/40 z-0"></div>
 
-        <!-- Top Cover Controls (Admin Only) -->
         <div class="relative z-10 flex items-center justify-between gap-2">
           <span class="px-2.5 py-1 rounded-lg bg-slate-950/75 border border-amber-400/40 text-[11px] text-amber-200 font-semibold">
             <i class="fa-solid fa-crown text-amber-400 ml-1"></i>MAZAR 𓆩M𓆪 RESTAURANT
@@ -234,7 +228,6 @@
           </div>
         </div>
 
-        <!-- Profile Avatar + Bilingual Restaurant Identity + Manager -->
         <div class="relative z-10 mt-5 flex flex-col md:flex-row items-center md:items-end justify-between gap-4">
           <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-right">
             <div class="relative shrink-0">
@@ -263,7 +256,6 @@
                 </div>
               </div>
 
-              <!-- Profile Admin Buttons -->
               <div id="profileAdminActions" class="hidden -bottom-1 left-1/2 -translate-x-1/2 absolute flex items-center gap-1 z-20" dir="ltr">
                 <button onclick="document.getElementById('profileFileInput').click()" class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-extrabold shadow" title="Profilfoto wählen">
                   <i class="fa-solid fa-camera"></i>
@@ -292,7 +284,6 @@
             </div>
           </div>
 
-          <!-- Hours & Direct WhatsApp (+491777391275) -->
           <div class="w-full md:w-auto flex flex-row md:flex-col items-center md:items-end justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-950/85 border border-amber-400/40 text-xs">
             <div class="text-right md:text-left">
               <div class="text-amber-300 font-bold">سه‌شنبه تا یکشنبه: ۱۴:۰۰ تا ۲۰:۰۰</div>
@@ -363,7 +354,7 @@
         </div>
       </div>
 
-      <!-- ADMIN-ONLY ADD NEW DISH WITH DESCRIPTION & PHOTO -->
+      <!-- ADMIN-ONLY ADD NEW DISH -->
       <div id="adminAddDishPanel" class="hidden rounded-xl p-3.5 bg-amber-950/45 border border-amber-400/60 space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold text-amber-300">
@@ -378,7 +369,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <input id="addDishInfoFaInput" type="text" placeholder="معلومات غذا به فارسی (مواد تشکیل‌دهنده، طعم، طرز تهیه...)" class="px-3 py-2 rounded-lg bg-slate-950 border border-emerald-400/40 text-white text-xs focus:outline-none focus:border-amber-400" />
+          <input id="addDishInfoFaInput" type="text" placeholder="معلومات غذا به فارسی (مواد تشکیل‌دهنده، طعم...)" class="px-3 py-2 rounded-lg bg-slate-950 border border-emerald-400/40 text-white text-xs focus:outline-none focus:border-amber-400" />
           <input id="addDishInfoDeInput" type="text" placeholder="Infos auf Deutsch (Zutaten & Beschreibung)" dir="ltr" class="px-3 py-2 rounded-lg bg-slate-950 border border-emerald-400/40 text-white text-xs focus:outline-none focus:border-amber-400" />
         </div>
 
@@ -424,7 +415,7 @@
       </div>
     </section>
 
-    <!-- FOOTER: OPENING HOURS, ADDRESS, WHATSAPP & SOCIAL LINKS -->
+    <!-- FOOTER -->
     <footer class="panel-emerald rounded-2xl p-3.5 sm:p-4 backdrop-blur-xl">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div class="rounded-xl p-3 bg-slate-950/90 border border-amber-400/40 flex flex-col justify-between">
@@ -598,7 +589,6 @@
           </button>
         </div>
 
-        <!-- Media & Publish Controls -->
         <div class="p-3 rounded-xl bg-slate-900 border border-amber-400/40 space-y-2">
           <div class="text-xs font-bold text-amber-300">عکس کاور، پروفایل و ثبت تغییرات</div>
           <div class="grid grid-cols-2 gap-2">
@@ -610,33 +600,15 @@
             </button>
           </div>
           <button onclick="saveAllChangesExplicitly(true)" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-extrabold text-xs">
-            <i class="fa-solid fa-floppy-disk ml-1"></i>ثبت نهایی تمام تغییرات (عمومی و ماندگار)
+            <i class="fa-solid fa-floppy-disk ml-1"></i>ثبت نهایی تغییرات
           </button>
         </div>
 
-        <!-- Dish Photo & Delete Quick Manager -->
         <div class="p-3 rounded-xl bg-slate-900 border border-emerald-400/35">
           <div class="text-xs font-bold text-emerald-300 mb-2">مدیریت عکس و حذف غذاها</div>
           <div id="adminMenuList" class="max-h-44 overflow-y-auto space-y-1.5 pl-1"></div>
         </div>
 
-        <!-- Shared Cloud Database Settings (For All Visitors via Link) -->
-        <div class="p-3 rounded-xl bg-slate-900 border border-emerald-400/50 space-y-2">
-          <div class="text-xs font-bold text-emerald-300">
-            <i class="fa-solid fa-globe ml-1"></i>ذخیره مشترک برای همه بازدیدکنندگان (Cloud JSON URL)
-          </div>
-          <p class="text-[10px] text-slate-300 leading-relaxed">
-            چون این سایت یک فایل تکی (HTML) بدون سرور اختصاصی است، `localStorage` فقط در همان مرورگرِ همان گوشی/کامپیوتر ذخیره می‌شود. آدرس یک JSONBin یا API مشترک را وارد کنید تا تغییرات مدیر برای همه کاربرانِ لینک نمایش داده شود.
-          </p>
-          <input id="cloudSyncUrlInput" type="url" dir="ltr" placeholder="https://api.jsonbin.io/v3/b/YOUR_BIN_ID" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs" />
-          <input id="cloudSyncKeyInput" type="password" dir="ltr" placeholder="X-Master-Key / API Token (اختیاری)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs" />
-          <button type="button" onclick="saveCloudConfigFromAdmin()" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-extrabold text-xs">
-            ذخیره تنظیمات همگام‌سازی عمومی
-          </button>
-          <p id="cloudSyncStatus" class="hidden text-[11px]"></p>
-        </div>
-
-        <!-- Direct Password Change -->
         <div class="p-3 rounded-xl bg-slate-900 border border-amber-400/35 space-y-2">
           <div class="text-xs font-bold text-amber-300">تغییر رمز عبور مدیر</div>
           <div class="flex gap-1.5">
@@ -716,7 +688,7 @@
     }
 
     /* =========================================================================
-       2. PWA INSTALL SUPPORT (ANDROID / DESKTOP / IOS)
+       2. PWA INSTALL SUPPORT
        ========================================================================= */
     let deferredInstallPrompt = null;
 
@@ -790,7 +762,7 @@
 
     function initDiamonds() {
       diamonds = [];
-      const count = Math.min(60, Math.floor((window.innerWidth * window.innerHeight) / 19000));
+      const count = Math.min(55, Math.floor((window.innerWidth * window.innerHeight) / 20000));
       const palette = ['#ffffff', '#fde68a', '#6ee7b7', '#fbbf24'];
       for (let i = 0; i < count; i++) {
         diamonds.push({
@@ -821,8 +793,8 @@
         d.twinkle += d.twinkleSpeed;
         if (d.y > canvas.height + 10) { d.y = -10; d.x = Math.random() * canvas.width; }
         if (d.y < -10) { d.y = canvas.height + 10; d.x = Math.random() * canvas.width; }
-        if (d.x > canvas.width + 10) { d.x = -10; d.x = Math.random() * canvas.width; }
-        if (d.x < -10) { d.x = canvas.width + 10; d.x = Math.random() * canvas.width; }
+        if (d.x > canvas.width + 10) { d.x = -10; d.y = Math.random() * canvas.height; }
+        if (d.x < -10) { d.x = canvas.width + 10; d.y = Math.random() * canvas.height; }
 
         const alpha = 0.28 + ((Math.sin(d.twinkle) + 1) / 2) * 0.72;
         ctx.save();
@@ -867,7 +839,7 @@
     }
 
     /* =========================================================================
-       5. PERSISTENT PUBLISHED STATE (LOCKED UNLESS MANAGER EDITS & SAVES)
+       5. STATE & PERSISTENCE
        ========================================================================= */
     const PUBLISHED_STATE_KEY = 'mazar_published_state_v1';
     const DEFAULT_MENU_ITEMS = [
@@ -935,7 +907,7 @@
       renderAdminMenuList();
     }
 
-    async function saveAllChangesExplicitly(showFeedback = true) {
+    function saveAllChangesExplicitly(showFeedback = true) {
       if (!isAdminAuthenticated) return;
       workingState.lastSavedAt = new Date().toISOString();
       try {
@@ -943,19 +915,13 @@
         applyHeroPhotosToDOM();
         renderMenu();
         renderAdminMenuList();
-
-        const cloudResult = await pushStateToCloud(workingState);
         if (showFeedback) {
           playClickSound();
-          if (cloudResult.ok) {
-            showToast('تغییرات در سرور مشترک ثبت شد و برای همه کاربران نمایش داده می‌شود.', 'Für alle Besucher veröffentlicht.');
-          } else {
-            showToast('در این مرورگر ثبت شد. برای نمایش برای همه کاربران، آدرس ذخیره مشترک را در بخش مدیر تنظیم کنید.', 'Lokal gespeichert — Cloud-URL im Admin setzen.');
-          }
+          showToast('تغییرات با موفقیت در این مرورگر ثبت شد.', 'Änderungen erfolgreich gespeichert.');
         }
       } catch (err) {
         if (showFeedback) {
-          showToast('در این مرورگر ذخیره شد؛ خطا در ارسال به سرور مشترک: ' + err.message, 'Cloud-Sync Fehler.');
+          showToast('فضای ذخیره‌سازی مرورگر پر شده است. حجم عکس‌ها را کمتر کنید.', 'Speicher voll — kleinere Bilder nutzen.');
         }
       }
     }
@@ -1001,7 +967,7 @@
       if (type === 'cover') workingState.coverPhoto = '';
       if (type === 'profile') workingState.profilePhoto = '';
       applyHeroPhotosToDOM();
-      showToast('عکس حذف شد. برای تثبیت عمومی «ثبت نهایی» را بزنید.', 'Foto entfernt — bitte speichern.');
+      showToast('عکس حذف شد. برای ذخیره «ثبت نهایی» را بزنید.', 'Foto entfernt — bitte speichern.');
     }
 
     function compressImageFile(file, maxWidth, quality, callback) {
@@ -1029,8 +995,8 @@
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
-      const maxW = targetType === 'cover' ? 1200 : 750;
-      const qual = targetType === 'cover' ? 0.78 : 0.82;
+      const maxW = targetType === 'cover' ? 960 : 600;
+      const qual = targetType === 'cover' ? 0.72 : 0.75;
 
       compressImageFile(file, maxW, qual, (dataUrl) => {
         if (targetType === 'cover') {
@@ -1068,83 +1034,6 @@
       document.getElementById('newDishPhotoThumb').src = '';
       document.getElementById('newDishPhotoPreviewWrap').classList.add('hidden');
       document.getElementById('newDishPhotoPreviewWrap').classList.remove('flex');
-    }
-
-    /* =========================================================================
-       SHARED CLOUD STORAGE (SO ALL VISITORS SEE ADMIN CHANGES)
-       ========================================================================= */
-    const CLOUD_CONFIG_KEY = 'mazar_cloud_config_v1';
-
-    function getCloudConfig() {
-      try {
-        return JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY) || '{}');
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveCloudConfigFromAdmin() {
-      if (!isAdminAuthenticated) return;
-      playClickSound();
-      const url = (document.getElementById('cloudSyncUrlInput')?.value || '').trim();
-      const apiKey = (document.getElementById('cloudSyncKeyInput')?.value || '').trim();
-      const cfg = { url, apiKey };
-      localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cfg));
-      const statusEl = document.getElementById('cloudSyncStatus');
-      if (statusEl) {
-        statusEl.className = 'text-[11px] text-emerald-300 mt-1';
-        statusEl.textContent = url
-          ? 'آدرس همگام‌سازی ابری ذخیره شد. با زدن «ثبت نهایی»، تغییرات برای همه ارسال می‌شود.'
-          : 'همگام‌سازی ابری غیرفعال شد (فقط حافظه همین مرورگر).';
-      }
-    }
-
-    function populateCloudConfigInputs() {
-      const cfg = getCloudConfig();
-      const urlEl = document.getElementById('cloudSyncUrlInput');
-      const keyEl = document.getElementById('cloudSyncKeyInput');
-      if (urlEl) urlEl.value = cfg.url || '';
-      if (keyEl) keyEl.value = cfg.apiKey || '';
-    }
-
-    async function pushStateToCloud(stateObj) {
-      const cfg = getCloudConfig();
-      if (!cfg.url) return { ok: false, reason: 'no-url' };
-      const headers = { 'Content-Type': 'application/json' };
-      if (cfg.apiKey) {
-        headers['Authorization'] = `Bearer ${cfg.apiKey}`;
-        headers['X-Master-Key'] = cfg.apiKey;
-      }
-      const res = await fetch(cfg.url, {
-        method: 'PUT',
-        headers,
-        body: JSON.stringify(stateObj)
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return { ok: true };
-    }
-
-    async function fetchStateFromCloud() {
-      const cfg = getCloudConfig();
-      if (!cfg.url) return null;
-      const headers = {};
-      if (cfg.apiKey) {
-        headers['Authorization'] = `Bearer ${cfg.apiKey}`;
-        headers['X-Master-Key'] = cfg.apiKey;
-      }
-      const res = await fetch(cfg.url, { method: 'GET', headers, cache: 'no-store' });
-      if (!res.ok) return null;
-      const data = await res.json();
-      const candidate = data && data.record ? data.record : data;
-      if (candidate && Array.isArray(candidate.menuItems)) {
-        return {
-          coverPhoto: candidate.coverPhoto || '',
-          profilePhoto: candidate.profilePhoto || '',
-          menuItems: candidate.menuItems,
-          lastSavedAt: candidate.lastSavedAt || new Date().toISOString()
-        };
-      }
-      return null;
     }
 
     /* =========================================================================
@@ -1198,7 +1087,7 @@
     }
 
     /* =========================================================================
-       7. MENU RENDERING & WHATSAPP ORDERING (+491777391275)
+       7. MENU RENDERING & WHATSAPP ORDERING
        ========================================================================= */
     const DRINK_OPTIONS = [
       { value: 'بدون نوشیدنی | Kein Getränk', label: 'بدون نوشیدنی — Kein Getränk' },
@@ -1208,16 +1097,20 @@
       { value: 'اسپرایت | Sprite', label: 'اسپرایت — Sprite' }
     ];
 
+    function escapeAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
     function renderMenu() {
       const grid = document.getElementById('menuGrid');
       grid.innerHTML = '';
 
       workingState.menuItems.forEach((item, index) => {
         const isOpen = activeDishId === item.id;
-        const drinkSelectHtml = DRINK_OPTIONS.map(d => `<option value="${d.value}">${d.label}</option>`).join('');
+        const drinkSelectHtml = DRINK_OPTIONS.map(d => `<option value="${escapeAttr(d.value)}">${escapeAttr(d.label)}</option>`).join('');
 
         const photoBoxHtml = item.photo
-          ? `<img src="${item.photo}" alt="${item.fa}" onclick="event.stopPropagation(); openLightbox('${item.photo.replace(/'/g, "\\'")}', '${item.fa.replace(/'/g, "\\'")}', '${item.de.replace(/'/g, "\\'")}', ${item.id})" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-amber-400/70 cursor-pointer shrink-0 shadow" title="پیش‌نمایش عکس" />`
+          ? `<img src="${item.photo}" alt="${escapeAttr(item.fa)}" onclick="event.stopPropagation(); openLightbox(workingState.menuItems.find(m=>m.id===${item.id})?.photo || '', workingState.menuItems.find(m=>m.id===${item.id})?.fa || '', workingState.menuItems.find(m=>m.id===${item.id})?.de || '', ${item.id})" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-amber-400/70 cursor-pointer shrink-0 shadow" title="پیش‌نمایش عکس" />`
           : (isAdminAuthenticated
               ? `<button type="button" onclick="event.stopPropagation(); pendingDishPhotoTargetId = ${item.id}; document.getElementById('dishFileInput').click();" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-amber-950/50 hover:bg-amber-900/60 border border-dashed border-amber-400/70 flex flex-col items-center justify-center text-amber-200 text-[10px] shrink-0 transition">
                    <i class="fa-solid fa-camera text-sm mb-1"></i>
@@ -1234,7 +1127,7 @@
                  <button type="button" onclick="pendingDishPhotoTargetId = ${item.id}; document.getElementById('dishFileInput').click();" class="px-2 py-1 rounded bg-emerald-800 hover:bg-emerald-700 text-white font-semibold">
                    <i class="fa-solid fa-image ml-1"></i>${item.photo ? 'تغییر عکس' : 'افزودن عکس'}
                  </button>
-                 ${item.photo ? `<button type="button" onclick="openLightbox('${item.photo.replace(/'/g, "\\'")}', '${item.fa.replace(/'/g, "\\'")}', '${item.de.replace(/'/g, "\\'")}', ${item.id})" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold">پیش‌نمایش</button>` : ''}
+                 ${item.photo ? `<button type="button" onclick="openLightbox(workingState.menuItems.find(m=>m.id===${item.id})?.photo || '', workingState.menuItems.find(m=>m.id===${item.id})?.fa || '', workingState.menuItems.find(m=>m.id===${item.id})?.de || '', ${item.id})" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold">پیش‌نمایش</button>` : ''}
                </div>
                <button type="button" onclick="deleteDishFromAdmin(${item.id})" class="px-2 py-1 rounded bg-rose-950 hover:bg-rose-800 border border-rose-500/40 text-rose-200 font-semibold">
                  <i class="fa-solid fa-trash ml-1"></i>حذف غذا
@@ -1253,7 +1146,7 @@
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-title-fa text-xl sm:text-2xl font-bold text-white leading-tight truncate">
-                    <span class="text-amber-400 font-digital text-xs ml-1">#${index + 1}</span>${item.fa}
+                    <span class="text-amber-400 font-digital text-xs ml-1">#${index + 1}</span>${escapeAttr(item.fa)}
                   </span>
                   <span class="shrink-0 px-2 py-0.5 rounded-lg bg-emerald-950 border border-emerald-400/35 text-[10px] text-amber-300 font-bold">
                     سفارش <i class="fa-solid ${isOpen ? 'fa-chevron-up' : 'fa-chevron-down'} mr-0.5"></i>
@@ -1261,12 +1154,12 @@
                 </div>
 
                 <div class="font-stylish-de italic text-sm text-emerald-200 truncate" dir="ltr">
-                  ${item.de}
+                  ${escapeAttr(item.de)}
                 </div>
 
                 ${(item.infoFa || item.infoDe) ? `
-                  <p class="text-[11px] text-slate-300 mt-1 leading-relaxed line-clamp-2">
-                    ${item.infoFa || item.infoDe}
+                  <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">
+                    ${escapeAttr(item.infoFa || item.infoDe)}
                   </p>
                 ` : ''}
               </div>
@@ -1275,7 +1168,6 @@
             ${adminDishBar}
           </div>
 
-          <!-- Order Drawer -->
           <div class="${isOpen ? 'block' : 'hidden'} mt-3 pt-2.5 border-t border-amber-400/35 space-y-2.5 bg-slate-950/90 rounded-lg p-2.5">
             <div class="grid grid-cols-2 gap-2">
               <div class="p-2 rounded-lg bg-emerald-950/60 border border-emerald-400/35">
@@ -1353,16 +1245,17 @@
 
     function getDishOrderDetails(id) {
       const dish = workingState.menuItems.find(m => m.id === id);
-      const foodQty = Math.max(1, parseInt(document.getElementById(`qty-food-${id}`).value, 10) || 1);
-      const naanQty = Math.max(0, parseInt(document.getElementById(`qty-naan-${id}`).value, 10) || 0);
-      const drinkType = document.getElementById(`drink-type-${id}`).value;
-      const drinkQty = Math.max(0, parseInt(document.getElementById(`qty-drink-${id}`).value, 10) || 0);
+      const foodQty = Math.max(1, parseInt(document.getElementById(`qty-food-${id}`)?.value, 10) || 1);
+      const naanQty = Math.max(0, parseInt(document.getElementById(`qty-naan-${id}`)?.value, 10) || 0);
+      const drinkType = document.getElementById(`drink-type-${id}`)?.value || DRINK_OPTIONS[0].value;
+      const drinkQty = Math.max(0, parseInt(document.getElementById(`qty-drink-${id}`)?.value, 10) || 0);
       return { dish, foodQty, naanQty, drinkType, drinkQty };
     }
 
     function addDishToBasket(id) {
       playClickSound();
       const details = getDishOrderDetails(id);
+      if (!details.dish) return;
       orderBasket.push(details);
       renderBasket();
       showToast(`«${details.dish.fa}» به سبد سفارش اضافه شد.`, `${details.dish.de} hinzugefügt.`);
@@ -1383,10 +1276,10 @@
         row.className = 'px-2.5 py-2 rounded-lg bg-slate-900 border border-emerald-400/30 flex items-center justify-between gap-2 text-[11px]';
         row.innerHTML = `
           <div>
-            <span class="text-amber-300 font-bold">${entry.dish.fa}</span> |
-            <span class="font-stylish-de italic text-white font-semibold" dir="ltr">${entry.dish.de}</span>
+            <span class="text-amber-300 font-bold">${escapeAttr(entry.dish.fa)}</span> |
+            <span class="font-stylish-de italic text-white font-semibold" dir="ltr">${escapeAttr(entry.dish.de)}</span>
             <div class="text-slate-300 mt-0.5">
-              تعداد غذا: <strong>${entry.foodQty}</strong> • نان خشک: <strong>${entry.naanQty}</strong> • نوشیدنی: <strong class="text-emerald-300">${entry.drinkQty > 0 && !entry.drinkType.startsWith('بدون') ? `${entry.drinkQty}x ${entry.drinkType}` : 'بدون نوشیدنی'}</strong>
+              تعداد غذا: <strong>${entry.foodQty}</strong> • نان خشک: <strong>${entry.naanQty}</strong> • نوشیدنی: <strong class="text-emerald-300">${entry.drinkQty > 0 && !entry.drinkType.startsWith('بدون') ? `${entry.drinkQty}x ${escapeAttr(entry.drinkType)}` : 'بدون نوشیدنی'}</strong>
             </div>
           </div>
           <button onclick="removeBasketItem(${idx})" class="px-2 py-1 rounded bg-rose-950 text-rose-300 border border-rose-500/40">
@@ -1417,6 +1310,7 @@
     function orderSingleDishWhatsApp(id) {
       playClickSound();
       const d = getDishOrderDetails(id);
+      if (!d.dish) return;
       const drinkLine = d.drinkQty > 0 && !d.drinkType.startsWith('بدون')
         ? `${d.drinkQty}x ${d.drinkType}`
         : 'بدون نوشیدنی / Kein Getränk';
@@ -1462,7 +1356,7 @@ ${lines}
     }
 
     /* =========================================================================
-       8. ADMIN AUTHENTICATION & EXCLUSIVE EDITING CONTROLS
+       8. ADMIN AUTHENTICATION & CONTROLS
        ========================================================================= */
     const STORAGE_PASS_KEY = 'mazar_sec_token_v2';
     const DEFAULT_ENC_PASS = btoa('Mazar@2026#Admin');
@@ -1562,7 +1456,7 @@ ${lines}
       syncWorkingFromPublished();
       applyAdminUIState();
       closeAdminModal();
-      showToast('از حالت مدیر خارج شدید. نسخه ثبت‌شده عمومی است.', 'Abgemeldet.');
+      showToast('از حالت مدیر خارج شدید.', 'Abgemeldet.');
     }
 
     function handleSetNewPassword(e) {
@@ -1645,17 +1539,19 @@ ${lines}
 
       renderMenu();
       renderAdminMenuList();
-      showToast('غذا اضافه شد. برای ثبت نهایی برای همه «ثبت نهایی» را بزنید.', 'Hinzugefügt — bitte speichern.');
+      showToast('غذا اضافه شد. برای ذخیره «ثبت نهایی» را بزنید.', 'Hinzugefügt — bitte speichern.');
     }
 
     function deleteDishFromAdmin(dishId) {
       if (!isAdminAuthenticated) return;
       playClickSound();
       workingState.menuItems = workingState.menuItems.filter(m => m.id !== dishId);
+      orderBasket = orderBasket.filter(entry => entry.dish && entry.dish.id !== dishId);
       if (activeDishId === dishId) activeDishId = null;
       renderMenu();
       renderAdminMenuList();
-      showToast('غذا حذف شد. برای تثبیت «ثبت نهایی» را بزنید.', 'Gelöscht — bitte speichern.');
+      renderBasket();
+      showToast('غذا حذف شد. برای ذخیره «ثبت نهایی» را بزنید.', 'Gelöscht — bitte speichern.');
     }
 
     function renderAdminMenuList() {
@@ -1669,9 +1565,9 @@ ${lines}
         row.innerHTML = `
           <div class="flex items-center gap-2 min-w-0">
             ${item.photo
-              ? `<img src="${item.photo}" alt="${item.fa}" class="w-8 h-8 rounded object-cover border border-amber-400/60 shrink-0" />`
+              ? `<img src="${item.photo}" alt="${escapeAttr(item.fa)}" class="w-8 h-8 rounded object-cover border border-amber-400/60 shrink-0" />`
               : `<span class="w-8 h-8 rounded bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-500 shrink-0"><i class="fa-solid fa-image"></i></span>`}
-            <span class="text-amber-300 font-bold truncate">${item.fa}</span>
+            <span class="text-amber-300 font-bold truncate">${escapeAttr(item.fa)}</span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button type="button" onclick="pendingDishPhotoTargetId = ${item.id}; document.getElementById('dishFileInput').click();" class="px-2 py-1 rounded bg-emerald-800 hover:bg-emerald-700 text-white" title="عکس غذا">
@@ -1704,16 +1600,6 @@ ${lines}
 
       syncWorkingFromPublished();
       applyAdminUIState();
-      populateCloudConfigInputs();
-      fetchStateFromCloud().then((remoteState) => {
-        if (remoteState) {
-          localStorage.setItem(PUBLISHED_STATE_KEY, JSON.stringify(remoteState));
-          if (!isAdminAuthenticated) {
-            syncWorkingFromPublished();
-            applyAdminUIState();
-          }
-        }
-      }).catch(() => {});
     };
   </script>
 </body>
