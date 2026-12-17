@@ -1742,18 +1742,31 @@
     /* =========================================================================
        7. GLOBAL SYNC, DEFAULT MEDIA & AFGHAN DISHES
        ========================================================================= */
-    const PUBLISHED_STATE_KEY = 'mazar_published_state_v21';
+    const PUBLISHED_STATE_KEY = 'mazar_published_state_v23';
 
     const DEFAULT_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/c/c9/Blue_Mosque_in_the_northern_Afghan_city_in_2012.jpg';
 
     const FALLBACK_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg/1280px-Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg';
 
+    const LUBIA_PHOTO = 'https://www.thecuriouschickpea.com/wp-content/uploads/2018/06/afghan-kidney-bean-curry-lubya-3-480x480.jpg';
+    const BAMIA_PHOTO = 'https://veganmiddleeast.com/wp-content/uploads/2022/10/bamieh-in-pan-900x650.jpeg';
+    const ASHAK_PHOTO = 'https://halfghanfoodremix.com/wp-content/uploads/2023/10/ashak-blog.jpg';
+    const BOLANI_AFGHAN_PHOTO = 'https://parsiday.com/wp-content/uploads/2020/09/bolani-katchalu.jpg';
+    const BOLANI_FALLBACK_PHOTO = 'https://cdn.pickuplimes.com/cache/4a/01/4a017910b6c44643d57d459299de9e31.jpg';
+    const MANTU_PHOTO = 'https://myriadrecipes.com/wp-content/uploads/2022/01/IMG_1664.jpg';
+    const QABILI_PALAU_PHOTO = 'https://www.thedeliciouscrescent.com/wp-content/uploads/2024/08/Kabuli-Pulao-6.jpg';
+    const MAHICHA_PALAU_PHOTO = 'https://thecaspianchef.com/wp-content/uploads/2021/09/kb1-768x1024.jpeg';
+    const LAMB_KEBAB_PHOTO = 'https://colavitarecipes.com/wp-content/uploads/2017/01/lambskewers.jpg';
+    const CHICKEN_KEBAB_PHOTO = 'https://www.recipetineats.com/tachyon/2026/03/Kebab-shop-chicken-skewers_4.jpg';
+    const MIX_KEBAB_PHOTO = 'https://res.cloudinary.com/hellochef/image/upload/c_fit/q_auto/dpr_auto/hkl536sihszm5y7xvslb?_a=E';
+    const AFGHAN_SOUP_PHOTO = 'https://cdn.pickuplimes.com/cache/27/4d/274da9b7f4769a570246aaeffd4cc76f.jpg';
     const CHICKEN_KARAHI_PHOTO = 'https://images.177milkstreet.com/production/e115bc78944435a5bce872afcc84dd4aeac60a7a-7962x5311.jpg?w=3840&h=2561&q=80&auto=format&fit=max';
     const BEEF_KARAHI_PHOTO = 'https://www.greedygourmet.com/wp-content/uploads/2019/10/lambtomatocurry.jpg';
-    const BOLANI_AFGHAN_PHOTO = 'https://parsiday.com/wp-content/uploads/2020/09/bolani-katchalu.jpg';
+    const FIRNI_PHOTO = 'https://togetherwomenrise.org/wp-content/uploads/2021/12/Recipe-Firni.jpg';
     const AFGHAN_BURGER_PHOTO = 'https://scontent-dus1-1.xx.fbcdn.net/v/t39.30808-6/472830614_445780185270837_2112352269571491947_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x683&ctp=s1024x683&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=kQlujY-CIlkQ7kNvwHh5XgT&_nc_oc=AdpyWaLrbEfHdeEYqyoJFuN3YxombkcbxQGc9f4OOMS3MSTPir_211-X5jibQbUwY-AQ16CDXkvEoLSiQz5TNaSe&_nc_zt=23&_nc_ht=scontent-dus1-1.xx&_nc_gid=vgRK8gng1SBZwKcPtHmMEw&_nc_ss=7b389&oh=00_AQUeiS1xEDLoGbTEW7kbqJN1HXVA_FNRszYm7WxaH0EsvA&oe=6B292C2D';
     const AFGHAN_BURGER_FALLBACK = 'https://images.squarespace-cdn.com/content/v1/543aa467e4b0075aa785cbb8/1414554958629-Y4GHV9RTXU1G7SM1UJJ6/6a01157090fab6970b013480b8969d970c-800wi';
     const AFGHAN_BURGER_REEL_URL = 'https://www.instagram.com/reel/C2VopluNf82/';
+    const AFGHAN_CAKE_PHOTO = 'https://img.apmcdn.org/419db6f52caab13c6263668f898a8f789fdef572/widescreen/13b869-20241216-tst-cake-jawari-from-league-of-kitchens-1000.jpg';
 
     // Luxury royal circular profile logo medallion (240x240) with genuine connected Persian typography
     function buildRoyalProfileLogoDataUrl() {
@@ -1847,7 +1860,8 @@
         de: 'Qorma-e-Lubia',
         infoDe: 'Afghanischer Bohneneintopf mit aromatischen Gewürzen und zartem Fleisch.',
         infoFa: 'خورشت لوبیای افغانی با ادویه معطر و گوشت تازه.',
-        photo: 'https://www.thecuriouschickpea.com/wp-content/uploads/2018/06/afghan-kidney-bean-curry-lubya-3-480x480.jpg'
+        photo: LUBIA_PHOTO,
+        fallbackPhoto: BAMIA_PHOTO
       },
       {
         id: 2,
@@ -1855,7 +1869,8 @@
         de: 'Qorma-e-Bamia',
         infoDe: 'Afghanischer Okra-Eintopf mit Tomaten und feinen Gewürzen.',
         infoFa: 'خورشت بامیه افغانی با گوجه‌فرنگی و چاشنی سنتی.',
-        photo: 'https://veganmiddleeast.com/wp-content/uploads/2022/10/bamieh-in-pan-900x650.jpeg'
+        photo: BAMIA_PHOTO,
+        fallbackPhoto: LUBIA_PHOTO
       },
       {
         id: 3,
@@ -1863,7 +1878,8 @@
         de: 'Ashak',
         infoDe: 'Afghanische Teigtaschen mit Kräutern, Joghurt-Qurut und Minze.',
         infoFa: 'آشک اصیل افغانی با گندنه، ماست و قروت و نعناع.',
-        photo: 'https://halfghanfoodremix.com/wp-content/uploads/2023/10/ashak-blog.jpg'
+        photo: ASHAK_PHOTO,
+        fallbackPhoto: MANTU_PHOTO
       },
       {
         id: 4,
@@ -1872,7 +1888,7 @@
         infoDe: 'Knusprig gebackenes afghanisches Fladenbrot mit würziger Füllung.',
         infoFa: 'بولانی برشته افغانی با مغز خوش‌عطر و خانگی.',
         photo: BOLANI_AFGHAN_PHOTO,
-        fallbackPhoto: 'https://cdn.pickuplimes.com/cache/4a/01/4a017910b6c44643d57d459299de9e31.jpg'
+        fallbackPhoto: BOLANI_FALLBACK_PHOTO
       },
       {
         id: 5,
@@ -1880,7 +1896,8 @@
         de: 'Mantu',
         infoDe: 'Gedämpfte afghanische Teigtaschen mit gewürztem Fleisch und Joghurtsoße.',
         infoFa: 'منتؤ بخارپز افغانی با گوشت چرخ‌کرده، چکه و سس.',
-        photo: 'https://myriadrecipes.com/wp-content/uploads/2022/01/IMG_1664.jpg'
+        photo: MANTU_PHOTO,
+        fallbackPhoto: ASHAK_PHOTO
       },
       {
         id: 6,
@@ -1888,7 +1905,8 @@
         de: 'Qabili Palau',
         infoDe: 'Afghanisches Nationalgericht mit Reis, zartem Fleisch, Karotten und Rosinen.',
         infoFa: 'قابلی پلو اصیل افغانی با برنج معطر، گوشت، زردک و کشمش.',
-        photo: 'https://www.thedeliciouscrescent.com/wp-content/uploads/2024/08/Kabuli-Pulao-6.jpg'
+        photo: QABILI_PALAU_PHOTO,
+        fallbackPhoto: MAHICHA_PALAU_PHOTO
       },
       {
         id: 7,
@@ -1896,7 +1914,8 @@
         de: 'Mahicha Palau',
         infoDe: 'Zarte Lammhaxe serviert mit afghanischem Reis, Karotten und Rosinen.',
         infoFa: 'ماهیچه پلو افغانی با برنج خوش‌عطر، زردک و کشمش.',
-        photo: 'https://thecaspianchef.com/wp-content/uploads/2021/09/kb1-768x1024.jpeg'
+        photo: MAHICHA_PALAU_PHOTO,
+        fallbackPhoto: QABILI_PALAU_PHOTO
       },
       {
         id: 8,
@@ -1904,7 +1923,8 @@
         de: 'Lammfleisch-Kebab',
         infoDe: 'Frisch gegrillte Lammspieße nach afghanischer Art.',
         infoFa: 'کباب گوشت گوسفند تازه به سبک افغانی.',
-        photo: 'https://colavitarecipes.com/wp-content/uploads/2017/01/lambskewers.jpg'
+        photo: LAMB_KEBAB_PHOTO,
+        fallbackPhoto: MIX_KEBAB_PHOTO
       },
       {
         id: 9,
@@ -1912,7 +1932,8 @@
         de: 'Hähnchenbrust-Kebab',
         infoDe: 'Zarte gegrillte Hähnchenbrustspieße nach afghanischer Art.',
         infoFa: 'کباب سینه مرغ کبابی با ادویه معطر افغانی.',
-        photo: 'https://www.recipetineats.com/tachyon/2026/03/Kebab-shop-chicken-skewers_4.jpg'
+        photo: CHICKEN_KEBAB_PHOTO,
+        fallbackPhoto: MIX_KEBAB_PHOTO
       },
       {
         id: 10,
@@ -1920,7 +1941,8 @@
         de: 'Mix-Kebab',
         infoDe: 'Afghanische Grillplatte mit Lamm- und Hähnchen-Kebab.',
         infoFa: 'کباب مکس افغانی شامل کباب گوسفند و مرغ.',
-        photo: 'https://res.cloudinary.com/hellochef/image/upload/c_fit/q_auto/dpr_auto/hkl536sihszm5y7xvslb?_a=E'
+        photo: MIX_KEBAB_PHOTO,
+        fallbackPhoto: LAMB_KEBAB_PHOTO
       },
       {
         id: 11,
@@ -1928,7 +1950,8 @@
         de: 'Afghanische Suppe',
         infoDe: 'Wärmende afghanische Suppe mit Kräutern und Gewürzen.',
         infoFa: 'سوپ گرم افغانی با سبزیجات معطر و ادویه اصیل.',
-        photo: 'https://cdn.pickuplimes.com/cache/27/4d/274da9b7f4769a570246aaeffd4cc76f.jpg'
+        photo: AFGHAN_SOUP_PHOTO,
+        fallbackPhoto: LUBIA_PHOTO
       },
       {
         id: 12,
@@ -1940,7 +1963,7 @@
         badgeFa: 'کراهی گوشت مرغ',
         photo: CHICKEN_KARAHI_PHOTO,
         fallbackPhoto: BEEF_KARAHI_PHOTO,
-        secondaryFallbackPhoto: BEEF_KARAHI_PHOTO
+        secondaryFallbackPhoto: CHICKEN_KEBAB_PHOTO
       },
       {
         id: 13,
@@ -1952,7 +1975,7 @@
         badgeFa: 'کراهی گوشت گوساله',
         photo: BEEF_KARAHI_PHOTO,
         fallbackPhoto: CHICKEN_KARAHI_PHOTO,
-        secondaryFallbackPhoto: CHICKEN_KARAHI_PHOTO
+        secondaryFallbackPhoto: LAMB_KEBAB_PHOTO
       },
       {
         id: 14,
@@ -1960,7 +1983,8 @@
         de: 'Afghanischer Firni',
         infoDe: 'Afghanischer Milchpudding mit Kardamom, Rosenwasser und Pistazien.',
         infoFa: 'فرنی افغانی با هیل، گلاب و پسته.',
-        photo: 'https://togetherwomenrise.org/wp-content/uploads/2021/12/Recipe-Firni.jpg'
+        photo: FIRNI_PHOTO,
+        fallbackPhoto: AFGHAN_CAKE_PHOTO
       },
       {
         id: 15,
@@ -1982,7 +2006,8 @@
         infoFa: 'کیک افغانی سنتی با عطر هیل، گلاب و پسته.',
         badgeDe: 'Afghanischer Kuchen',
         badgeFa: 'کیک افغانی',
-        photo: 'https://img.apmcdn.org/419db6f52caab13c6263668f898a8f789fdef572/widescreen/13b869-20241216-tst-cake-jawari-from-league-of-kitchens-1000.jpg'
+        photo: AFGHAN_CAKE_PHOTO,
+        fallbackPhoto: FIRNI_PHOTO
       }
     ];
 
@@ -2026,10 +2051,10 @@
             let resolvedPhoto = hasValidStoredPhoto
               ? item.photo.trim()
               : (DEFAULT_PHOTO_MAP[item.id] || ((isChickenKarahi || isBeefKarahi) ? defaultKarahiPhoto : FALLBACK_COVER_PHOTO));
-            if (item.id === 12 && resolvedPhoto === BEEF_KARAHI_PHOTO) {
+            if (isChickenKarahi && resolvedPhoto === BEEF_KARAHI_PHOTO) {
               resolvedPhoto = CHICKEN_KARAHI_PHOTO;
             }
-            if (item.id === 13 && (/kabuli-pulao-6\.jpg/i.test(resolvedPhoto) || resolvedPhoto === CHICKEN_KARAHI_PHOTO)) {
+            if (isBeefKarahi && (/kabuli-pulao-6\.jpg/i.test(resolvedPhoto) || resolvedPhoto === CHICKEN_KARAHI_PHOTO)) {
               resolvedPhoto = BEEF_KARAHI_PHOTO;
             }
 
