@@ -129,9 +129,64 @@
         repeating-linear-gradient(45deg, rgba(251, 191, 36, 0.05) 0px, rgba(251, 191, 36, 0.05) 2px, transparent 2px, transparent 14px);
     }
 
+    /* ==================== ROYAL GOLDEN PROFILE EFFECT ==================== */
     @keyframes rotateAura {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
+    }
+
+    @keyframes profileBreathGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 22px rgba(251, 191, 36, 0.45),
+          0 0 42px rgba(245, 158, 11, 0.22),
+          inset 0 0 14px rgba(254, 240, 138, 0.14);
+      }
+      50% {
+        box-shadow:
+          0 0 34px rgba(253, 224, 71, 0.78),
+          0 0 64px rgba(245, 158, 11, 0.38),
+          inset 0 0 22px rgba(254, 240, 138, 0.26);
+      }
+    }
+
+    @keyframes profileHaloPulse {
+      0%, 100% {
+        transform: scale(0.98);
+        opacity: 0.45;
+      }
+      50% {
+        transform: scale(1.07);
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes profileShineSweep {
+      0% {
+        transform: translateX(-145%) rotate(25deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.55;
+      }
+      55% {
+        opacity: 0.25;
+      }
+      100% {
+        transform: translateX(155%) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes profileTapRipple {
+      0% {
+        transform: scale(0.92);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(1.28);
+        opacity: 0;
+      }
     }
 
     .profile-ring {
@@ -139,7 +194,8 @@
       border-radius: 9999px;
       padding: 4px;
       background: rgba(15, 9, 6, 0.96);
-      box-shadow: 0 0 26px rgba(251, 191, 36, 0.5);
+      animation: profileBreathGlow 3.6s ease-in-out infinite;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .profile-ring::before {
@@ -150,6 +206,63 @@
       background: conic-gradient(from 0deg, #fbbf24, #f97316, #fef08a, #d97706, #fbbf24);
       z-index: -1;
       animation: rotateAura 8s linear infinite;
+    }
+
+    .profile-ring::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(253, 224, 71, 0.5);
+      pointer-events: none;
+      z-index: -2;
+      animation: profileHaloPulse 3.6s ease-in-out infinite;
+    }
+
+    .profile-ring:hover {
+      transform: scale(1.05);
+      animation-duration: 2.2s;
+    }
+
+    .profile-ring:hover::before {
+      animation-duration: 4.5s;
+    }
+
+    .profile-shine-layer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .profile-shine-layer::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      left: -40%;
+      width: 55%;
+      height: 160%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.08),
+        rgba(254, 240, 138, 0.52),
+        rgba(255, 255, 255, 0.12),
+        transparent
+      );
+      pointer-events: none;
+      animation: profileShineSweep 4.8s ease-in-out infinite;
+    }
+
+    .profile-tap-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #fde047;
+      box-shadow: 0 0 20px rgba(253, 224, 71, 0.8);
+      pointer-events: none;
+      animation: profileTapRipple 0.65s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
     }
 
     .dish-card {
@@ -172,7 +285,7 @@
       box-shadow: 0 0 24px rgba(251, 191, 36, 0.25);
     }
 
-    /* ==================== SPOON & FORK (قاشق و قاشق پنچه) STRIKE EFFECT ==================== */
+    /* ==================== SPOON & FORK STRIKE EFFECT ==================== */
     @keyframes dishCardImpact {
       0% { transform: scale(1); }
       35% { transform: scale(0.972); box-shadow: 0 0 28px rgba(251, 191, 36, 0.45); }
@@ -293,7 +406,7 @@
       100% { opacity: 0; transform: translate(-50%, -14px) scale(0.92); }
     }
 
-    /* ==================== MOVING ORDER BOX (بکس متحرک سفارش) ==================== */
+    /* ==================== MOVING ORDER BOX ==================== */
     @keyframes movingOrderBoxGlide {
       0% {
         transform: translateX(0px) translateY(0px);
@@ -473,7 +586,7 @@
         </div>
       </div>
 
-      <!-- HERO COVER (روضه مبارک مزار شریف) & PROFILE HEADER -->
+      <!-- HERO COVER & PROFILE HEADER -->
       <header class="panel-restaurant rounded-2xl p-3.5 sm:p-5 backdrop-blur-xl space-y-4">
         <div onclick="handleCoverClick()" class="cover-stage p-4 sm:p-6 flex flex-col justify-between cursor-pointer">
           <img
@@ -502,8 +615,10 @@
           <div class="relative z-10 mt-6 flex flex-col md:flex-row items-center md:items-end justify-between gap-4">
             <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-start">
               <div onclick="event.stopPropagation()" class="relative shrink-0">
-                <div onclick="handleProfileClick()" class="profile-ring w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center cursor-pointer overflow-hidden">
-                  <img id="profileImageDisplay" alt="Profil MAZAR RESTAURANT" class="hidden w-full h-full object-cover rounded-full" />
+                <div id="profileMedallionRing" onclick="handleProfileClick()" class="profile-ring w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center cursor-pointer overflow-visible">
+                  <div class="profile-shine-layer flex items-center justify-center">
+                    <img id="profileImageDisplay" alt="Profil MAZAR RESTAURANT" class="hidden w-full h-full object-cover rounded-full" />
+                  </div>
                 </div>
 
                 <div id="profileAdminActions" class="hidden -bottom-1 left-1/2 -translate-x-1/2 absolute flex items-center gap-1 z-20">
@@ -595,7 +710,7 @@
           </div>
         </div>
 
-        <!-- MOVING ORDER BOX (بکس متحرک در قسمت سفارش) -->
+        <!-- MOVING ORDER BOX -->
         <div onclick="scrollToOrderSection(event)" class="moving-order-box px-4 py-3 cursor-pointer flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div class="moving-order-icon-box w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center text-base font-black shrink-0">
@@ -603,10 +718,10 @@
             </div>
             <div>
               <div id="movingOrderBoxTitle" class="text-xs sm:text-sm font-black text-amber-300">
-                بکس سفارش زنده • Live-Bestellbox
+                Bewegliche Bestellbox • Live-Auswahl
               </div>
               <div id="movingOrderBoxSub" class="text-[11px] text-amber-100/90">
-                غذای دلخواه خود را انتخاب کنید تا با قاشق و قاشق پنچه ضربه بخورد و آماده سفارش شود!
+                Gericht antippen — Löffel & Gabel (🥄 🍴) tippen direkt auf Ihr Gericht!
               </div>
             </div>
           </div>
@@ -1245,7 +1360,7 @@
 
     let brandSeqIndex = 0;
     let brandCharCount = BRAND_SEQUENCES[0].text.length;
-    let brandPhase = 'hold'; // 'typing' | 'hold' | 'erasing' | 'pause'
+    let brandPhase = 'hold';
     let brandTimer = null;
 
     function renderBrandTypewriterFrame() {
@@ -1334,7 +1449,6 @@
         if (!audioCtx) audioCtx = new AudioContextClass();
         if (audioCtx.state === 'suspended') audioCtx.resume();
 
-        // Subtle metallic tap chime for spoon + fork strike
         [0, 0.08].forEach((offset, idx) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -1540,7 +1654,6 @@
 
     const FALLBACK_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg/1280px-Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg';
 
-    // Dedicated meat Karahi & Afghan burger photos with reliable multi-step fallbacks
     const MEAT_KARAHI_PHOTO = 'https://www.greedygourmet.com/wp-content/uploads/2019/10/lambtomatocurry.jpg';
     const MEAT_KARAHI_ALT_PHOTO = 'https://images.177milkstreet.com/production/e115bc78944435a5bce872afcc84dd4aeac60a7a-7962x5311.jpg?w=3840&h=2561&q=80&auto=format&fit=max';
     const MEAT_KARAHI_SECONDARY_FALLBACK = 'https://www.thedeliciouscrescent.com/wp-content/uploads/2024/08/Kabuli-Pulao-6.jpg';
@@ -1548,31 +1661,27 @@
     const AFGHAN_BURGER_PHOTO = 'https://scontent-dus1-1.xx.fbcdn.net/v/t39.30808-6/472830614_445780185270837_2112352269571491947_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x683&ctp=s1024x683&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=kQlujY-CIlkQ7kNvwHh5XgT&_nc_oc=AdpyWaLrbEfHdeEYqyoJFuN3YxombkcbxQGc9f4OOMS3MSTPir_211-X5jibQbUwY-AQ16CDXkvEoLSiQz5TNaSe&_nc_zt=23&_nc_ht=scontent-dus1-1.xx&_nc_gid=vgRK8gng1SBZwKcPtHmMEw&_nc_ss=7b389&oh=00_AQUeiS1xEDLoGbTEW7kbqJN1HXVA_FNRszYm7WxaH0EsvA&oe=6B292C2D';
     const AFGHAN_BURGER_FALLBACK = 'https://images.squarespace-cdn.com/content/v1/543aa467e4b0075aa785cbb8/1414554958629-Y4GHV9RTXU1G7SM1UJJ6/6a01157090fab6970b013480b8969d970c-800wi';
     const AFGHAN_BURGER_REEL_URL = 'https://www.instagram.com/reel/C2VopluNf82/';
+
+    // Circular profile medallion displaying only the restaurant name on a warm dark-espresso background with a golden border
     const DEFAULT_PROFILE_PHOTO = "data:image/svg+xml," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
         <defs>
-          <radialGradient id="bgGrad" cx="50%" cy="40%" r="65%">
-            <stop offset="0%" stop-color="#3b190d" />
-            <stop offset="65%" stop-color="#1a0c07" />
-            <stop offset="100%" stop-color="#090402" />
+          <radialGradient id="espressoBg" cx="50%" cy="45%" r="62%">
+            <stop offset="0%" stop-color="#2c140b" />
+            <stop offset="70%" stop-color="#180b06" />
+            <stop offset="100%" stop-color="#0d0603" />
           </radialGradient>
-          <linearGradient id="goldShine" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="goldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#fef08a" />
-            <stop offset="45%" stop-color="#f59e0b" />
-            <stop offset="100%" stop-color="#92400e" />
+            <stop offset="50%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#b45309" />
           </linearGradient>
         </defs>
-        <circle cx="120" cy="120" r="118" fill="url(#bgGrad)" stroke="url(#goldShine)" stroke-width="5" />
-        <circle cx="120" cy="120" r="107" fill="none" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7" />
-        <path d="M90 66 C80 66 74 58 76 49 C78 40 88 36 96 40 C100 28 113 23 120 23 C127 23 140 28 144 40 C152 36 162 40 164 49 C166 58 160 66 150 66 Z" fill="#fef9ee" stroke="url(#goldShine)" stroke-width="2.5" />
-        <rect x="93" y="64" width="54" height="12" rx="3" fill="url(#goldShine)" />
-        <path d="M84 82 L78 68 L100 76 L120 60 L140 76 L162 68 L156 82 Z" fill="url(#goldShine)" stroke="#fffbeb" stroke-width="0.9" />
-        <text x="120" y="108" text-anchor="middle" fill="url(#goldShine)" font-family="Cinzel Decorative, serif" font-weight="900" font-size="22">𓆩M𓆪</text>
-        <text x="120" y="135" text-anchor="middle" fill="#ffffff" font-family="Cinzel Decorative, serif" font-weight="900" font-size="21" letter-spacing="2">MAZAR</text>
-        <text x="120" y="152" text-anchor="middle" fill="#fcd34d" font-family="Cormorant Garamond, serif" font-weight="700" font-size="12" letter-spacing="2.5">RESTAURANT</text>
-        <line x1="62" y1="161" x2="178" y2="161" stroke="url(#goldShine)" stroke-width="1.3" />
-        <text x="120" y="186" text-anchor="middle" fill="#fde047" font-family="Lalezar, Vazirmatn, serif" font-size="21">رستورانت مزار</text>
-        <text x="120" y="205" text-anchor="middle" fill="url(#goldShine)" font-size="10" letter-spacing="3">★★★★★</text>
+        <circle cx="120" cy="120" r="115" fill="url(#espressoBg)" stroke="url(#goldBorder)" stroke-width="6" />
+        <text x="120" y="96" text-anchor="middle" fill="#fde68a" font-family="Cinzel Decorative, Playfair Display, serif" font-weight="900" font-size="22" letter-spacing="1.5">MAZAR</text>
+        <text x="120" y="121" text-anchor="middle" fill="#fbbf24" font-family="Cinzel Decorative, Playfair Display, serif" font-weight="700" font-size="16" letter-spacing="1">𓆩M𓆪</text>
+        <text x="120" y="143" text-anchor="middle" fill="#fef9ee" font-family="Cinzel Decorative, Playfair Display, serif" font-weight="700" font-size="12.5" letter-spacing="1.4">RESTAURANT</text>
+        <text x="120" y="175" text-anchor="middle" fill="#fde047" font-family="Lalezar, Vazirmatn, serif" font-size="22">رستورانت مزار</text>
       </svg>
     `);
 
@@ -1916,6 +2025,19 @@
       profileImg.classList.remove('hidden');
     }
 
+    function triggerProfileEffectBurst() {
+      const ringEl = document.getElementById('profileMedallionRing');
+      if (!ringEl) return;
+      const oldRipple = ringEl.querySelector('.profile-tap-ring');
+      if (oldRipple) oldRipple.remove();
+      const ripple = document.createElement('span');
+      ripple.className = 'profile-tap-ring';
+      ringEl.appendChild(ripple);
+      setTimeout(() => {
+        if (ripple && ripple.parentNode) ripple.remove();
+      }, 680);
+    }
+
     function handleCoverClick() {
       playClickSound();
       const src = workingState.coverPhoto || DEFAULT_COVER_PHOTO;
@@ -1928,6 +2050,7 @@
 
     function handleProfileClick() {
       playClickSound();
+      triggerProfileEffectBurst();
       const src = workingState.profilePhoto || DEFAULT_PROFILE_PHOTO;
       openLightbox(
         src,
@@ -1982,6 +2105,7 @@
         } else if (targetType === 'profile') {
           workingState.profilePhoto = dataUrl;
           applyHeroPhotosToDOM();
+          triggerProfileEffectBurst();
           showToast(currentLang === 'fa' ? 'عکس پروفایل انتخاب شد.' : 'Profilbild gewählt — bitte „Veröffentlichen“ klicken.');
         } else if (targetType === 'dish' && pendingDishPhotoTargetId !== null) {
           const item = workingState.menuItems.find(m => m.id === pendingDishPhotoTargetId);
@@ -2148,7 +2272,6 @@
       lastStruckDishId = dishId;
       playUtensilTapSound();
 
-      // Remove any previous strike overlay on this card
       const oldOverlay = cardEl.querySelector('.utensil-strike-overlay');
       if (oldOverlay) oldOverlay.remove();
 
@@ -2291,7 +2414,6 @@
           </div>
 
           <div class="${isOpen ? 'block' : 'hidden'} mt-3 pt-3 border-t border-amber-400/35 space-y-2.5 bg-stone-950/95 rounded-xl p-3">
-            <!-- Step 1: Portion Quantity & Quick Presets -->
             <div class="p-2.5 rounded-lg bg-amber-950/35 border border-amber-400/35 space-y-2">
               <div class="flex items-center justify-between text-[11px]">
                 <span class="text-amber-300 font-bold ${currentLang === 'fa' ? 'font-dari-body' : ''}">${t.step1Label}</span>
@@ -2308,7 +2430,6 @@
               </div>
             </div>
 
-            <!-- Step 2: Drink Selection & Quantity -->
             <div class="p-2.5 rounded-lg bg-stone-900/85 border border-amber-400/35 space-y-2">
               <div class="flex items-center justify-between text-[11px]">
                 <span class="text-amber-300 font-bold ${currentLang === 'fa' ? 'font-dari-body' : ''}">${t.step2Label}</span>
@@ -2328,7 +2449,6 @@
               </div>
             </div>
 
-            <!-- Step 3: Optional Dish Note -->
             <div class="p-2.5 rounded-lg bg-stone-900/60 border border-stone-800 space-y-1.5">
               <label for="note-dish-${item.id}" class="block text-[11px] text-amber-200 font-semibold ${currentLang === 'fa' ? 'font-dari-body' : ''}">${t.step3Label}</label>
               <input
@@ -2341,7 +2461,6 @@
               />
             </div>
 
-            <!-- Action Buttons -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
               <button type="button" onclick="addDishToBasket(${item.id})" class="py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-xs font-bold text-amber-200 transition active:scale-95 ${currentLang === 'fa' ? 'font-dari-body' : ''}">
                 ${t.addToBasketBtn}
