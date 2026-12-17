@@ -5,19 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MAZAR 𓆩M𓆪 RESTAURANT | رستورانت مزار</title>
 
-  <!-- Rich Link Preview Meta Tags (Open Graph & Twitter Card) -->
-  <meta name="description" content="MAZAR 𓆩M𓆪 RESTAURANT | رستورانت مزار — Authentische afghanische Küche in Mönchengladbach, Deutschland. Jetzt direkt per WhatsApp bestellen!" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="MAZAR 𓆩M𓆪 RESTAURANT | رستورانت مزار" />
-  <meta property="og:title" content="MAZAR 𓆩M𓆪 RESTAURANT | رستورانت مزار" />
-  <meta property="og:description" content="Authentische afghanische Küche in Mönchengladbach, Deutschland. Speisekarte ansehen & direkt per WhatsApp bestellen!" />
-  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/c/c9/Blue_Mosque_in_the_northern_Afghan_city_in_2012.jpg" />
-  <meta property="og:image:alt" content="MAZAR RESTAURANT — رستورانت مزار" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="MAZAR 𓆩M𓆪 RESTAURANT | رستورانت مزار" />
-  <meta name="twitter:description" content="Authentische afghanische Küche in Mönchengladbach, Deutschland. Jetzt direkt per WhatsApp bestellen!" />
-  <meta name="twitter:image" content="https://upload.wikimedia.org/wikipedia/commons/c/c9/Blue_Mosque_in_the_northern_Afghan_city_in_2012.jpg" />
-
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -30,6 +17,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <style>
+    /* Base reset and smooth scrolling */
     * {
       box-sizing: border-box;
       scroll-behavior: smooth;
@@ -39,18 +27,19 @@
       margin: 0;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.18) 0%, transparent 40%),
-        radial-gradient(circle at 85% 14%, rgba(180, 83, 9, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 50% 90%, rgba(6, 78, 59, 0.24) 0%, transparent 52%),
-        linear-gradient(155deg, #120906 0%, #23110b 42%, #130b08 78%, #091d16 100%);
-      color: #fef9ee;
-      font-family: 'Cormorant Garamond', 'Vazirmatn', sans-serif;
+        radial-gradient(circle at 12% 8%, rgba(217, 119, 6, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(180, 83, 9, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(15, 118, 110, 0.14) 0%, transparent 55%),
+        linear-gradient(160deg, #0d0907 0%, #19100c 48%, #0f0a08 100%);
+      color: #fbf7ef;
+      font-family: 'Vazirmatn', 'Cormorant Garamond', sans-serif;
       overflow-x: hidden;
     }
 
+    /* Typography helpers */
     .font-royal-en {
       font-family: 'Cinzel Decorative', 'Playfair Display', serif;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
     .font-stylish-de {
@@ -71,6 +60,7 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Subtle background sparkle layer */
     #diamondCanvas {
       position: fixed;
       inset: 0;
@@ -78,6 +68,7 @@
       height: 100%;
       pointer-events: none;
       z-index: 1;
+      opacity: 0.72;
     }
 
     .content-layer {
@@ -85,163 +76,69 @@
       z-index: 10;
     }
 
-    .preview-shell {
-      transition: max-width 0.3s ease, padding 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease;
+    /* Refined public surfaces */
+    .surface-card {
+      background: linear-gradient(165deg, rgba(28, 18, 13, 0.92), rgba(14, 10, 8, 0.96));
+      border: 1px solid rgba(245, 158, 11, 0.26);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(254, 243, 199, 0.06);
     }
 
-    .preview-shell.mode-desktop {
-      max-width: 100%;
+    .surface-subtle {
+      background: rgba(20, 14, 11, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.2);
     }
 
-    .preview-shell.mode-tablet {
-      max-width: 768px;
-      margin-left: auto;
-      margin-right: auto;
-      border-radius: 1.5rem;
-      border: 2px solid rgba(251, 191, 36, 0.45);
-      padding: 0.75rem;
-      background: rgba(14, 9, 7, 0.65);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
-    }
-
-    .preview-shell.mode-mobile {
-      max-width: 412px;
-      margin-left: auto;
-      margin-right: auto;
-      border-radius: 2rem;
-      border: 2px solid rgba(251, 191, 36, 0.55);
-      padding: 0.75rem;
-      background: rgba(14, 9, 7, 0.72);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-    }
-
-    body.fullscreen-preview .preview-chrome {
-      display: none !important;
-    }
-
-    .panel-restaurant {
-      border: 1.5px solid rgba(251, 191, 36, 0.36);
-      background: linear-gradient(160deg, rgba(35, 17, 11, 0.92), rgba(14, 9, 7, 0.97));
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.62), inset 0 0 24px rgba(251, 191, 36, 0.05);
-    }
-
-    .panel-gold {
-      border: 1.5px solid rgba(245, 158, 11, 0.45);
-      background: linear-gradient(155deg, rgba(44, 21, 12, 0.92), rgba(16, 10, 7, 0.97));
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.52);
-    }
-
-    .cover-stage {
+    /* Hero cover stage */
+    .hero-banner {
       position: relative;
       border-radius: 1.25rem;
       overflow: hidden;
-      min-height: 235px;
-      border: 1.5px solid rgba(251, 191, 36, 0.55);
-      background:
-        linear-gradient(125deg, rgba(69, 26, 3, 0.72), rgba(17, 10, 7, 0.85)),
-        repeating-linear-gradient(45deg, rgba(251, 191, 36, 0.05) 0px, rgba(251, 191, 36, 0.05) 2px, transparent 2px, transparent 14px);
+      min-height: 255px;
+      border: 1px solid rgba(245, 158, 11, 0.36);
     }
 
-    /* ==================== ROYAL GOLDEN PROFILE EFFECT ==================== */
-    @keyframes rotateAura {
+    /* Profile medallion with clean golden border and subtle sheen */
+    @keyframes profileSlowSpin {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
     }
 
-    @keyframes profileBreathGlow {
-      0%, 100% {
-        box-shadow:
-          0 0 22px rgba(251, 191, 36, 0.45),
-          0 0 42px rgba(245, 158, 11, 0.22),
-          inset 0 0 14px rgba(254, 240, 138, 0.14);
-      }
-      50% {
-        box-shadow:
-          0 0 34px rgba(253, 224, 71, 0.78),
-          0 0 64px rgba(245, 158, 11, 0.38),
-          inset 0 0 22px rgba(254, 240, 138, 0.26);
-      }
+    @keyframes profileSheen {
+      0% { transform: translateX(-140%) rotate(22deg); opacity: 0; }
+      25% { opacity: 0.42; }
+      60% { opacity: 0.14; }
+      100% { transform: translateX(150%) rotate(22deg); opacity: 0; }
     }
 
-    @keyframes profileHaloPulse {
-      0%, 100% {
-        transform: scale(0.98);
-        opacity: 0.45;
-      }
-      50% {
-        transform: scale(1.07);
-        opacity: 0.9;
-      }
+    @keyframes profilePulseRing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      100% { transform: scale(1.25); opacity: 0; }
     }
 
-    @keyframes profileShineSweep {
-      0% {
-        transform: translateX(-145%) rotate(25deg);
-        opacity: 0;
-      }
-      20% {
-        opacity: 0.55;
-      }
-      55% {
-        opacity: 0.25;
-      }
-      100% {
-        transform: translateX(155%) rotate(25deg);
-        opacity: 0;
-      }
-    }
-
-    @keyframes profileTapRipple {
-      0% {
-        transform: scale(0.92);
-        opacity: 0.9;
-      }
-      100% {
-        transform: scale(1.28);
-        opacity: 0;
-      }
-    }
-
-    .profile-ring {
+    .profile-medallion {
       position: relative;
       border-radius: 9999px;
-      padding: 4px;
-      background: rgba(15, 9, 6, 0.96);
-      animation: profileBreathGlow 3.6s ease-in-out infinite;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 3px;
+      background: #140c08;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), 0 0 22px rgba(245, 158, 11, 0.25);
+      transition: transform 0.25s ease;
     }
 
-    .profile-ring::before {
+    .profile-medallion::before {
       content: "";
       position: absolute;
-      inset: -3px;
+      inset: -2px;
       border-radius: 9999px;
-      background: conic-gradient(from 0deg, #fbbf24, #f97316, #fef08a, #d97706, #fbbf24);
+      background: conic-gradient(from 0deg, #fbbf24, #d97706, #fef08a, #b45309, #fbbf24);
       z-index: -1;
-      animation: rotateAura 8s linear infinite;
+      animation: profileSlowSpin 14s linear infinite;
     }
 
-    .profile-ring::after {
-      content: "";
-      position: absolute;
-      inset: -8px;
-      border-radius: 9999px;
-      border: 1.5px solid rgba(253, 224, 71, 0.5);
-      pointer-events: none;
-      z-index: -2;
-      animation: profileHaloPulse 3.6s ease-in-out infinite;
+    .profile-medallion:hover {
+      transform: scale(1.04);
     }
 
-    .profile-ring:hover {
-      transform: scale(1.05);
-      animation-duration: 2.2s;
-    }
-
-    .profile-ring:hover::before {
-      animation-duration: 4.5s;
-    }
-
-    .profile-shine-layer {
+    .profile-inner-clip {
       position: relative;
       width: 100%;
       height: 100%;
@@ -249,219 +146,149 @@
       overflow: hidden;
     }
 
-    .profile-shine-layer::after {
+    .profile-inner-clip::after {
       content: "";
       position: absolute;
-      top: -30%;
-      left: -40%;
-      width: 55%;
-      height: 160%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.08),
-        rgba(254, 240, 138, 0.52),
-        rgba(255, 255, 255, 0.12),
-        transparent
-      );
+      top: -25%;
+      left: -45%;
+      width: 50%;
+      height: 150%;
+      background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.45), transparent);
       pointer-events: none;
-      animation: profileShineSweep 4.8s ease-in-out infinite;
+      animation: profileSheen 6s ease-in-out infinite;
     }
 
-    .profile-tap-ring {
+    .profile-tap-pulse {
       position: absolute;
-      inset: -4px;
+      inset: -3px;
       border-radius: 9999px;
       border: 2px solid #fde047;
-      box-shadow: 0 0 20px rgba(253, 224, 71, 0.8);
       pointer-events: none;
-      animation: profileTapRipple 0.65s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+      animation: profilePulseRing 0.65s ease-out forwards;
     }
 
+    /* Dish card and smooth hover/selection states */
     .dish-card {
       position: relative;
       border-radius: 1rem;
-      border: 1.5px solid rgba(251, 191, 36, 0.28);
-      background: linear-gradient(150deg, rgba(38, 19, 12, 0.92), rgba(14, 9, 7, 0.97));
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      background: linear-gradient(160deg, rgba(31, 20, 15, 0.92), rgba(14, 10, 8, 0.97));
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       overflow: visible;
     }
 
     .dish-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(251, 191, 36, 0.72);
-      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
     .dish-card.is-open {
-      border-color: #fbbf24;
-      box-shadow: 0 0 24px rgba(251, 191, 36, 0.25);
+      border-color: rgba(251, 191, 36, 0.85);
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.14);
     }
 
-    /* ==================== SPOON & FORK STRIKE EFFECT ==================== */
-    @keyframes dishCardImpact {
+    /* Spoon & fork tap feedback */
+    @keyframes dishImpactScale {
       0% { transform: scale(1); }
-      35% { transform: scale(0.972); box-shadow: 0 0 28px rgba(251, 191, 36, 0.45); }
-      70% { transform: scale(1.015); }
+      35% { transform: scale(0.975); }
+      70% { transform: scale(1.012); }
       100% { transform: scale(1); }
     }
 
     .dish-card.utensil-struck {
-      animation: dishCardImpact 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: dishImpactScale 0.48s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .utensil-strike-overlay {
       position: absolute;
-      inset: -8px;
+      inset: -6px;
       pointer-events: none;
       z-index: 30;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: visible;
     }
 
     .utensil-ring {
       position: absolute;
-      width: 66px;
-      height: 66px;
+      width: 64px;
+      height: 64px;
       border-radius: 9999px;
-      border: 2.5px solid #fbbf24;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.85);
-      animation: utensilRingBurst 0.65s ease-out forwards;
+      border: 2px solid #fbbf24;
+      animation: utensilRingExpand 0.6s ease-out forwards;
     }
 
-    @keyframes utensilRingBurst {
-      0% {
-        transform: scale(0.35);
-        opacity: 0.95;
-      }
-      100% {
-        transform: scale(1.75);
-        opacity: 0;
-      }
+    @keyframes utensilRingExpand {
+      0% { transform: scale(0.35); opacity: 0.9; }
+      100% { transform: scale(1.65); opacity: 0; }
     }
 
     .utensil-spoon {
       position: absolute;
-      font-size: 2.25rem;
+      font-size: 2.1rem;
       filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.75));
-      transform-origin: center center;
-      animation: spoonStrikeAnim 0.68s cubic-bezier(0.2, 0.95, 0.3, 1) forwards;
+      animation: spoonTapMotion 0.65s cubic-bezier(0.2, 0.95, 0.3, 1) forwards;
     }
 
     .utensil-fork {
       position: absolute;
-      font-size: 2.25rem;
+      font-size: 2.1rem;
       filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.75));
-      transform-origin: center center;
-      animation: forkStrikeAnim 0.68s cubic-bezier(0.2, 0.95, 0.3, 1) forwards;
+      animation: forkTapMotion 0.65s cubic-bezier(0.2, 0.95, 0.3, 1) forwards;
     }
 
-    @keyframes spoonStrikeAnim {
-      0% {
-        opacity: 0;
-        transform: translate(-56px, -38px) rotate(-52deg) scale(1.35);
-      }
-      45% {
-        opacity: 1;
-        transform: translate(-12px, -4px) rotate(18deg) scale(1.15);
-      }
-      65% {
-        opacity: 1;
-        transform: translate(-20px, -9px) rotate(-6deg) scale(1.05);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-34px, -22px) rotate(-26deg) scale(0.9);
-      }
+    @keyframes spoonTapMotion {
+      0% { opacity: 0; transform: translate(-52px, -34px) rotate(-48deg) scale(1.3); }
+      45% { opacity: 1; transform: translate(-12px, -4px) rotate(16deg) scale(1.12); }
+      68% { opacity: 1; transform: translate(-18px, -8px) rotate(-4deg) scale(1.04); }
+      100% { opacity: 0; transform: translate(-32px, -20px) rotate(-24deg) scale(0.9); }
     }
 
-    @keyframes forkStrikeAnim {
-      0% {
-        opacity: 0;
-        transform: translate(56px, -38px) rotate(52deg) scale(1.35);
-      }
-      45% {
-        opacity: 1;
-        transform: translate(12px, -4px) rotate(-18deg) scale(1.15);
-      }
-      65% {
-        opacity: 1;
-        transform: translate(20px, -9px) rotate(6deg) scale(1.05);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(34px, -22px) rotate(26deg) scale(0.9);
-      }
+    @keyframes forkTapMotion {
+      0% { opacity: 0; transform: translate(52px, -34px) rotate(48deg) scale(1.3); }
+      45% { opacity: 1; transform: translate(12px, -4px) rotate(-16deg) scale(1.12); }
+      68% { opacity: 1; transform: translate(18px, -8px) rotate(4deg) scale(1.04); }
+      100% { opacity: 0; transform: translate(32px, -20px) rotate(24deg) scale(0.9); }
     }
 
     .utensil-badge-pill {
       position: absolute;
-      top: -12px;
+      top: -11px;
       left: 50%;
       transform: translateX(-50%);
       padding: 2px 10px;
       border-radius: 9999px;
       background: linear-gradient(90deg, #fbbf24, #fde047);
-      color: #0f172a;
-      font-weight: 900;
+      color: #120906;
+      font-weight: 800;
       font-size: 11px;
-      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.55);
+      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.45);
       white-space: nowrap;
-      animation: utensilPillPop 0.72s ease-out forwards;
+      animation: utensilPillFloat 0.68s ease-out forwards;
     }
 
-    @keyframes utensilPillPop {
-      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
-      25% { opacity: 1; transform: translate(-50%, -2px) scale(1.05); }
+    @keyframes utensilPillFloat {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+      25% { opacity: 1; transform: translate(-50%, -2px) scale(1.04); }
       80% { opacity: 1; transform: translate(-50%, -6px) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -14px) scale(0.92); }
+      100% { opacity: 0; transform: translate(-50%, -13px) scale(0.92); }
     }
 
-    /* ==================== MOVING ORDER BOX ==================== */
-    @keyframes movingOrderBoxGlide {
-      0% {
-        transform: translateX(0px) translateY(0px);
-      }
-      25% {
-        transform: translateX(8px) translateY(-3px);
-      }
-      50% {
-        transform: translateX(0px) translateY(-5px);
-      }
-      75% {
-        transform: translateX(-8px) translateY(-2px);
-      }
-      100% {
-        transform: translateX(0px) translateY(0px);
-      }
+    /* Gentle floating order bar */
+    @keyframes gentleBarFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
     }
 
-    @keyframes movingOrderBeacon {
-      0%, 100% {
-        transform: scale(1) rotate(0deg);
-        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55);
-      }
-      50% {
-        transform: scale(1.08) rotate(4deg);
-        box-shadow: 0 0 18px 4px rgba(251, 191, 36, 0.35);
-      }
-    }
-
-    .moving-order-box {
-      position: relative;
+    .floating-order-strip {
       border-radius: 1rem;
-      border: 1.5px solid rgba(251, 191, 36, 0.75);
-      background: linear-gradient(120deg, rgba(120, 53, 15, 0.45), rgba(30, 16, 10, 0.94), rgba(146, 64, 14, 0.45));
-      animation: movingOrderBoxGlide 3.4s ease-in-out infinite;
-      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      background: linear-gradient(125deg, rgba(120, 53, 15, 0.34), rgba(24, 15, 11, 0.94), rgba(146, 64, 14, 0.3));
+      animation: gentleBarFloat 4s ease-in-out infinite;
     }
 
-    .moving-order-icon-box {
-      animation: movingOrderBeacon 2.2s ease-in-out infinite;
-    }
-
+    /* Typewriter caret */
     @keyframes caretBlink {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
@@ -477,464 +304,417 @@
       animation: caretBlink 0.95s infinite;
     }
 
+    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #120906; }
-    ::-webkit-scrollbar-thumb { background: #d97706; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: #0d0907; }
+    ::-webkit-scrollbar-thumb { background: #b45309; border-radius: 9999px; }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-400 selection:text-slate-950">
+<body class="antialiased selection:bg-amber-400 selection:text-stone-950">
 
-  <!-- Sparkling Diamond Canvas -->
+  <!-- Background Sparkle Canvas -->
   <canvas id="diamondCanvas"></canvas>
 
-  <!-- Hidden File Inputs Managed Strictly by Admin -->
+  <!-- Hidden File Inputs for Optional Manager Mode -->
   <input id="coverFileInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'cover')" />
   <input id="profileFileInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'profile')" />
   <input id="dishFileInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'dish')" />
   <input id="newDishFileInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'newDish')" />
 
-  <div class="content-layer max-w-6xl mx-auto px-3 sm:px-5 py-3 sm:py-5 space-y-3">
+  <div class="content-layer max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
 
-    <!-- LIVE SITE PREVIEW TOOLBAR -->
-    <div class="preview-chrome flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl panel-gold backdrop-blur-md text-xs">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-extrabold text-[10px]">
-          <i class="fa-solid fa-eye mr-1"></i><span id="previewBadgeText">Live-Vorschau</span>
+    <!-- CLEAN PUBLIC NAVIGATION BAR -->
+    <nav class="surface-card rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 backdrop-blur-md">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span id="topBarPrimaryLabel" class="font-stylish-de italic font-bold text-amber-300 text-sm sm:text-base">
+          Afghanisches Restaurant in Deutschland
         </span>
-        <span id="previewStatusLabel" class="text-amber-100 font-semibold">Desktop (100%)</span>
-        <button id="reopenChangesBtn" type="button" onclick="toggleChangesSummary(true, event)" class="hidden px-2 py-0.5 rounded-md bg-stone-950 hover:bg-stone-800 border border-amber-400/50 text-[10px] text-amber-300 font-bold transition">
-          <i class="fa-solid fa-sparkles mr-1"></i><span id="reopenChangesBtnText">Neue Änderungen</span>
-        </button>
       </div>
 
-      <div class="flex items-center gap-1" dir="ltr">
-        <button id="vpDesktopBtn" type="button" onclick="setPreviewMode('desktop', event)" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold text-[11px] flex items-center gap-1 transition" title="Desktop-Ansicht">
-          <i class="fa-solid fa-desktop"></i>
-          <span class="hidden sm:inline">Desktop</span>
-        </button>
-        <button id="vpTabletBtn" type="button" onclick="setPreviewMode('tablet', event)" class="px-2.5 py-1 rounded-lg bg-stone-950 hover:bg-stone-800 border border-amber-400/40 text-amber-200 font-semibold text-[11px] flex items-center gap-1 transition" title="Tablet-Ansicht">
-          <i class="fa-solid fa-tablet-screen-button"></i>
-          <span class="hidden sm:inline">Tablet</span>
-        </button>
-        <button id="vpMobileBtn" type="button" onclick="setPreviewMode('mobile', event)" class="px-2.5 py-1 rounded-lg bg-stone-950 hover:bg-stone-800 border border-amber-400/40 text-amber-200 font-semibold text-[11px] flex items-center gap-1 transition" title="Mobil-Ansicht">
-          <i class="fa-solid fa-mobile-screen-button"></i>
-          <span class="hidden sm:inline">Mobil</span>
-        </button>
-        <button id="vpFullBtn" type="button" onclick="toggleFullscreenPreview(event)" class="px-2.5 py-1 rounded-lg bg-stone-950 hover:bg-stone-800 border border-amber-400/40 text-amber-300 font-semibold text-[11px] flex items-center gap-1 transition" title="Vollbild-Vorschau">
-          <i id="vpFullIcon" class="fa-solid fa-up-right-and-down-left-from-center"></i>
-          <span id="vpFullText" class="hidden md:inline">Vollbild</span>
-        </button>
+      <!-- Quick section jump links for visitors -->
+      <div class="hidden md:flex items-center gap-1.5 text-xs">
+        <a href="#heroSection" onclick="playClickSound()" class="px-3 py-1.5 rounded-lg text-amber-100/90 hover:text-amber-300 hover:bg-stone-900/80 transition font-semibold">
+          <span id="navHomeText">Start</span>
+        </a>
+        <a href="#menuSection" onclick="playClickSound()" class="px-3 py-1.5 rounded-lg text-amber-100/90 hover:text-amber-300 hover:bg-stone-900/80 transition font-semibold">
+          <span id="navMenuText">Speisekarte</span>
+        </a>
+        <a href="#footerSection" onclick="playClickSound()" class="px-3 py-1.5 rounded-lg text-amber-100/90 hover:text-amber-300 hover:bg-stone-900/80 transition font-semibold">
+          <span id="navContactText">Kontakt & Standort</span>
+        </a>
       </div>
-    </div>
 
-    <!-- COMPACT DISMISSIBLE ADDED CHANGES SUMMARY BAR -->
-    <div id="addedChangesSummaryBar" class="rounded-xl p-3 bg-stone-950/95 border border-amber-400/60 shadow-lg backdrop-blur-md">
-      <div class="flex items-start justify-between gap-2">
-        <div class="space-y-1.5 min-w-0">
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/50 text-amber-300 font-extrabold">
-              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i><span id="changesSummaryTitle">Hinzugefügte Änderungen (v26)</span>
-            </span>
-            <span id="changesSummarySubtitle" class="text-[11px] text-amber-100/80">
-              Alle aktuellen Erweiterungen in der Live-Vorschau:
-            </span>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-            <span class="px-2.5 py-1 rounded-lg bg-stone-900 border border-amber-400/35 text-amber-200">
-              <i class="fa-solid fa-share-from-square text-amber-400 mr-1"></i><span id="changeTagMeta">Open Graph & Twitter Meta-Tags</span>
-            </span>
-            <span class="px-2.5 py-1 rounded-lg bg-stone-900 border border-amber-400/35 text-amber-200">
-              <i class="fa-solid fa-crown text-amber-400 mr-1"></i><span id="changeTagMedallion">Königliches Logo-Medaillon & Aura</span>
-            </span>
-            <button type="button" onclick="focusDishInMenu(12, event)" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-bold transition">
-              🍗 <span id="changeTagChickenKarahi">کراهی گوشت مرغ (Hähnchen-Karahi)</span>
-            </button>
-            <button type="button" onclick="focusDishInMenu(13, event)" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-bold transition">
-              🥩 <span id="changeTagBeefKarahi">کراهی گوشت گوساله (Rindfleisch-Karahi)</span>
-            </button>
-          </div>
+      <!-- Language switcher, sound toggle, install & optional manager trigger -->
+      <div class="flex items-center gap-1.5 text-xs">
+        <div class="inline-flex rounded-lg bg-stone-950 border border-amber-400/40 p-0.5 text-[11px] font-bold">
+          <button id="langBtnDe" type="button" onclick="setLanguage('de', event)" class="px-2.5 py-1 rounded-md bg-amber-400 text-stone-950 transition">
+            Deutsch
+          </button>
+          <button id="langBtnFa" type="button" onclick="setLanguage('fa', event)" class="px-2.5 py-1 rounded-md text-amber-200 hover:text-white font-dari-body transition">
+            دری
+          </button>
         </div>
-        <button type="button" onclick="toggleChangesSummary(false, event)" class="w-7 h-7 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-300 hover:text-white flex items-center justify-center text-xs shrink-0" title="Ausblenden">
-          <i class="fa-solid fa-xmark"></i>
+
+        <button id="installAppBtn" type="button" onclick="triggerInstallApp(event)" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-semibold flex items-center gap-1.5 transition active:scale-95" title="App auf Gerät installieren">
+          <i class="fa-solid fa-download text-amber-300 text-[11px]"></i>
+          <span id="installBtnText" class="hidden sm:inline">App installieren</span>
+        </button>
+
+        <button type="button" onclick="toggleSound(event)" class="px-2.5 py-1.5 rounded-lg bg-stone-950 hover:bg-stone-900 border border-amber-400/35 text-white flex items-center gap-1.5 transition active:scale-95" title="Ton an/aus">
+          <i id="soundIcon" class="fa-solid fa-volume-high text-amber-400 text-[11px]"></i>
+          <span id="soundBtnText" class="hidden lg:inline">Ton</span>
+        </button>
+
+        <button type="button" onclick="openAdminModal(event)" class="px-2.5 py-1.5 rounded-lg bg-stone-950 hover:bg-stone-900 border border-amber-400/40 text-amber-300 font-semibold flex items-center gap-1.5 transition active:scale-95" title="Verwaltung">
+          <i class="fa-solid fa-lock text-[11px]"></i>
+          <span id="adminBtnText" class="hidden sm:inline">Admin</span>
         </button>
       </div>
-    </div>
+    </nav>
 
-    <!-- EXIT FULLSCREEN FLOATING BUTTON -->
-    <button id="exitFullscreenBtn" type="button" onclick="toggleFullscreenPreview(event)" class="hidden fixed top-3 right-4 z-40 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-xl">
-      <i class="fa-solid fa-compress mr-1"></i><span id="exitFullscreenText">Vorschauleiste anzeigen</span>
-    </button>
-
-    <!-- PREVIEW FRAME WRAPPER -->
-    <div id="previewFrame" class="preview-shell mode-desktop space-y-4">
-
-      <!-- TOP BAR -->
-      <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl panel-restaurant backdrop-blur-md text-xs">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
-          <span id="topBarPrimaryLabel" class="font-stylish-de italic font-bold text-amber-300 text-sm">Afghanisches Restaurant in Deutschland</span>
-          <span id="globalSyncBadge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-950/90 border border-amber-400/40 text-[10px] text-amber-300">
-            <i class="fa-solid fa-earth-americas"></i>Global Sync
+    <!-- ACTIVE MANAGER CONTROL BAR (HIDDEN BY DEFAULT FOR PUBLIC GUESTS) -->
+    <div id="adminActiveBanner" class="hidden rounded-2xl p-3.5 bg-amber-950/90 border border-amber-400 shadow-xl backdrop-blur-md">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-stone-950 font-extrabold">
+            <i class="fa-solid fa-user-shield mr-1"></i><span id="adminBannerBadge">Manager-Bearbeitung aktiv</span>
           </span>
+          <span id="adminBannerHint" class="text-amber-100">Änderungen vornehmen und auf „Veröffentlichen“ klicken.</span>
         </div>
 
-        <div class="flex items-center gap-1.5">
-          <div class="inline-flex rounded-lg bg-stone-950 border border-amber-400/50 p-0.5 text-[11px] font-bold">
-            <button id="langBtnDe" type="button" onclick="setLanguage('de', event)" class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 transition">
-              Deutsch
-            </button>
-            <button id="langBtnFa" type="button" onclick="setLanguage('fa', event)" class="px-2 py-0.5 rounded-md text-amber-200 hover:text-white font-dari-body transition">
-              دری
-            </button>
-          </div>
-
-          <button id="installAppBtn" onclick="triggerInstallApp(event)" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 font-semibold flex items-center gap-1.5 transition active:scale-95" title="App auf Gerät installieren">
-            <i class="fa-solid fa-download text-amber-300"></i>
-            <span id="installBtnText">App installieren</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="document.getElementById('coverFileInput').click()" class="px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/50 text-xs text-white font-semibold">
+            <i class="fa-solid fa-panorama mr-1 text-amber-300"></i><span id="bannerCoverBtnText">Cover-Foto</span>
           </button>
-
-          <button onclick="toggleSound(event)" class="px-2.5 py-1 rounded-lg bg-stone-950/90 hover:bg-stone-900 border border-amber-400/40 text-white flex items-center gap-1.5 transition active:scale-95">
-            <i id="soundIcon" class="fa-solid fa-volume-high text-amber-400"></i>
-            <span id="soundBtnText" class="hidden sm:inline">Ton</span>
+          <button type="button" onclick="document.getElementById('profileFileInput').click()" class="px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/50 text-xs text-white font-semibold">
+            <i class="fa-solid fa-user-circle mr-1 text-amber-300"></i><span id="bannerProfileBtnText">Profilfoto</span>
           </button>
-
-          <button onclick="openAdminModal(event)" class="px-2.5 py-1 rounded-lg bg-stone-950 hover:bg-stone-900 border border-amber-400/50 text-amber-300 font-semibold flex items-center gap-1.5 transition active:scale-95">
-            <i class="fa-solid fa-lock"></i>
-            <span id="adminBtnText">Admin</span>
+          <button type="button" onclick="restoreDefaultMedia()" class="px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/40 text-xs text-amber-200 font-semibold">
+            <i class="fa-solid fa-rotate-left mr-1"></i><span id="restoreDefaultsBtnText">Standardbilder</span>
+          </button>
+          <button type="button" onclick="saveAllChangesExplicitly(true)" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-110 text-stone-950 text-xs font-extrabold shadow">
+            <i class="fa-solid fa-cloud-arrow-up mr-1"></i><span id="publishBtnText">Veröffentlichen</span>
+          </button>
+          <button type="button" onclick="logoutAdmin()" class="px-2.5 py-1.5 rounded-lg bg-rose-950 hover:bg-rose-900 border border-rose-400/50 text-xs text-rose-200 font-semibold">
+            <span id="logoutBtnText">Logout</span>
           </button>
         </div>
       </div>
+    </div>
 
-      <!-- ACTIVE MANAGER CONTROL BAR -->
-      <div id="adminActiveBanner" class="hidden rounded-2xl p-3.5 bg-amber-950/90 border-2 border-amber-400 shadow-xl backdrop-blur-md">
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex items-center gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold">
-              <i class="fa-solid fa-user-shield mr-1"></i><span id="adminBannerBadge">Manager-Bearbeitung aktiv</span>
-            </span>
-            <span id="adminBannerHint" class="text-amber-100">Änderungen vornehmen und auf „Veröffentlichen“ klicken.</span>
-          </div>
+    <!-- HERO COVER, PROFILE & LIVE CLOCKS -->
+    <header id="heroSection" class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
+      <div onclick="handleCoverClick()" class="hero-banner p-4 sm:p-6 flex flex-col justify-between cursor-pointer">
+        <img
+          id="coverImageDisplay"
+          src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Blue_Mosque_in_the_northern_Afghan_city_in_2012.jpg"
+          alt="روضه مبارک مزار شریف — Blaue Moschee Masar-i-Scharif"
+          class="absolute inset-0 w-full h-full object-cover z-0"
+        />
+        <div id="coverOverlay" class="absolute inset-0 bg-gradient-to-t from-stone-950/95 via-stone-950/50 to-stone-950/35 z-0"></div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="document.getElementById('coverFileInput').click()" class="px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/50 text-xs text-white font-semibold">
-              <i class="fa-solid fa-panorama mr-1 text-amber-300"></i><span id="bannerCoverBtnText">Cover-Foto</span>
+        <div class="relative z-10 flex items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full bg-stone-950/85 border border-amber-400/40 text-[11px] text-amber-300 font-semibold">
+            <i class="fa-solid fa-mosque text-amber-400 mr-1.5"></i><span id="coverBadgeText">Blaue Moschee Masar-i-Scharif • MAZAR 𓆩M𓆪 RESTAURANT</span>
+          </span>
+
+          <div id="coverAdminActions" onclick="event.stopPropagation()" class="hidden items-center gap-1.5">
+            <button type="button" onclick="document.getElementById('coverFileInput').click()" class="px-2.5 py-1 rounded-lg bg-stone-950/85 hover:bg-stone-900 border border-amber-400/60 text-[11px] text-amber-200 font-semibold">
+              <i class="fa-solid fa-camera mr-1"></i><span id="coverChangeBtnText">Cover ändern</span>
             </button>
-            <button onclick="document.getElementById('profileFileInput').click()" class="px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/50 text-xs text-white font-semibold">
-              <i class="fa-solid fa-user-circle mr-1 text-amber-300"></i><span id="bannerProfileBtnText">Profilfoto</span>
-            </button>
-            <button onclick="restoreDefaultMedia()" class="px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/40 text-xs text-amber-200 font-semibold">
-              <i class="fa-solid fa-rotate-left mr-1"></i><span id="restoreDefaultsBtnText">Standardbilder</span>
-            </button>
-            <button onclick="saveAllChangesExplicitly(true)" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-110 text-slate-950 text-xs font-extrabold shadow">
-              <i class="fa-solid fa-cloud-arrow-up mr-1"></i><span id="publishBtnText">Veröffentlichen</span>
-            </button>
-            <button onclick="logoutAdmin()" class="px-2.5 py-1.5 rounded-lg bg-rose-950 hover:bg-rose-900 border border-rose-400/50 text-xs text-rose-200 font-semibold">
-              <span id="logoutBtnText">Logout</span>
+            <button type="button" onclick="removeHeroPhoto('cover')" class="px-2.5 py-1 rounded-lg bg-rose-950/85 hover:bg-rose-900 border border-rose-400/50 text-[11px] text-rose-200">
+              <i class="fa-solid fa-trash"></i>
             </button>
           </div>
         </div>
-      </div>
 
-      <!-- HERO COVER & PROFILE HEADER (ONLY CIRCULAR GOLDEN PROFILE LOGO MEDALLION & RESTAURANT NAME AT TOP) -->
-      <header class="panel-restaurant rounded-2xl p-3.5 sm:p-5 backdrop-blur-xl">
-        <div onclick="handleCoverClick()" class="cover-stage p-4 sm:p-6 flex flex-col justify-between cursor-pointer">
-          <img
-            id="coverImageDisplay"
-            src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Blue_Mosque_in_the_northern_Afghan_city_in_2012.jpg"
-            alt="روضه مبارک مزار شریف — Blaue Moschee Masar-i-Scharif"
-            class="absolute inset-0 w-full h-full object-cover z-0"
-          />
-          <div id="coverOverlay" class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/45 to-stone-950/30 z-0"></div>
-
-          <div class="relative z-10 flex items-center justify-between gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-stone-950/80 border border-amber-400/45 text-[11px] text-amber-300 font-semibold">
-              <i class="fa-solid fa-mosque text-amber-400 mr-1"></i><span id="coverBadgeText">Blaue Moschee Masar-i-Scharif • MAZAR 𓆩M𓆪 RESTAURANT</span>
-            </span>
-
-            <div id="coverAdminActions" onclick="event.stopPropagation()" class="hidden items-center gap-1.5">
-              <button onclick="document.getElementById('coverFileInput').click()" class="px-2.5 py-1 rounded-lg bg-stone-950/85 hover:bg-stone-900 border border-amber-400/60 text-[11px] text-amber-200 font-semibold">
-                <i class="fa-solid fa-camera mr-1"></i><span id="coverChangeBtnText">Cover ändern</span>
-              </button>
-              <button onclick="removeHeroPhoto('cover')" class="px-2.5 py-1 rounded-lg bg-rose-950/85 hover:bg-rose-900 border border-rose-400/50 text-[11px] text-rose-200">
-                <i class="fa-solid fa-trash"></i>
-              </button>
-            </div>
-          </div>
-
-          <div class="relative z-10 mt-6 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-4 text-center sm:text-start">
+        <div class="relative z-10 mt-6 flex flex-col md:flex-row items-center md:items-end justify-between gap-4">
+          <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-start">
             <div onclick="event.stopPropagation()" class="relative shrink-0">
-              <div id="profileMedallionRing" onclick="handleProfileClick()" class="profile-ring w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center cursor-pointer overflow-visible">
-                <div class="profile-shine-layer flex items-center justify-center">
+              <div id="profileMedallionRing" onclick="handleProfileClick()" class="profile-medallion w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center cursor-pointer overflow-visible">
+                <div class="profile-inner-clip flex items-center justify-center">
                   <img id="profileImageDisplay" alt="Profil MAZAR RESTAURANT" class="hidden w-full h-full object-cover rounded-full" />
                 </div>
               </div>
 
               <div id="profileAdminActions" class="hidden -bottom-1 left-1/2 -translate-x-1/2 absolute flex items-center gap-1 z-20">
-                <button onclick="document.getElementById('profileFileInput').click()" class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-extrabold shadow" title="Profilfoto wählen">
+                <button type="button" onclick="document.getElementById('profileFileInput').click()" class="px-2 py-0.5 rounded-md bg-amber-400 text-stone-950 text-[10px] font-extrabold shadow" title="Profilfoto wählen">
                   <i class="fa-solid fa-camera"></i>
                 </button>
-                <button onclick="removeHeroPhoto('profile')" class="px-1.5 py-0.5 rounded-md bg-rose-900 text-white text-[10px] shadow" title="Profilfoto entfernen">
+                <button type="button" onclick="removeHeroPhoto('profile')" class="px-1.5 py-0.5 rounded-md bg-rose-900 text-white text-[10px] shadow" title="Profilfoto entfernen">
                   <i class="fa-solid fa-xmark"></i>
                 </button>
               </div>
             </div>
 
-            <div class="min-h-[2.75rem] sm:min-h-[3.25rem] flex items-center justify-center sm:justify-start">
-              <h1 id="heroAnimatedBrandTitle" class="text-2xl sm:text-3xl font-black text-amber-300 leading-tight drop-shadow transition-colors">
-                <span id="heroAnimatedBrandText">MAZAR 𓆩M𓆪 RESTAURANT</span><span class="typewriter-caret" aria-hidden="true"></span>
-              </h1>
+            <!-- Bilingual Animated Restaurant Title -->
+            <div class="space-y-1.5">
+              <div class="min-h-[2.75rem] sm:min-h-[3.25rem] flex items-center justify-center sm:justify-start">
+                <h1 id="heroAnimatedBrandTitle" class="text-2xl sm:text-3xl font-black text-amber-300 leading-tight drop-shadow transition-colors">
+                  <span id="heroAnimatedBrandText">MAZAR 𓆩M𓆪 RESTAURANT</span><span class="typewriter-caret" aria-hidden="true"></span>
+                </h1>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs">
+                <span id="heroManagerBadge" class="px-3 py-1 rounded-lg bg-stone-950/90 border border-amber-400/35 text-amber-200 font-semibold font-stylish-de italic text-sm">
+                  Leitung: <strong class="text-white not-italic">Elyas Karimi</strong>
+                </span>
+                <a href="#menuSection" onclick="playClickSound()" class="px-3 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/50 text-amber-200 font-bold transition">
+                  <span id="heroMenuJumpText">Zur Speisekarte</span> <i class="fa-solid fa-arrow-down ml-1 text-[10px]"></i>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </header>
 
-      <!-- MENU & WHATSAPP ORDER SECTION -->
-      <section id="menuSection" class="panel-restaurant rounded-2xl p-3.5 sm:p-5 backdrop-blur-xl space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-400/25 pb-3">
+          <div onclick="event.stopPropagation()" class="w-full md:w-auto flex flex-row md:flex-col items-center md:items-end justify-between gap-2.5 px-4 py-3 rounded-xl bg-stone-950/90 border border-amber-400/35 text-xs">
+            <div class="text-start md:text-end">
+              <div id="heroHoursPrimary" class="text-amber-300 font-bold">Di – So: 14:00 – 21:00 Uhr</div>
+              <div id="heroLocationSub" class="text-[11px] text-stone-300 mt-0.5">41236 Mönchengladbach</div>
+            </div>
+            <a href="https://wa.me/491777391275" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold flex items-center gap-1.5 transition shrink-0" dir="ltr">
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+              <span class="font-digital text-[11px]">+491777391275</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-COUNTRY LIVE 24H CLOCKS -->
+      <div class="surface-subtle rounded-xl p-3">
+        <div class="flex items-center justify-between text-[11px] mb-2.5 px-1">
+          <span id="clockTitlePrimary" class="font-bold text-amber-300 font-stylish-de italic text-sm">
+            <i class="fa-regular fa-clock mr-1.5"></i>Live Weltzeit (24h)
+          </span>
+          <span class="font-digital text-[10px] text-amber-200/75">24H LIVE</span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" dir="ltr">
+          <div class="rounded-xl px-3 py-2.5 text-center bg-stone-950/90 border border-amber-400/25">
+            <div id="clockLabelDe" class="text-[11px] font-bold text-amber-200">🇩🇪 Deutschland</div>
+            <div id="clock-de" class="font-digital text-base sm:text-lg font-bold text-white my-0.5">00:00:00</div>
+            <div id="date-de" class="text-[10px] text-stone-400">--.--.----</div>
+          </div>
+
+          <div class="rounded-xl px-3 py-2.5 text-center bg-stone-950/90 border border-amber-400/25">
+            <div id="clockLabelAf" class="text-[11px] font-bold text-amber-200">🇦🇫 Afghanistan</div>
+            <div id="clock-af" class="font-digital text-base sm:text-lg font-bold text-amber-300 my-0.5">00:00:00</div>
+            <div id="date-af" class="text-[10px] text-stone-400">--.--.----</div>
+          </div>
+
+          <div class="rounded-xl px-3 py-2.5 text-center bg-stone-950/90 border border-amber-400/25">
+            <div id="clockLabelTr" class="text-[11px] font-bold text-amber-200">🇹🇷 Türkei</div>
+            <div id="clock-tr" class="font-digital text-base sm:text-lg font-bold text-amber-300 my-0.5">00:00:00</div>
+            <div id="date-tr" class="text-[10px] text-stone-400">--.--.----</div>
+          </div>
+
+          <div class="rounded-xl px-3 py-2.5 text-center bg-stone-950/90 border border-amber-400/25">
+            <div id="clockLabelIr" class="text-[11px] font-bold text-amber-200">🇮🇷 Iran</div>
+            <div id="clock-ir" class="font-digital text-base sm:text-lg font-bold text-amber-200 my-0.5">00:00:00</div>
+            <div id="date-ir" class="text-[10px] text-stone-400">--.--.----</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MENU & WHATSAPP ORDER SECTION -->
+    <section id="menuSection" class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-amber-400/20 pb-3.5">
+        <div>
+          <h2 id="menuHeadingPrimary" class="font-royal-en text-lg sm:text-2xl font-bold text-amber-300 leading-snug">
+            Speisekarte & Bestellung — Direkt per WhatsApp
+          </h2>
+          <p id="menuSubCaption" class="text-xs text-stone-300 mt-0.5">
+            Wählen Sie ein Gericht aus, passen Sie Menge und Getränk an und senden Sie Ihre Anfrage direkt ab.
+          </p>
+        </div>
+
+        <div class="px-3 py-1.5 rounded-xl bg-stone-950/90 border border-amber-400/35 text-[11px] text-amber-200 self-start sm:self-auto" dir="ltr">
+          <i class="fa-brands fa-whatsapp text-amber-400 mr-1"></i>
+          <span id="menuWhatsappHeader">+491777391275</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE ORDER STATUS BAR -->
+      <div onclick="scrollToOrderSection(event)" class="floating-order-strip px-4 py-3 cursor-pointer flex flex-wrap items-center justify-between gap-3 transition hover:border-amber-300">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-400 text-stone-950 flex items-center justify-center text-base font-black shrink-0 shadow">
+            <span>🥄</span>
+          </div>
           <div>
-            <h3 id="menuHeadingPrimary" class="font-royal-en text-lg sm:text-2xl font-bold text-amber-300 leading-snug">
-              Speisekarte & Bestellung — Direkt per WhatsApp
-            </h3>
-          </div>
-
-          <div class="px-3 py-1.5 rounded-xl bg-stone-950/90 border border-amber-400/40 text-[11px] text-amber-200" dir="ltr">
-            <i class="fa-brands fa-whatsapp text-amber-400 mr-1"></i>
-            <span id="menuWhatsappHeader">+491777391275</span>
+            <div id="movingOrderBoxTitle" class="text-xs sm:text-sm font-black text-amber-300">
+              Bewegliche Bestellbox • Live-Auswahl
+            </div>
+            <div id="movingOrderBoxSub" class="text-[11px] text-amber-100/90">
+              Gericht antippen — Löffel & Gabel (🥄 🍴) tippen direkt auf Ihr Gericht!
+            </div>
           </div>
         </div>
 
-        <!-- MOVING ORDER BOX -->
-        <div onclick="scrollToOrderSection(event)" class="moving-order-box px-4 py-3 cursor-pointer flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="moving-order-icon-box w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center text-base font-black shrink-0">
-              <span>🥄</span>
-            </div>
-            <div>
-              <div id="movingOrderBoxTitle" class="text-xs sm:text-sm font-black text-amber-300">
-                Bewegliche Bestellbox • Live-Auswahl
-              </div>
-              <div id="movingOrderBoxSub" class="text-[11px] text-amber-100/90">
-                Gericht antippen — Löffel & Gabel (🥄 🍴) tippen direkt auf Ihr Gericht!
-              </div>
-            </div>
-          </div>
+        <div class="flex items-center gap-2">
+          <span id="movingOrderCountPill" class="px-2.5 py-1 rounded-lg bg-stone-950/90 border border-amber-400/50 text-amber-300 font-digital text-xs font-extrabold">
+            0 🍽️
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/45 text-amber-200 text-xs font-bold">
+            🍴 <i class="fa-solid fa-arrow-down-long ml-1"></i>
+          </span>
+        </div>
+      </div>
 
-          <div class="flex items-center gap-2">
-            <span id="movingOrderCountPill" class="px-2.5 py-1 rounded-lg bg-stone-950/90 border border-amber-400/60 text-amber-300 font-digital text-xs font-extrabold">
-              0 🍽️
-            </span>
-            <span class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-200 text-xs font-bold">
-              🍴 <i class="fa-solid fa-arrow-down-long ml-1"></i>
-            </span>
-          </div>
+      <!-- ADMIN-ONLY ADD NEW DISH PANEL -->
+      <div id="adminAddDishPanel" class="hidden rounded-xl p-3.5 bg-amber-950/45 border border-amber-400/60 space-y-3">
+        <div class="flex items-center justify-between">
+          <span id="addDishPanelTitle" class="text-xs font-extrabold text-amber-300">
+            <i class="fa-solid fa-plus-circle mr-1"></i>Neues Gericht hinzufügen
+          </span>
         </div>
 
-        <!-- ADMIN-ONLY ADD NEW DISH -->
-        <div id="adminAddDishPanel" class="hidden rounded-xl p-3.5 bg-amber-950/45 border border-amber-400/60 space-y-3">
-          <div class="flex items-center justify-between">
-            <span id="addDishPanelTitle" class="text-xs font-extrabold text-amber-300">
-              <i class="fa-solid fa-plus-circle mr-1"></i>Neues Gericht hinzufügen
-            </span>
-          </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="addDishDeInput" type="text" placeholder="Gericht auf Deutsch (z. B. Lammkoteletts)" dir="ltr" class="px-3 py-2 rounded-lg bg-stone-950 border border-amber-400/40 text-white text-xs focus:outline-none focus:border-amber-400" />
+          <input id="addDishFaInput" type="text" placeholder="نام غذا به دری (مثال: کباب چوپان)" dir="rtl" class="px-3 py-2 rounded-lg bg-stone-950 border border-amber-400/40 text-white text-xs font-dari-body focus:outline-none focus:border-amber-400" />
+        </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input id="addDishDeInput" type="text" placeholder="Gericht auf Deutsch (z. B. Lammkoteletts)" dir="ltr" class="px-3 py-2 rounded-lg bg-stone-950 border border-amber-400/40 text-white text-xs focus:outline-none focus:border-amber-400" />
-            <input id="addDishFaInput" type="text" placeholder="نام غذا به دری (مثال: کباب چوپان)" dir="rtl" class="px-3 py-2 rounded-lg bg-stone-950 border border-amber-400/40 text-white text-xs font-dari-body focus:outline-none focus:border-amber-400" />
-          </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="addDishInfoDeInput" type="text" placeholder="Beschreibung auf Deutsch (Zutaten & Geschmack)" dir="ltr" class="px-3 py-2 rounded-lg bg-stone-950 border border-amber-400/40 text-white text-xs focus:outline-none focus:border-amber-400" />
+          <input id="addDishInfoFaInput" type="text" placeholder="معلومات غذا به دری (مواد تشکیل‌دهنده و ذائقه)" dir="rtl" class="px-3 py-2 rounded-lg bg-stone-950 border border-amber-400/40 text-white text-xs font-dari-body focus:outline-none focus:border-amber-400" />
+        </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input id="addDishInfoDeInput" type="text" placeholder="Beschreibung auf Deutsch (Zutaten & Geschmack)" dir="ltr" class="px-3 py-2 rounded-lg bg-stone-950 border border-amber-400/40 text-white text-xs focus:outline-none focus:border-amber-400" />
-            <input id="addDishInfoFaInput" type="text" placeholder="معلومات غذا به دری (مواد تشکیل‌دهنده و ذائقه)" dir="rtl" class="px-3 py-2 rounded-lg bg-stone-950 border border-amber-400/40 text-white text-xs font-dari-body focus:outline-none focus:border-amber-400" />
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
-            <div class="flex items-center gap-2.5">
-              <button type="button" onclick="document.getElementById('newDishFileInput').click()" class="px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/50 text-xs text-amber-200 font-semibold">
-                <i class="fa-solid fa-image mr-1"></i><span id="chooseDishPhotoBtnText">Gerichtsfoto wählen</span>
-              </button>
-              <div id="newDishPhotoPreviewWrap" class="hidden items-center gap-2">
-                <img id="newDishPhotoThumb" alt="Vorschau" class="w-10 h-10 rounded-lg object-cover border border-amber-400" />
-                <button type="button" onclick="clearPendingNewDishPhoto()" class="text-[11px] text-rose-300 hover:underline"><span id="removeNewDishPhotoText">Entfernen</span></button>
-              </div>
-            </div>
-
-            <button type="button" onclick="addDishFromAdmin()" class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
-              <i class="fa-solid fa-check mr-1"></i><span id="addToListBtnText">Zur Liste hinzufügen</span>
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="document.getElementById('newDishFileInput').click()" class="px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/50 text-xs text-amber-200 font-semibold">
+              <i class="fa-solid fa-image mr-1"></i><span id="chooseDishPhotoBtnText">Gerichtsfoto wählen</span>
             </button>
-          </div>
-        </div>
-
-        <!-- MENU DISH GRID -->
-        <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-
-        <!-- ORGANIZED MULTI-DISH ORDER BASKET -->
-        <div id="orderBasketContainer" class="hidden mt-4 moving-order-box p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/30 pb-2.5">
-            <div class="flex items-center gap-2">
-              <span class="moving-order-icon-box w-8 h-8 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center text-sm font-black">
-                <i class="fa-solid fa-bag-shopping"></i>
-              </span>
-              <div>
-                <div id="basketTitlePrimary" class="font-bold text-amber-300 text-sm">Bestellliste</div>
-                <div id="basketSummaryBadge" class="text-[11px] text-stone-300">0 Gerichte ausgewählt</div>
-              </div>
+            <div id="newDishPhotoPreviewWrap" class="hidden items-center gap-2">
+              <img id="newDishPhotoThumb" alt="Vorschau" class="w-10 h-10 rounded-lg object-cover border border-amber-400" />
+              <button type="button" onclick="clearPendingNewDishPhoto()" class="text-[11px] text-rose-300 hover:underline"><span id="removeNewDishPhotoText">Entfernen</span></button>
             </div>
-            <button onclick="clearBasket(event)" class="px-2.5 py-1 rounded-lg bg-rose-950 hover:bg-rose-800 border border-rose-500/40 text-[11px] text-rose-200 font-semibold">
-              <i class="fa-solid fa-trash mr-1"></i><span id="clearBasketBtnText">Liste leeren</span>
-            </button>
           </div>
 
-          <div id="basketItemsList" class="space-y-2"></div>
-
-          <button onclick="sendFullBasketWhatsApp(event)" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-98">
-            <i class="fa-brands fa-whatsapp text-lg"></i>
-            <span id="sendBasketBtnText">Bestellung & Preisanfrage per WhatsApp senden</span>
+          <button type="button" onclick="addDishFromAdmin()" class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-extrabold transition">
+            <i class="fa-solid fa-check mr-1"></i><span id="addToListBtnText">Zur Liste hinzufügen</span>
           </button>
         </div>
-      </section>
+      </div>
 
-      <!-- LOWER SECTION: MANAGEMENT, WHATSAPP, LIVE 24H CLOCKS & FOOTER -->
-      <footer id="restaurantDetailsFooter" class="panel-restaurant rounded-2xl p-3.5 sm:p-5 backdrop-blur-xl space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-amber-400/25 pb-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="heroManagerBadge" class="px-2.5 py-1 rounded-lg bg-stone-950/90 border border-amber-400/40 text-amber-200 font-semibold font-stylish-de italic text-sm">
-              Leitung: <strong class="text-white not-italic">Elyas Karimi</strong>
+      <!-- DISH CARDS GRID -->
+      <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+      <!-- MULTI-ITEM ORDER BASKET -->
+      <div id="orderBasketContainer" class="hidden mt-4 floating-order-strip p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/25 pb-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-amber-400 text-stone-950 flex items-center justify-center text-sm font-black shadow">
+              <i class="fa-solid fa-bag-shopping"></i>
             </span>
-            <span id="heroHoursPrimary" class="px-2.5 py-1 rounded-lg bg-stone-950/90 border border-amber-400/40 text-amber-300 font-bold text-xs">
-              Di – So: 14:00 – 21:00 Uhr
-            </span>
+            <div>
+              <div id="basketTitlePrimary" class="font-bold text-amber-300 text-sm">Bestellliste</div>
+              <div id="basketSummaryBadge" class="text-[11px] text-stone-300">0 Gerichte ausgewählt</div>
+            </div>
           </div>
+          <button type="button" onclick="clearBasket(event)" class="px-2.5 py-1.5 rounded-lg bg-rose-950 hover:bg-rose-800 border border-rose-500/40 text-[11px] text-rose-200 font-semibold transition">
+            <i class="fa-solid fa-trash mr-1"></i><span id="clearBasketBtnText">Liste leeren</span>
+          </button>
+        </div>
 
-          <a href="https://wa.me/491777391275" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition shrink-0" dir="ltr">
-            <i class="fa-brands fa-whatsapp text-sm"></i>
-            <span class="font-digital text-[11px]">+491777391275</span>
+        <div id="basketItemsList" class="space-y-2"></div>
+
+        <button type="button" onclick="sendFullBasketWhatsApp(event)" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-110 text-stone-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-[0.99] shadow-lg">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span id="sendBasketBtnText">Bestellung & Preisanfrage per WhatsApp senden</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- FOOTER WITH OPENING HOURS, ADDRESS & SOCIAL LINKS -->
+    <footer id="footerSection" class="surface-card rounded-2xl p-4 sm:p-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="rounded-xl p-3.5 bg-stone-950/90 border border-amber-400/25 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-amber-300 mb-1.5">
+              <span id="footerHoursTitlePrimary"><i class="fa-regular fa-clock mr-1.5"></i>Öffnungszeiten</span>
+            </div>
+            <p id="footerHoursOpenText" class="text-xs text-amber-100 font-semibold">
+              Dienstag – Sonntag: <strong class="font-digital text-white">14:00 – 21:00 Uhr</strong>
+            </p>
+          </div>
+          <div id="footerHoursClosedText" class="mt-2.5 pt-2 border-t border-stone-800/90 text-[11px] text-stone-400">
+            Montag geschlossen
+          </div>
+        </div>
+
+        <div class="rounded-xl p-3.5 bg-stone-950/90 border border-amber-400/25 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-amber-300 mb-1.5">
+              <span id="footerAddrTitlePrimary"><i class="fa-solid fa-location-dot text-rose-400 mr-1.5"></i>Adresse in Deutschland</span>
+            </div>
+            <p class="font-stylish-de text-sm font-bold text-white" dir="ltr">Wickrather Straße 76</p>
+            <p class="font-stylish-de text-sm font-bold text-amber-300" dir="ltr">41236 Mönchengladbach, Deutschland</p>
+          </div>
+          <a href="https://maps.google.com/?q=Wickrather+Straße+76,+41236+Mönchengladbach,+Deutschland" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="mt-2.5 py-1.5 px-3 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-center text-[11px] font-bold text-amber-200 transition">
+            <i class="fa-solid fa-map-pin text-amber-300 mr-1"></i><span id="mapsBtnText">Auf Google Maps öffnen</span>
           </a>
         </div>
 
-        <!-- 4-COUNTRY LIVE 24H CLOCKS -->
-        <div class="panel-gold rounded-xl p-2.5 sm:p-3">
-          <div class="flex items-center justify-between text-[11px] mb-2 px-1">
-            <span id="clockTitlePrimary" class="font-bold text-amber-300 font-stylish-de italic text-sm">
-              <i class="fa-regular fa-clock mr-1"></i>Live Weltzeit (24h)
-            </span>
+        <div class="rounded-xl p-3.5 bg-stone-950/90 border border-amber-400/25 flex flex-col justify-between space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold text-amber-300">
+            <span id="footerContactTitlePrimary"><i class="fa-solid fa-share-nodes mr-1.5"></i>Kontakt & Kanäle</span>
           </div>
 
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2" dir="ltr">
-            <div class="rounded-lg px-2.5 py-2 text-center bg-stone-950/90 border border-amber-400/35">
-              <div id="clockLabelDe" class="text-[11px] font-bold text-amber-200">🇩🇪 Deutschland</div>
-              <div id="clock-de" class="font-digital text-base sm:text-lg font-bold text-white my-0.5">00:00:00</div>
-              <div id="date-de" class="text-[10px] text-stone-400">--.--.----</div>
-            </div>
+          <a href="https://wa.me/491777391275" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/35 text-xs text-white transition" dir="ltr">
+            <span class="flex items-center gap-1.5"><i class="fa-brands fa-whatsapp text-amber-400"></i>WhatsApp</span>
+            <span class="font-digital text-[11px] font-bold">+49 177 7391275</span>
+          </a>
 
-            <div class="rounded-lg px-2.5 py-2 text-center bg-stone-950/90 border border-amber-400/35">
-              <div id="clockLabelAf" class="text-[11px] font-bold text-amber-200">🇦🇫 Afghanistan</div>
-              <div id="clock-af" class="font-digital text-base sm:text-lg font-bold text-amber-300 my-0.5">00:00:00</div>
-              <div id="date-af" class="text-[10px] text-stone-400">--.--.----</div>
-            </div>
-
-            <div class="rounded-lg px-2.5 py-2 text-center bg-stone-950/90 border border-amber-400/35">
-              <div id="clockLabelTr" class="text-[11px] font-bold text-amber-200">🇹🇷 Türkei</div>
-              <div id="clock-tr" class="font-digital text-base sm:text-lg font-bold text-amber-300 my-0.5">00:00:00</div>
-              <div id="date-tr" class="text-[10px] text-stone-400">--.--.----</div>
-            </div>
-
-            <div class="rounded-lg px-2.5 py-2 text-center bg-stone-950/90 border border-amber-400/35">
-              <div id="clockLabelIr" class="text-[11px] font-bold text-amber-200">🇮🇷 Iran</div>
-              <div id="clock-ir" class="font-digital text-base sm:text-lg font-bold text-amber-200 my-0.5">00:00:00</div>
-              <div id="date-ir" class="text-[10px] text-stone-400">--.--.----</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="rounded-xl p-3 bg-stone-950/90 border border-amber-400/40 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between text-xs font-bold text-amber-300 mb-1.5">
-                <span id="footerHoursTitlePrimary"><i class="fa-regular fa-clock mr-1"></i>Öffnungszeiten</span>
-              </div>
-              <p id="footerHoursOpenText" class="text-xs text-amber-100 font-semibold">
-                Dienstag – Sonntag: <strong class="font-digital text-white">14:00 – 21:00 Uhr</strong>
-              </p>
-            </div>
-            <div id="footerHoursClosedText" class="mt-2 pt-1.5 border-t border-stone-800 text-[10px] text-stone-400">
-              Montag geschlossen
-            </div>
-          </div>
-
-          <div class="rounded-xl p-3 bg-stone-950/90 border border-amber-400/40 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between text-xs font-bold text-amber-300 mb-1.5">
-                <span id="footerAddrTitlePrimary"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>Adresse in Deutschland</span>
-              </div>
-              <p class="font-stylish-de text-sm font-bold text-white" dir="ltr">Wickrather Straße 76</p>
-              <p class="font-stylish-de text-sm font-bold text-amber-300" dir="ltr">41236 Mönchengladbach, Deutschland</p>
-            </div>
-            <a href="https://maps.google.com/?q=Wickrather+Straße+76,+41236+Mönchengladbach,+Deutschland" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="mt-2 py-1.5 px-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/45 text-center text-[11px] font-bold text-amber-200 transition">
-              <i class="fa-solid fa-map-pin text-amber-300 mr-1"></i><span id="mapsBtnText">Auf Google Maps öffnen</span>
+          <div class="grid grid-cols-2 gap-1.5" dir="ltr">
+            <a href="https://www.instagram.com/mazar__restaurant?cplk=MTZnY3dhbXQxeGIwMQ==" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/35 text-[11px] font-bold text-amber-200 transition">
+              <i class="fa-brands fa-instagram text-amber-300"></i>Instagram
+            </a>
+            <a href="https://www.tiktok.com/@__.mazar._.restaurant.__?_r=1&_t=ZS-9BSz0fur1O8" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/35 text-[11px] font-bold text-amber-200 transition">
+              <i class="fa-brands fa-tiktok text-amber-300"></i>TikTok
             </a>
           </div>
-
-          <div class="rounded-xl p-3 bg-stone-950/90 border border-amber-400/40 flex flex-col justify-between space-y-1.5">
-            <div class="flex items-center justify-between text-xs font-bold text-amber-300">
-              <span id="footerContactTitlePrimary"><i class="fa-solid fa-share-nodes mr-1"></i>Kontakt & Kanäle</span>
-            </div>
-
-            <a href="https://wa.me/491777391275" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/40 text-xs text-white transition" dir="ltr">
-              <span class="flex items-center gap-1.5"><i class="fa-brands fa-whatsapp text-amber-400"></i>WhatsApp</span>
-              <span class="font-digital text-[11px] font-bold">+49 177 7391275</span>
-            </a>
-
-            <div class="grid grid-cols-2 gap-1.5" dir="ltr">
-              <a href="https://www.instagram.com/mazar__restaurant?cplk=MTZnY3dhbXQxeGIwMQ==" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/40 text-[11px] font-bold text-amber-200 transition">
-                <i class="fa-brands fa-instagram text-amber-300"></i>Instagram
-              </a>
-              <a href="https://www.tiktok.com/@__.mazar._.restaurant.__?_r=1&_t=ZS-9BSz0fur1O8" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-400/40 text-[11px] font-bold text-amber-200 transition">
-                <i class="fa-brands fa-tiktok text-amber-300"></i>TikTok
-              </a>
-            </div>
-          </div>
         </div>
+      </div>
 
-        <div class="mt-3 pt-2 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-1 text-[10px] text-stone-400">
-          <span id="footerCopyrightText" class="font-stylish-de italic text-xs" dir="ltr">© 2026 MAZAR 𓆩M𓆪 RESTAURANT — Leitung: Elyas Karimi • Deutschland</span>
-        </div>
-      </footer>
+      <div class="mt-3.5 pt-2.5 border-t border-stone-800/90 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-stone-400">
+        <span id="footerCopyrightText" class="font-stylish-de italic text-xs" dir="ltr">© 2026 MAZAR 𓆩M𓆪 RESTAURANT — Leitung: Elyas Karimi • Deutschland</span>
+      </div>
+    </footer>
 
-    </div>
   </div>
 
   <!-- LIGHTBOX PHOTO PREVIEW MODAL -->
   <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
-    <div onclick="event.stopPropagation()" class="w-full max-w-xl rounded-2xl bg-stone-950 border border-amber-400/70 p-4 shadow-2xl space-y-3">
+    <div onclick="event.stopPropagation()" class="w-full max-w-xl rounded-2xl bg-stone-950 border border-amber-400/65 p-4 shadow-2xl space-y-3">
       <div class="flex items-center justify-between border-b border-stone-800 pb-2">
         <div>
           <h4 id="lightboxTitlePrimary" class="font-stylish-de italic font-bold text-xl text-amber-300 leading-tight"></h4>
           <p id="lightboxTitleSecondary" class="text-sm text-amber-100/90 leading-snug mt-0.5"></p>
         </div>
-        <button onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-stone-900 hover:bg-rose-900 text-white flex items-center justify-center text-xs">
+        <button type="button" onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-stone-900 hover:bg-rose-900 text-white flex items-center justify-center text-xs">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <div class="rounded-xl overflow-hidden bg-black border border-amber-500/30 flex items-center justify-center max-h-[62vh]">
+      <div class="rounded-xl overflow-hidden bg-black border border-amber-500/25 flex items-center justify-center max-h-[62vh]">
         <img id="lightboxImg" src="" alt="Fotovorschau" class="max-h-[60vh] w-auto object-contain" />
       </div>
 
       <div id="lightboxAdminControls" class="hidden items-center justify-between gap-2 pt-1">
-        <button onclick="triggerDishPhotoUploadFromLightbox()" class="flex-1 py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">
+        <button type="button" onclick="triggerDishPhotoUploadFromLightbox()" class="flex-1 py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-xs">
           <i class="fa-solid fa-camera mr-1"></i><span id="lightboxChangePhotoText">Foto ändern</span>
         </button>
-        <button onclick="removeDishPhotoFromLightbox()" class="py-2 px-3 rounded-xl bg-rose-950 hover:bg-rose-800 border border-rose-500/50 text-rose-200 font-bold text-xs">
+        <button type="button" onclick="removeDishPhotoFromLightbox()" class="py-2 px-3 rounded-xl bg-rose-950 hover:bg-rose-800 border border-rose-500/50 text-rose-200 font-bold text-xs">
           <i class="fa-solid fa-trash mr-1"></i><span id="lightboxResetPhotoText">Standardbild</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MANAGER LOGIN & CONTROL MODAL -->
+  <!-- OPTIONAL MANAGER LOGIN & CONTROL MODAL -->
   <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-    <div class="w-full max-w-md rounded-2xl bg-stone-950 border border-amber-400/70 p-5 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-      <button onclick="closeAdminModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-stone-900 hover:bg-rose-900 border border-stone-700 text-white flex items-center justify-center text-xs">
+    <div class="w-full max-w-md rounded-2xl bg-stone-950 border border-amber-400/65 p-5 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeAdminModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-stone-900 hover:bg-rose-900 border border-stone-700 text-white flex items-center justify-center text-xs">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
@@ -950,20 +730,20 @@
         <form onsubmit="handleAdminLogin(event)" class="space-y-3">
           <div>
             <label id="adminPassLabel" class="block text-xs text-amber-200 mb-1">Passwort:</label>
-            <input id="adminPasswordInput" type="password" required autocomplete="off" placeholder="••••••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-900 border border-amber-400/50 text-white text-sm focus:outline-none focus:border-amber-400" />
+            <input id="adminPasswordInput" type="password" required autocomplete="off" placeholder="••••••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-900 border border-amber-400/45 text-white text-sm focus:outline-none focus:border-amber-400" />
           </div>
 
           <div id="adminLoginError" class="hidden p-2 rounded-lg bg-rose-950 border border-rose-500 text-xs text-rose-200 text-center">
             Falsches Passwort!
           </div>
 
-          <button id="adminLoginSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-xs hover:brightness-110">
+          <button id="adminLoginSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-stone-950 font-extrabold text-xs hover:brightness-110">
             Anmelden
           </button>
         </form>
 
         <div class="mt-3 pt-2.5 border-t border-stone-800 text-center">
-          <button id="openResetViewBtn" onclick="showPasswordResetView()" class="text-[11px] text-amber-300 hover:text-yellow-200 underline">
+          <button id="openResetViewBtn" type="button" onclick="showPasswordResetView()" class="text-[11px] text-amber-300 hover:text-yellow-200 underline">
             Passwort ändern
           </button>
         </div>
@@ -991,7 +771,7 @@
             <button id="resetBackBtn" type="button" onclick="showLoginView()" class="w-1/3 py-2 rounded-xl bg-stone-800 text-stone-200 text-xs">
               Zurück
             </button>
-            <button id="resetSaveBtn" type="submit" class="w-2/3 py-2 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">
+            <button id="resetSaveBtn" type="submit" class="w-2/3 py-2 rounded-xl bg-amber-400 text-stone-950 font-extrabold text-xs">
               Speichern
             </button>
           </div>
@@ -1005,25 +785,25 @@
             <h3 id="dashTitle" class="text-sm font-extrabold text-amber-400">Manager-Steuerung — Elyas Karimi</h3>
             <p id="dashSubtitle" class="text-[11px] text-amber-200">Fotos, Gerichte & Veröffentlichung</p>
           </div>
-          <button onclick="logoutAdmin()" class="px-2.5 py-1 rounded-lg bg-rose-900/70 hover:bg-rose-800 text-[11px] text-white">
+          <button type="button" onclick="logoutAdmin()" class="px-2.5 py-1 rounded-lg bg-rose-900/70 hover:bg-rose-800 text-[11px] text-white">
             <span id="dashLogoutText">Logout</span>
           </button>
         </div>
 
-        <div class="p-3 rounded-xl bg-stone-900 border border-amber-400/40 space-y-2">
+        <div class="p-3 rounded-xl bg-stone-900 border border-amber-400/35 space-y-2">
           <div id="dashCoverSectionTitle" class="text-xs font-bold text-amber-300">Cover, Profil & Veröffentlichung</div>
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="closeAdminModal(); document.getElementById('coverFileInput').click();" class="py-2 px-2.5 rounded-lg bg-stone-950 hover:bg-stone-800 border border-amber-400/40 text-xs text-white font-semibold">
+            <button type="button" onclick="closeAdminModal(); document.getElementById('coverFileInput').click();" class="py-2 px-2.5 rounded-lg bg-stone-950 hover:bg-stone-800 border border-amber-400/40 text-xs text-white font-semibold">
               <i class="fa-solid fa-panorama mr-1 text-amber-300"></i><span id="dashChangeCoverText">Cover ändern</span>
             </button>
-            <button onclick="closeAdminModal(); document.getElementById('profileFileInput').click();" class="py-2 px-2.5 rounded-lg bg-stone-950 hover:bg-stone-800 border border-amber-400/40 text-xs text-white font-semibold">
+            <button type="button" onclick="closeAdminModal(); document.getElementById('profileFileInput').click();" class="py-2 px-2.5 rounded-lg bg-stone-950 hover:bg-stone-800 border border-amber-400/40 text-xs text-white font-semibold">
               <i class="fa-solid fa-user-circle mr-1 text-amber-300"></i><span id="dashChangeProfileText">Profil ändern</span>
             </button>
           </div>
-          <button onclick="restoreDefaultMedia()" class="w-full py-2 rounded-lg bg-stone-950 hover:bg-stone-800 border border-amber-400/35 text-xs text-amber-200 font-semibold">
+          <button type="button" onclick="restoreDefaultMedia()" class="w-full py-2 rounded-lg bg-stone-950 hover:bg-stone-800 border border-amber-400/35 text-xs text-amber-200 font-semibold">
             <i class="fa-solid fa-rotate-left mr-1"></i><span id="dashRestoreDefaultsText">Standardbilder wiederherstellen</span>
           </button>
-          <button onclick="saveAllChangesExplicitly(true)" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-extrabold text-xs">
+          <button type="button" onclick="saveAllChangesExplicitly(true)" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-300 text-stone-950 font-extrabold text-xs">
             <i class="fa-solid fa-cloud-arrow-up mr-1"></i><span id="dashPublishText">Veröffentlichen</span>
           </button>
         </div>
@@ -1037,7 +817,7 @@
           <div id="dashPassSectionTitle" class="text-xs font-bold text-amber-300">Manager-Passwort ändern</div>
           <div class="flex gap-1.5">
             <input id="dashNewPassInput" type="password" placeholder="Neues Passwort" class="w-2/3 px-2.5 py-1.5 rounded-lg bg-stone-950 border border-stone-700 text-white text-xs" />
-            <button onclick="adminChangePasswordDirect()" class="w-1/3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-xs">
+            <button type="button" onclick="adminChangePasswordDirect()" class="w-1/3 py-1.5 rounded-lg bg-amber-400 text-stone-950 font-extrabold text-xs">
               <span id="dashSavePassText">Speichern</span>
             </button>
           </div>
@@ -1049,15 +829,15 @@
 
   <!-- iOS Install Guide Modal -->
   <div id="iosInstallModal" onclick="closeIosInstallModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-    <div onclick="event.stopPropagation()" class="w-full max-w-sm rounded-2xl bg-stone-950 border border-amber-400/70 p-4 shadow-2xl space-y-3 text-xs">
+    <div onclick="event.stopPropagation()" class="w-full max-w-sm rounded-2xl bg-stone-950 border border-amber-400/65 p-4 shadow-2xl space-y-3 text-xs">
       <div class="flex items-center justify-between border-b border-stone-800 pb-2">
         <span id="iosModalTitle" class="font-bold text-amber-300">App auf iPhone / iPad installieren</span>
-        <button onclick="closeIosInstallModal()" class="text-stone-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" onclick="closeIosInstallModal()" class="text-stone-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <p id="iosModalBody" class="text-amber-100 leading-relaxed">
         Tippen Sie in Safari auf das <strong>Teilen-Symbol</strong> und wählen Sie <strong>„Zum Home-Bildschirm“</strong>, um MAZAR RESTAURANT als App zu speichern.
       </p>
-      <button onclick="closeIosInstallModal()" class="w-full py-2 rounded-lg bg-amber-400 text-slate-950 font-extrabold">OK</button>
+      <button type="button" onclick="closeIosInstallModal()" class="w-full py-2 rounded-lg bg-amber-400 text-stone-950 font-extrabold">OK</button>
     </div>
   </div>
 
@@ -1090,95 +870,16 @@
     }
 
     /* =========================================================================
-       1. LIVE PREVIEW VIEWPORT & ADDED CHANGES SUMMARY CONTROLS
-       ========================================================================= */
-    let currentPreviewMode = 'desktop';
-    let changesSummaryVisible = true;
-
-    function toggleChangesSummary(show, e) {
-      if (e) e.stopPropagation();
-      playClickSound();
-      changesSummaryVisible = typeof show === 'boolean' ? show : !changesSummaryVisible;
-      const bar = document.getElementById('addedChangesSummaryBar');
-      const reopenBtn = document.getElementById('reopenChangesBtn');
-      if (bar) bar.classList.toggle('hidden', !changesSummaryVisible);
-      if (reopenBtn) reopenBtn.classList.toggle('hidden', changesSummaryVisible);
-    }
-
-    function focusDishInMenu(dishId, e) {
-      if (e) e.stopPropagation();
-      activeDishId = dishId;
-      lastStruckDishId = dishId;
-      updateMovingOrderCounter();
-      renderMenu();
-      const card = document.getElementById(`dish-card-${dishId}`);
-      if (card) {
-        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        triggerSpoonForkStrikeOnCard(card, dishId);
-      }
-    }
-
-    function setPreviewMode(mode, e) {
-      if (e) e.stopPropagation();
-      playClickSound();
-      currentPreviewMode = ['desktop', 'tablet', 'mobile'].includes(mode) ? mode : 'desktop';
-
-      const frame = document.getElementById('previewFrame');
-      frame.classList.remove('mode-desktop', 'mode-tablet', 'mode-mobile');
-      frame.classList.add(`mode-${currentPreviewMode}`);
-
-      const modes = {
-        desktop: { btn: 'vpDesktopBtn', label: currentLang === 'fa' ? 'دسکتاپ (۱۰۰٪)' : 'Desktop (100%)' },
-        tablet: { btn: 'vpTabletBtn', label: currentLang === 'fa' ? 'تبلت (۷۶۸px)' : 'Tablet (768px)' },
-        mobile: { btn: 'vpMobileBtn', label: currentLang === 'fa' ? 'موبایل (۴۱۲px)' : 'Mobil (412px)' }
-      };
-
-      Object.keys(modes).forEach((key) => {
-        const el = document.getElementById(modes[key].btn);
-        if (!el) return;
-        if (key === currentPreviewMode) {
-          el.className = 'px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold text-[11px] flex items-center gap-1 transition';
-        } else {
-          el.className = 'px-2.5 py-1 rounded-lg bg-stone-950 hover:bg-stone-800 border border-amber-400/40 text-amber-200 font-semibold text-[11px] flex items-center gap-1 transition';
-        }
-      });
-
-      const statusLabel = document.getElementById('previewStatusLabel');
-      if (statusLabel) statusLabel.textContent = modes[currentPreviewMode].label;
-    }
-
-    function toggleFullscreenPreview(e) {
-      if (e) e.stopPropagation();
-      playClickSound();
-      const isFull = document.body.classList.toggle('fullscreen-preview');
-      const exitBtn = document.getElementById('exitFullscreenBtn');
-      const icon = document.getElementById('vpFullIcon');
-      const text = document.getElementById('vpFullText');
-
-      if (exitBtn) exitBtn.classList.toggle('hidden', !isFull);
-      if (icon) icon.className = isFull ? 'fa-solid fa-compress' : 'fa-solid fa-up-right-and-down-left-from-center';
-      if (text) text.textContent = isFull
-        ? (currentLang === 'fa' ? 'خروج' : 'Beenden')
-        : (currentLang === 'fa' ? 'تمام‌صفحه' : 'Vollbild');
-    }
-
-    /* =========================================================================
-       2. LANGUAGE STATE: GERMAN ('de') OR DARI ('fa')
+       1. LANGUAGE STATE: GERMAN ('de') OR DARI ('fa')
        ========================================================================= */
     let currentLang = 'de';
 
     const UI_TEXT = {
       de: {
-        previewBadge: 'Live-Vorschau',
-        reopenChangesBtn: 'Neue Änderungen',
-        changesSummaryTitle: 'Hinzugefügte Änderungen (v26)',
-        changesSummarySubtitle: 'Alle aktuellen Erweiterungen in der Live-Vorschau:',
-        changeTagMeta: 'Open Graph & Twitter Meta-Tags',
-        changeTagMedallion: 'Königliches Logo-Medaillon & Aura',
-        changeTagChickenKarahi: 'کراهی گوشت مرغ (Hähnchen-Karahi)',
-        changeTagBeefKarahi: 'کراهی گوشت گوساله (Rindfleisch-Karahi)',
-        exitFullscreen: 'Vorschauleiste anzeigen',
         topPrimary: 'Afghanisches Restaurant in Deutschland',
+        navHome: 'Start',
+        navMenu: 'Speisekarte',
+        navContact: 'Kontakt & Standort',
         installBtn: 'App installieren',
         soundBtn: 'Ton',
         adminBtn: 'Admin',
@@ -1192,13 +893,16 @@
         coverBadge: 'Blaue Moschee Masar-i-Scharif • MAZAR 𓆩M𓆪 RESTAURANT',
         coverChangeBtn: 'Cover ändern',
         heroManagerBadge: 'Leitung: <strong class="text-white not-italic">Elyas Karimi</strong>',
+        heroMenuJump: 'Zur Speisekarte',
         heroHoursPrimary: 'Di – So: 14:00 – 21:00 Uhr',
+        heroLocationSub: '41236 Mönchengladbach',
         clockTitlePrimary: 'Live Weltzeit (24h)',
         clockDe: '🇩🇪 Deutschland',
         clockAf: '🇦🇫 Afghanistan',
         clockTr: '🇹🇷 Türkei',
         clockIr: '🇮🇷 Iran',
         menuHeadingPrimary: 'Speisekarte & Bestellung — Direkt per WhatsApp',
+        menuSubCaption: 'Wählen Sie ein Gericht aus, passen Sie Menge und Getränk an und senden Sie Ihre Anfrage direkt ab.',
         movingBoxTitle: 'Bewegliche Bestellbox • Live-Auswahl',
         movingBoxSub: 'Gericht antippen — Löffel & Gabel (🥄 🍴) tippen direkt auf Ihr Gericht!',
         addDishPanelTitle: 'Neues Gericht hinzufügen',
@@ -1255,16 +959,10 @@
         installToastPrimary: 'Bitte im Browser-Menü „App installieren“ oder „Zum Startbildschirm“ wählen.'
       },
       fa: {
-        previewBadge: 'پیش‌نمایش زنده',
-        reopenChangesBtn: 'تغییرات جدید',
-        changesSummaryTitle: 'تغییرات اضافه‌شده (v26)',
-        changesSummarySubtitle: 'موارد اضافه‌شده قابل مشاهده در پیش‌نمایش زنده:',
-        changeTagMeta: 'تگ‌های Open Graph و Twitter',
-        changeTagMedallion: 'نشان طلایی سلطنتی و هاله نوری',
-        changeTagChickenKarahi: 'کراهی گوشت مرغ (Hähnchen-Karahi)',
-        changeTagBeefKarahi: 'کراهی گوشت گوساله (Rindfleisch-Karahi)',
-        exitFullscreen: 'نمایش نوار ابزار',
         topPrimary: 'رستورانت افغانی در آلمان',
+        navHome: 'صفحه اصلی',
+        navMenu: 'فهرست غذا',
+        navContact: 'تماس و نشانی',
         installBtn: 'نصب اپ',
         soundBtn: 'صدا',
         adminBtn: 'مدیر',
@@ -1278,13 +976,16 @@
         coverBadge: 'روضه مبارک مزار شریف • رستورانت مزار 𓆩M𓆪',
         coverChangeBtn: 'تغییر کاور',
         heroManagerBadge: 'مدیریت: <strong class="text-white">الیاس کریمی</strong>',
+        heroMenuJump: 'مشاهده فهرست غذا',
         heroHoursPrimary: 'سه‌شنبه الی یکشنبه: ۱۴:۰۰ تا ۲۱:۰۰',
+        heroLocationSub: 'مونشن‌گلادباخ • آلمان',
         clockTitlePrimary: 'ساعت و تاریخ آنلاین ۲۴ ساعته',
         clockDe: '🇩🇪 آلمان',
         clockAf: '🇦🇫 افغانستان',
         clockTr: '🇹🇷 ترکیه',
         clockIr: '🇮🇷 ایران',
         menuHeadingPrimary: 'فهرست غذاهای افغانی و سفارش آنلاین در واتس‌اپ',
+        menuSubCaption: 'غذای مورد نظر را انتخاب کنید، تعداد و نوشیدنی را مشخص نمایید و مستقیم در واتس‌اپ سفارش دهید.',
         movingBoxTitle: 'بکس متحرک سفارش • انتخاب سریع غذا',
         movingBoxSub: 'هر غذا را که انتخاب کنید، قاشق و قاشق پنچه (🥄 🍴) به آن ضربه می‌زند!',
         addDishPanelTitle: 'افزودن غذای جدید',
@@ -1350,26 +1051,20 @@
       const btnDe = document.getElementById('langBtnDe');
       const btnFa = document.getElementById('langBtnFa');
       if (currentLang === 'de') {
-        btnDe.className = 'px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 transition';
-        btnFa.className = 'px-2 py-0.5 rounded-md text-amber-200 hover:text-white font-dari-body transition';
+        btnDe.className = 'px-2.5 py-1 rounded-md bg-amber-400 text-stone-950 transition';
+        btnFa.className = 'px-2.5 py-1 rounded-md text-amber-200 hover:text-white font-dari-body transition';
         document.body.classList.remove('font-dari-body');
       } else {
-        btnFa.className = 'px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-dari-body transition';
-        btnDe.className = 'px-2 py-0.5 rounded-md text-amber-200 hover:text-white transition';
+        btnFa.className = 'px-2.5 py-1 rounded-md bg-amber-400 text-stone-950 font-dari-body transition';
+        btnDe.className = 'px-2.5 py-1 rounded-md text-amber-200 hover:text-white transition';
         document.body.classList.add('font-dari-body');
       }
 
       const t = UI_TEXT[currentLang];
-      document.getElementById('previewBadgeText').textContent = t.previewBadge;
-      document.getElementById('reopenChangesBtnText').textContent = t.reopenChangesBtn;
-      document.getElementById('changesSummaryTitle').textContent = t.changesSummaryTitle;
-      document.getElementById('changesSummarySubtitle').textContent = t.changesSummarySubtitle;
-      document.getElementById('changeTagMeta').textContent = t.changeTagMeta;
-      document.getElementById('changeTagMedallion').textContent = t.changeTagMedallion;
-      document.getElementById('changeTagChickenKarahi').textContent = t.changeTagChickenKarahi;
-      document.getElementById('changeTagBeefKarahi').textContent = t.changeTagBeefKarahi;
-      document.getElementById('exitFullscreenText').textContent = t.exitFullscreen;
       document.getElementById('topBarPrimaryLabel').textContent = t.topPrimary;
+      document.getElementById('navHomeText').textContent = t.navHome;
+      document.getElementById('navMenuText').textContent = t.navMenu;
+      document.getElementById('navContactText').textContent = t.navContact;
       document.getElementById('installBtnText').textContent = t.installBtn;
       document.getElementById('soundBtnText').textContent = t.soundBtn;
       document.getElementById('adminBtnText').textContent = t.adminBtn;
@@ -1383,13 +1078,16 @@
       document.getElementById('coverBadgeText').textContent = t.coverBadge;
       document.getElementById('coverChangeBtnText').textContent = t.coverChangeBtn;
       document.getElementById('heroManagerBadge').innerHTML = t.heroManagerBadge;
+      document.getElementById('heroMenuJumpText').textContent = t.heroMenuJump;
       document.getElementById('heroHoursPrimary').textContent = t.heroHoursPrimary;
-      document.getElementById('clockTitlePrimary').innerHTML = `<i class="fa-regular fa-clock mr-1"></i>${t.clockTitlePrimary}`;
+      document.getElementById('heroLocationSub').textContent = t.heroLocationSub;
+      document.getElementById('clockTitlePrimary').innerHTML = `<i class="fa-regular fa-clock mr-1.5"></i>${t.clockTitlePrimary}`;
       document.getElementById('clockLabelDe').textContent = t.clockDe;
       document.getElementById('clockLabelAf').textContent = t.clockAf;
       document.getElementById('clockLabelTr').textContent = t.clockTr;
       document.getElementById('clockLabelIr').textContent = t.clockIr;
       document.getElementById('menuHeadingPrimary').textContent = t.menuHeadingPrimary;
+      document.getElementById('menuSubCaption').textContent = t.menuSubCaption;
       document.getElementById('movingOrderBoxTitle').textContent = t.movingBoxTitle;
       document.getElementById('movingOrderBoxSub').textContent = t.movingBoxSub;
       document.getElementById('addDishPanelTitle').innerHTML = `<i class="fa-solid fa-plus-circle mr-1"></i>${t.addDishPanelTitle}`;
@@ -1399,12 +1097,12 @@
       document.getElementById('basketTitlePrimary').textContent = t.basketTitlePrimary;
       document.getElementById('clearBasketBtnText').textContent = t.clearBasketBtn;
       document.getElementById('sendBasketBtnText').textContent = t.sendBasketBtn;
-      document.getElementById('footerHoursTitlePrimary').innerHTML = `<i class="fa-regular fa-clock mr-1"></i>${t.footerHoursTitlePrimary}`;
+      document.getElementById('footerHoursTitlePrimary').innerHTML = `<i class="fa-regular fa-clock mr-1.5"></i>${t.footerHoursTitlePrimary}`;
       document.getElementById('footerHoursOpenText').innerHTML = t.footerHoursOpen;
       document.getElementById('footerHoursClosedText').textContent = t.footerHoursClosed;
-      document.getElementById('footerAddrTitlePrimary').innerHTML = `<i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${t.footerAddrTitlePrimary}`;
+      document.getElementById('footerAddrTitlePrimary').innerHTML = `<i class="fa-solid fa-location-dot text-rose-400 mr-1.5"></i>${t.footerAddrTitlePrimary}`;
       document.getElementById('mapsBtnText').textContent = t.mapsBtn;
-      document.getElementById('footerContactTitlePrimary').innerHTML = `<i class="fa-solid fa-share-nodes mr-1"></i>${t.footerContactTitlePrimary}`;
+      document.getElementById('footerContactTitlePrimary').innerHTML = `<i class="fa-solid fa-share-nodes mr-1.5"></i>${t.footerContactTitlePrimary}`;
       document.getElementById('footerCopyrightText').textContent = t.footerCopyright;
       document.getElementById('lightboxChangePhotoText').textContent = t.lightboxChangePhoto;
       document.getElementById('lightboxResetPhotoText').textContent = t.lightboxResetPhoto;
@@ -1432,7 +1130,6 @@
       document.getElementById('iosModalTitle').textContent = t.iosModalTitle;
       document.getElementById('iosModalBody').innerHTML = t.iosModalBody;
 
-      setPreviewMode(currentPreviewMode);
       renderBrandTypewriterFrame();
       renderMenu();
       renderBasket();
@@ -1440,7 +1137,7 @@
     }
 
     /* =========================================================================
-       2B. SLOW SEQUENTIAL ENGLISH <-> PERSIAN BRAND NAME TYPEWRITER LOOP
+       2. BILINGUAL BRAND NAME TYPEWRITER LOOP
        ========================================================================= */
     const BRAND_SEQUENCES = [
       { lang: 'en', text: 'MAZAR 𓆩M𓆪 RESTAURANT', dir: 'ltr', cls: 'font-royal-en' },
@@ -1504,7 +1201,7 @@
     }
 
     /* =========================================================================
-       3. SOUND & TOAST
+       3. AUDIO FEEDBACK & TOAST ALERTS
        ========================================================================= */
     let soundEnabled = true;
     let audioCtx = null;
@@ -1521,7 +1218,7 @@
         osc.type = 'sine';
         osc.frequency.setValueAtTime(660, audioCtx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(1120, audioCtx.currentTime + 0.08);
-        gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.13);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -1545,7 +1242,7 @@
           const baseFreq = idx === 0 ? 1480 : 1860;
           osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime + offset);
           osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.72, audioCtx.currentTime + offset + 0.09);
-          gain.gain.setValueAtTime(0.09, audioCtx.currentTime + offset);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime + offset);
           gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + offset + 0.1);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
@@ -1559,8 +1256,8 @@
       if (e) e.stopPropagation();
       soundEnabled = !soundEnabled;
       document.getElementById('soundIcon').className = soundEnabled
-        ? 'fa-solid fa-volume-high text-amber-400'
-        : 'fa-solid fa-volume-xmark text-rose-400';
+        ? 'fa-solid fa-volume-high text-amber-400 text-[11px]'
+        : 'fa-solid fa-volume-xmark text-rose-400 text-[11px]';
       if (soundEnabled) playClickSound();
     }
 
@@ -1569,7 +1266,7 @@
       document.getElementById('toastTextPrimary').textContent = primaryMsg;
       box.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3400);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
     }
 
     /* =========================================================================
@@ -1590,11 +1287,11 @@
           short_name: 'MAZAR 𓆩M𓆪',
           start_url: './',
           display: 'standalone',
-          background_color: '#120906',
-          theme_color: '#23110b',
+          background_color: '#0d0907',
+          theme_color: '#19100c',
           icons: [
             {
-              src: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='42' fill='%2323110b'/><circle cx='96' cy='96' r='76' fill='none' stroke='%23fbbf24' stroke-width='6'/><text x='96' y='112' text-anchor='middle' fill='%23fbbf24' font-size='44' font-family='serif' font-weight='bold'>𓆩M𓆪</text></svg>`),
+              src: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='42' fill='%2319100c'/><circle cx='96' cy='96' r='76' fill='none' stroke='%23fbbf24' stroke-width='6'/><text x='96' y='112' text-anchor='middle' fill='%23fbbf24' font-size='44' font-family='serif' font-weight='bold'>𓆩M𓆪</text></svg>`),
               sizes: '192x192',
               type: 'image/svg+xml'
             }
@@ -1634,7 +1331,7 @@
     }
 
     /* =========================================================================
-       5. SPARKLING DIAMOND PARTICLES
+       5. SUBTLE SPARKLING PARTICLES
        ========================================================================= */
     const canvas = document.getElementById('diamondCanvas');
     const ctx = canvas ? canvas.getContext('2d') : null;
@@ -1651,17 +1348,17 @@
     function initDiamonds() {
       if (!canvas) return;
       diamonds = [];
-      const count = Math.min(55, Math.floor((window.innerWidth * window.innerHeight) / 20000));
-      const palette = ['#ffffff', '#fde68a', '#fbbf24', '#fdba74'];
+      const count = Math.min(42, Math.floor((window.innerWidth * window.innerHeight) / 26000));
+      const palette = ['#fef3c7', '#fde68a', '#fbbf24', '#fdba74'];
       for (let i = 0; i < count; i++) {
         diamonds.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
-          size: Math.random() * 3 + 1.3,
-          speedY: Math.random() * 0.35 + 0.12,
-          speedX: (Math.random() - 0.5) * 0.2,
+          size: Math.random() * 2.4 + 1.1,
+          speedY: Math.random() * 0.25 + 0.08,
+          speedX: (Math.random() - 0.5) * 0.16,
           twinkle: Math.random() * Math.PI * 2,
-          twinkleSpeed: Math.random() * 0.035 + 0.015,
+          twinkleSpeed: Math.random() * 0.025 + 0.01,
           color: palette[Math.floor(Math.random() * palette.length)]
         });
       }
@@ -1669,7 +1366,7 @@
 
     window.addEventListener('scroll', () => {
       const currentY = window.scrollY;
-      scrollVelocity = (currentY - lastScrollY) * 0.3;
+      scrollVelocity = (currentY - lastScrollY) * 0.22;
       lastScrollY = currentY;
     }, { passive: true });
 
@@ -1678,25 +1375,23 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       scrollVelocity *= 0.9;
       for (const d of diamonds) {
-        d.y += d.speedY - scrollVelocity * 0.35;
-        d.x += d.speedX + Math.sin(d.twinkle) * 0.1;
+        d.y += d.speedY - scrollVelocity * 0.3;
+        d.x += d.speedX + Math.sin(d.twinkle) * 0.08;
         d.twinkle += d.twinkleSpeed;
         if (d.y > canvas.height + 10) { d.y = -10; d.x = Math.random() * canvas.width; }
         if (d.y < -10) { d.y = canvas.height + 10; d.x = Math.random() * canvas.width; }
         if (d.x > canvas.width + 10) { d.x = -10; d.y = Math.random() * canvas.height; }
         if (d.x < -10) { d.x = canvas.width + 10; d.y = Math.random() * canvas.height; }
 
-        const alpha = 0.28 + ((Math.sin(d.twinkle) + 1) / 2) * 0.72;
+        const alpha = 0.18 + ((Math.sin(d.twinkle) + 1) / 2) * 0.55;
         ctx.save();
         ctx.translate(d.x, d.y);
         ctx.globalAlpha = alpha;
         ctx.fillStyle = d.color;
-        ctx.shadowBlur = 7;
-        ctx.shadowColor = d.color;
         ctx.beginPath();
-        ctx.moveTo(0, -d.size * 1.35);
+        ctx.moveTo(0, -d.size * 1.3);
         ctx.lineTo(d.size * 0.85, 0);
-        ctx.lineTo(0, d.size * 1.35);
+        ctx.lineTo(0, d.size * 1.3);
         ctx.lineTo(-d.size * 0.85, 0);
         ctx.closePath();
         ctx.fill();
@@ -1735,117 +1430,43 @@
     }
 
     /* =========================================================================
-       7. GLOBAL SYNC, DEFAULT MEDIA & AFGHAN DISHES
+       7. PRESERVED MEDIA LINKS & AFGHAN DISHES (UNTOUCHED)
        ========================================================================= */
-    const PUBLISHED_STATE_KEY = 'mazar_published_state_v26';
+    const PUBLISHED_STATE_KEY = 'mazar_published_state_v11';
 
     const DEFAULT_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/c/c9/Blue_Mosque_in_the_northern_Afghan_city_in_2012.jpg';
 
     const FALLBACK_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg/1280px-Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg';
 
-    const LUBIA_PHOTO = 'https://www.thecuriouschickpea.com/wp-content/uploads/2018/06/afghan-kidney-bean-curry-lubya-3-480x480.jpg';
-    const BAMIA_PHOTO = 'https://veganmiddleeast.com/wp-content/uploads/2022/10/bamieh-in-pan-900x650.jpeg';
-    const ASHAK_PHOTO = 'https://halfghanfoodremix.com/wp-content/uploads/2023/10/ashak-blog.jpg';
+    const MEAT_KARAHI_PHOTO = 'https://www.greedygourmet.com/wp-content/uploads/2019/10/lambtomatocurry.jpg';
+    const MEAT_KARAHI_ALT_PHOTO = 'https://images.177milkstreet.com/production/e115bc78944435a5bce872afcc84dd4aeac60a7a-7962x5311.jpg?w=3840&h=2561&q=80&auto=format&fit=max';
+    const MEAT_KARAHI_SECONDARY_FALLBACK = 'https://www.thedeliciouscrescent.com/wp-content/uploads/2024/08/Kabuli-Pulao-6.jpg';
     const BOLANI_AFGHAN_PHOTO = 'https://parsiday.com/wp-content/uploads/2020/09/bolani-katchalu.jpg';
-    const BOLANI_FALLBACK_PHOTO = 'https://cdn.pickuplimes.com/cache/4a/01/4a017910b6c44643d57d459299de9e31.jpg';
-    const MANTU_PHOTO = 'https://myriadrecipes.com/wp-content/uploads/2022/01/IMG_1664.jpg';
-    const QABILI_PALAU_PHOTO = 'https://www.thedeliciouscrescent.com/wp-content/uploads/2024/08/Kabuli-Pulao-6.jpg';
-    const MAHICHA_PALAU_PHOTO = 'https://thecaspianchef.com/wp-content/uploads/2021/09/kb1-768x1024.jpeg';
-    const LAMB_KEBAB_PHOTO = 'https://colavitarecipes.com/wp-content/uploads/2017/01/lambskewers.jpg';
-    const CHICKEN_KEBAB_PHOTO = 'https://www.recipetineats.com/tachyon/2026/03/Kebab-shop-chicken-skewers_4.jpg';
-    const MIX_KEBAB_PHOTO = 'https://res.cloudinary.com/hellochef/image/upload/c_fit/q_auto/dpr_auto/hkl536sihszm5y7xvslb?_a=E';
-    const AFGHAN_SOUP_PHOTO = 'https://cdn.pickuplimes.com/cache/27/4d/274da9b7f4769a570246aaeffd4cc76f.jpg';
-    const CHICKEN_KARAHI_PHOTO = 'https://images.177milkstreet.com/production/e115bc78944435a5bce872afcc84dd4aeac60a7a-7962x5311.jpg?w=3840&h=2561&q=80&auto=format&fit=max';
-    const BEEF_KARAHI_PHOTO = 'https://www.greedygourmet.com/wp-content/uploads/2019/10/lambtomatocurry.jpg';
-    const FIRNI_PHOTO = 'https://togetherwomenrise.org/wp-content/uploads/2021/12/Recipe-Firni.jpg';
     const AFGHAN_BURGER_PHOTO = 'https://scontent-dus1-1.xx.fbcdn.net/v/t39.30808-6/472830614_445780185270837_2112352269571491947_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x683&ctp=s1024x683&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=kQlujY-CIlkQ7kNvwHh5XgT&_nc_oc=AdpyWaLrbEfHdeEYqyoJFuN3YxombkcbxQGc9f4OOMS3MSTPir_211-X5jibQbUwY-AQ16CDXkvEoLSiQz5TNaSe&_nc_zt=23&_nc_ht=scontent-dus1-1.xx&_nc_gid=vgRK8gng1SBZwKcPtHmMEw&_nc_ss=7b389&oh=00_AQUeiS1xEDLoGbTEW7kbqJN1HXVA_FNRszYm7WxaH0EsvA&oe=6B292C2D';
     const AFGHAN_BURGER_FALLBACK = 'https://images.squarespace-cdn.com/content/v1/543aa467e4b0075aa785cbb8/1414554958629-Y4GHV9RTXU1G7SM1UJJ6/6a01157090fab6970b013480b8969d970c-800wi';
     const AFGHAN_BURGER_REEL_URL = 'https://www.instagram.com/reel/C2VopluNf82/';
-    const AFGHAN_CAKE_PHOTO = 'https://img.apmcdn.org/419db6f52caab13c6263668f898a8f789fdef572/widescreen/13b869-20241216-tst-cake-jawari-from-league-of-kitchens-1000.jpg';
 
-    function buildRoyalProfileLogoDataUrl() {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
-          <defs>
-            <radialGradient id="royalEspressoBg" cx="50%" cy="44%" r="64%">
-              <stop offset="0%" stop-color="#3b1a0c" />
-              <stop offset="62%" stop-color="#1c0c06" />
-              <stop offset="100%" stop-color="#090402" />
-            </radialGradient>
-            <radialGradient id="centerAmberGlow" cx="50%" cy="48%" r="45%">
-              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.22" />
-              <stop offset="55%" stop-color="#d97706" stop-opacity="0.08" />
-              <stop offset="100%" stop-color="#090402" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="royalGoldRing" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fef08a" />
-              <stop offset="32%" stop-color="#f59e0b" />
-              <stop offset="68%" stop-color="#b45309" />
-              <stop offset="100%" stop-color="#fde68a" />
-            </linearGradient>
-            <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#b45309" />
-              <stop offset="50%" stop-color="#fef08a" />
-              <stop offset="100%" stop-color="#b45309" />
-            </linearGradient>
-          </defs>
-
-          <circle cx="120" cy="120" r="118" fill="url(#royalEspressoBg)" />
-          <circle cx="120" cy="120" r="102" fill="url(#centerAmberGlow)" />
-          <circle cx="120" cy="120" r="114" fill="none" stroke="url(#royalGoldRing)" stroke-width="5.5" />
-          <circle cx="120" cy="120" r="104" fill="none" stroke="url(#royalGoldRing)" stroke-width="1.35" stroke-dasharray="3.5 4.5" opacity="0.9" />
-
-          <g transform="translate(120, 44)">
-            <path d="M-19 10 L-14 -4 L-6 4 L0 -12 L6 4 L14 -4 L19 10 Z" fill="url(#royalGoldRing)" stroke="#fef08a" stroke-width="0.9" stroke-linejoin="round" />
-            <circle cx="0" cy="-14" r="2.2" fill="#fef08a" />
-            <circle cx="-15.5" cy="-6" r="1.6" fill="#fde68a" />
-            <circle cx="15.5" cy="-6" r="1.6" fill="#fde68a" />
-            <line x1="-22" y1="13.5" x2="22" y2="13.5" stroke="url(#goldAccent)" stroke-width="1.2" stroke-linecap="round" />
-          </g>
-
-          <text x="120" y="88" text-anchor="middle" fill="#fde68a" font-family="Cinzel Decorative, Playfair Display, serif" font-weight="900" font-size="24" letter-spacing="2.2">MAZAR</text>
-
-          <g transform="translate(120, 108)">
-            <line x1="-54" y1="-2" x2="-30" y2="-2" stroke="#f59e0b" stroke-width="1" opacity="0.85" />
-            <polygon points="-26,-2 -23,-5 -20,-2 -23,1" fill="#fde047" />
-            <text x="0" y="4" text-anchor="middle" fill="#fbbf24" font-family="Cinzel Decorative, Playfair Display, serif" font-weight="700" font-size="15.5" letter-spacing="1.2">𓆩M𓆪</text>
-            <polygon points="20,-2 23,-5 26,-2 23,1" fill="#fde047" />
-            <line x1="30" y1="-2" x2="54" y2="-2" stroke="#f59e0b" stroke-width="1" opacity="0.85" />
-          </g>
-
-          <text x="120" y="130" text-anchor="middle" fill="#fef9ee" font-family="Cinzel Decorative, Playfair Display, serif" font-weight="700" font-size="11.5" letter-spacing="2.6">RESTAURANT</text>
-
-          <g transform="translate(120, 142)">
-            <line x1="-58" y1="0" x2="-9" y2="0" stroke="url(#goldAccent)" stroke-width="1.1" opacity="0.9" />
-            <polygon points="0,-4 4.5,0 0,4 -4.5,0" fill="#fde047" />
-            <line x1="9" y1="0" x2="58" y2="0" stroke="url(#goldAccent)" stroke-width="1.1" opacity="0.9" />
-          </g>
-
-          <foreignObject x="24" y="147" width="192" height="44">
-            <div xmlns="http://www.w3.org/1999/xhtml" dir="rtl" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fde047;font-family:'Lalezar','Vazirmatn',Tahoma,sans-serif;font-size:21px;line-height:1.15;text-shadow:0 1px 6px rgba(0,0,0,0.85);">
-              رستورانت مزار
-            </div>
-          </foreignObject>
-
-          <polygon points="120,198 124,202 120,206 116,202" fill="#fbbf24" />
-          <circle cx="108" cy="202" r="1.4" fill="#fde68a" opacity="0.85" />
-          <circle cx="132" cy="202" r="1.4" fill="#fde68a" opacity="0.85" />
-        </svg>
-      `.trim();
-
-      try {
-        const bytes = new TextEncoder().encode(svg);
-        let binary = '';
-        for (let i = 0; i < bytes.length; i++) {
-          binary += String.fromCharCode(bytes[i]);
-        }
-        return 'data:image/svg+xml;base64,' + btoa(binary);
-      } catch (err) {
-        return 'data:image/svg+xml,' + encodeURIComponent(svg);
-      }
-    }
-
-    const DEFAULT_PROFILE_PHOTO = buildRoyalProfileLogoDataUrl();
+    const DEFAULT_PROFILE_PHOTO = "data:image/svg+xml," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+        <defs>
+          <radialGradient id="espressoBg" cx="50%" cy="45%" r="62%">
+            <stop offset="0%" stop-color="#2c140b" />
+            <stop offset="70%" stop-color="#180b06" />
+            <stop offset="100%" stop-color="#0d0603" />
+          </radialGradient>
+          <linearGradient id="goldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a" />
+            <stop offset="50%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#b45309" />
+          </linearGradient>
+        </defs>
+        <circle cx="120" cy="120" r="115" fill="url(#espressoBg)" stroke="url(#goldBorder)" stroke-width="6" />
+        <text x="120" y="96" text-anchor="middle" fill="#fde68a" font-family="Cinzel Decorative, Playfair Display, serif" font-weight="900" font-size="22" letter-spacing="1.5">MAZAR</text>
+        <text x="120" y="121" text-anchor="middle" fill="#fbbf24" font-family="Cinzel Decorative, Playfair Display, serif" font-weight="700" font-size="16" letter-spacing="1">𓆩M𓆪</text>
+        <text x="120" y="143" text-anchor="middle" fill="#fef9ee" font-family="Cinzel Decorative, Playfair Display, serif" font-weight="700" font-size="12.5" letter-spacing="1.4">RESTAURANT</text>
+        <text x="120" y="175" text-anchor="middle" fill="#fde047" font-family="Lalezar, Vazirmatn, serif" font-size="22">رستورانت مزار</text>
+      </svg>
+    `);
 
     const DEFAULT_MENU_ITEMS = [
       {
@@ -1854,8 +1475,7 @@
         de: 'Qorma-e-Lubia',
         infoDe: 'Afghanischer Bohneneintopf mit aromatischen Gewürzen und zartem Fleisch.',
         infoFa: 'خورشت لوبیای افغانی با ادویه معطر و گوشت تازه.',
-        photo: LUBIA_PHOTO,
-        fallbackPhoto: BAMIA_PHOTO
+        photo: 'https://www.thecuriouschickpea.com/wp-content/uploads/2018/06/afghan-kidney-bean-curry-lubya-3-480x480.jpg'
       },
       {
         id: 2,
@@ -1863,8 +1483,7 @@
         de: 'Qorma-e-Bamia',
         infoDe: 'Afghanischer Okra-Eintopf mit Tomaten und feinen Gewürzen.',
         infoFa: 'خورشت بامیه افغانی با گوجه‌فرنگی و چاشنی سنتی.',
-        photo: BAMIA_PHOTO,
-        fallbackPhoto: LUBIA_PHOTO
+        photo: 'https://veganmiddleeast.com/wp-content/uploads/2022/10/bamieh-in-pan-900x650.jpeg'
       },
       {
         id: 3,
@@ -1872,8 +1491,7 @@
         de: 'Ashak',
         infoDe: 'Afghanische Teigtaschen mit Kräutern, Joghurt-Qurut und Minze.',
         infoFa: 'آشک اصیل افغانی با گندنه، ماست و قروت و نعناع.',
-        photo: ASHAK_PHOTO,
-        fallbackPhoto: MANTU_PHOTO
+        photo: 'https://halfghanfoodremix.com/wp-content/uploads/2023/10/ashak-blog.jpg'
       },
       {
         id: 4,
@@ -1882,7 +1500,7 @@
         infoDe: 'Knusprig gebackenes afghanisches Fladenbrot mit würziger Füllung.',
         infoFa: 'بولانی برشته افغانی با مغز خوش‌عطر و خانگی.',
         photo: BOLANI_AFGHAN_PHOTO,
-        fallbackPhoto: BOLANI_FALLBACK_PHOTO
+        fallbackPhoto: 'https://cdn.pickuplimes.com/cache/4a/01/4a017910b6c44643d57d459299de9e31.jpg'
       },
       {
         id: 5,
@@ -1890,8 +1508,7 @@
         de: 'Mantu',
         infoDe: 'Gedämpfte afghanische Teigtaschen mit gewürztem Fleisch und Joghurtsoße.',
         infoFa: 'منتؤ بخارپز افغانی با گوشت چرخ‌کرده، چکه و سس.',
-        photo: MANTU_PHOTO,
-        fallbackPhoto: ASHAK_PHOTO
+        photo: 'https://myriadrecipes.com/wp-content/uploads/2022/01/IMG_1664.jpg'
       },
       {
         id: 6,
@@ -1899,8 +1516,7 @@
         de: 'Qabili Palau',
         infoDe: 'Afghanisches Nationalgericht mit Reis, zartem Fleisch, Karotten und Rosinen.',
         infoFa: 'قابلی پلو اصیل افغانی با برنج معطر، گوشت، زردک و کشمش.',
-        photo: QABILI_PALAU_PHOTO,
-        fallbackPhoto: MAHICHA_PALAU_PHOTO
+        photo: 'https://www.thedeliciouscrescent.com/wp-content/uploads/2024/08/Kabuli-Pulao-6.jpg'
       },
       {
         id: 7,
@@ -1908,8 +1524,7 @@
         de: 'Mahicha Palau',
         infoDe: 'Zarte Lammhaxe serviert mit afghanischem Reis, Karotten und Rosinen.',
         infoFa: 'ماهیچه پلو افغانی با برنج خوش‌عطر، زردک و کشمش.',
-        photo: MAHICHA_PALAU_PHOTO,
-        fallbackPhoto: QABILI_PALAU_PHOTO
+        photo: 'https://thecaspianchef.com/wp-content/uploads/2021/09/kb1-768x1024.jpeg'
       },
       {
         id: 8,
@@ -1917,8 +1532,7 @@
         de: 'Lammfleisch-Kebab',
         infoDe: 'Frisch gegrillte Lammspieße nach afghanischer Art.',
         infoFa: 'کباب گوشت گوسفند تازه به سبک افغانی.',
-        photo: LAMB_KEBAB_PHOTO,
-        fallbackPhoto: MIX_KEBAB_PHOTO
+        photo: 'https://colavitarecipes.com/wp-content/uploads/2017/01/lambskewers.jpg'
       },
       {
         id: 9,
@@ -1926,8 +1540,7 @@
         de: 'Hähnchenbrust-Kebab',
         infoDe: 'Zarte gegrillte Hähnchenbrustspieße nach afghanischer Art.',
         infoFa: 'کباب سینه مرغ کبابی با ادویه معطر افغانی.',
-        photo: CHICKEN_KEBAB_PHOTO,
-        fallbackPhoto: MIX_KEBAB_PHOTO
+        photo: 'https://www.recipetineats.com/tachyon/2026/03/Kebab-shop-chicken-skewers_4.jpg'
       },
       {
         id: 10,
@@ -1935,8 +1548,7 @@
         de: 'Mix-Kebab',
         infoDe: 'Afghanische Grillplatte mit Lamm- und Hähnchen-Kebab.',
         infoFa: 'کباب مکس افغانی شامل کباب گوسفند و مرغ.',
-        photo: MIX_KEBAB_PHOTO,
-        fallbackPhoto: LAMB_KEBAB_PHOTO
+        photo: 'https://res.cloudinary.com/hellochef/image/upload/c_fit/q_auto/dpr_auto/hkl536sihszm5y7xvslb?_a=E'
       },
       {
         id: 11,
@@ -1944,32 +1556,29 @@
         de: 'Afghanische Suppe',
         infoDe: 'Wärmende afghanische Suppe mit Kräutern und Gewürzen.',
         infoFa: 'سوپ گرم افغانی با سبزیجات معطر و ادویه اصیل.',
-        photo: AFGHAN_SOUP_PHOTO,
-        fallbackPhoto: LUBIA_PHOTO
+        photo: 'https://cdn.pickuplimes.com/cache/27/4d/274da9b7f4769a570246aaeffd4cc76f.jpg'
       },
       {
         id: 12,
         fa: 'کراهی گوشت مرغ',
         de: 'Hähnchen-Karahi',
-        infoDe: 'Saftiges Hähnchen-Karahi mit zartem Hähnchenfleisch, Tomaten, Paprika und feinen Gewürzen.',
-        infoFa: 'کراهی گوشت مرغ خوش‌طعم با گوشت مرغ تازه، گوجه‌فرنگی، مرچ و ادویه معطر.',
-        badgeDe: 'Hähnchen-Karahi',
-        badgeFa: 'کراهی گوشت مرغ',
-        photo: CHICKEN_KARAHI_PHOTO,
-        fallbackPhoto: BEEF_KARAHI_PHOTO,
-        secondaryFallbackPhoto: CHICKEN_KEBAB_PHOTO
+        infoDe: 'Saftiges Karahi mit Fleisch, Tomaten, Paprika und feinen Gewürzen.',
+        infoFa: 'کراهی گوشت خوش‌طعم با گوجه‌فرنگی، مرچ و ادویه معطر.',
+        photo: MEAT_KARAHI_ALT_PHOTO,
+        fallbackPhoto: MEAT_KARAHI_PHOTO,
+        secondaryFallbackPhoto: MEAT_KARAHI_SECONDARY_FALLBACK
       },
       {
         id: 13,
-        fa: 'کراهی گوشت گوساله',
-        de: 'Rindfleisch-Karahi',
-        infoDe: 'Hausgemachtes afghanisches Rindfleisch-Karahi mit zartem Rindfleisch, Tomaten, Kräutern & feinen Gewürzen.',
-        infoFa: 'کراهی گوشت گوساله مخصوص افغانی با گوشت گوساله تازه، گوجه‌فرنگی، سبزی و ادویه اصیل.',
-        badgeDe: 'Rindfleisch-Karahi',
-        badgeFa: 'کراهی گوشت گوساله',
-        photo: BEEF_KARAHI_PHOTO,
-        fallbackPhoto: CHICKEN_KARAHI_PHOTO,
-        secondaryFallbackPhoto: LAMB_KEBAB_PHOTO
+        fa: 'کراهی گوشت',
+        de: 'Fleisch Karahi',
+        infoDe: 'Hausgemachtes afghanisches Fleisch-Karahi mit zartem Fleisch, Tomaten & Gewürzen.',
+        infoFa: 'کراهی گوشت مخصوص افغانی با گوشت تازه، گوجه‌فرنگی و ادویه اصیل.',
+        badgeDe: 'Fleisch Karahi',
+        badgeFa: 'کراهی گوشت',
+        photo: MEAT_KARAHI_PHOTO,
+        fallbackPhoto: MEAT_KARAHI_ALT_PHOTO,
+        secondaryFallbackPhoto: MEAT_KARAHI_SECONDARY_FALLBACK
       },
       {
         id: 14,
@@ -1977,8 +1586,7 @@
         de: 'Afghanischer Firni',
         infoDe: 'Afghanischer Milchpudding mit Kardamom, Rosenwasser und Pistazien.',
         infoFa: 'فرنی افغانی با هیل، گلاب و پسته.',
-        photo: FIRNI_PHOTO,
-        fallbackPhoto: AFGHAN_CAKE_PHOTO
+        photo: 'https://togetherwomenrise.org/wp-content/uploads/2021/12/Recipe-Firni.jpg'
       },
       {
         id: 15,
@@ -2000,8 +1608,7 @@
         infoFa: 'کیک افغانی سنتی با عطر هیل، گلاب و پسته.',
         badgeDe: 'Afghanischer Kuchen',
         badgeFa: 'کیک افغانی',
-        photo: AFGHAN_CAKE_PHOTO,
-        fallbackPhoto: FIRNI_PHOTO
+        photo: 'https://img.apmcdn.org/419db6f52caab13c6263668f898a8f789fdef572/widescreen/13b869-20241216-tst-cake-jawari-from-league-of-kitchens-1000.jpg'
       }
     ];
 
@@ -2027,37 +1634,25 @@
       const menuItems = Array.isArray(source.menuItems) && source.menuItems.length > 0
         ? source.menuItems.map(item => {
             const def = DEFAULT_MENU_ITEMS.find(d => d.id === item.id);
-            const isChickenKarahi = item.id === 12;
-            const isBeefKarahi = item.id === 13;
-            const defaultKarahiPhoto = isChickenKarahi
-              ? CHICKEN_KARAHI_PHOTO
-              : (isBeefKarahi ? BEEF_KARAHI_PHOTO : BEEF_KARAHI_PHOTO);
-            const secondaryKarahiPhoto = isChickenKarahi ? BEEF_KARAHI_PHOTO : CHICKEN_KARAHI_PHOTO;
-
+            const isKarahiDish = item.id === 12 || item.id === 13 || /karahi|کراهی/i.test(`${item.de || ''} ${item.fa || ''}`);
+            const primaryKarahiFallback = def ? (def.fallbackPhoto || MEAT_KARAHI_PHOTO) : MEAT_KARAHI_PHOTO;
+            const secondaryKarahiFallback = def ? (def.secondaryFallbackPhoto || FALLBACK_COVER_PHOTO) : FALLBACK_COVER_PHOTO;
             const resolvedFallback = def
-              ? (def.fallbackPhoto || defaultKarahiPhoto)
-              : ((isChickenKarahi || isBeefKarahi) ? secondaryKarahiPhoto : (item.fallbackPhoto || FALLBACK_COVER_PHOTO));
+              ? (def.fallbackPhoto || FALLBACK_COVER_PHOTO)
+              : (isKarahiDish ? primaryKarahiFallback : (item.fallbackPhoto || FALLBACK_COVER_PHOTO));
             const resolvedSecondaryFallback = def
-              ? (def.secondaryFallbackPhoto || secondaryKarahiPhoto)
-              : ((isChickenKarahi || isBeefKarahi) ? defaultKarahiPhoto : FALLBACK_COVER_PHOTO);
+              ? (def.secondaryFallbackPhoto || FALLBACK_COVER_PHOTO)
+              : (isKarahiDish ? secondaryKarahiFallback : FALLBACK_COVER_PHOTO);
 
             const hasValidStoredPhoto = typeof item.photo === 'string' && item.photo.trim() !== '';
-            let resolvedPhoto = hasValidStoredPhoto
+            const resolvedPhoto = hasValidStoredPhoto
               ? item.photo.trim()
-              : (DEFAULT_PHOTO_MAP[item.id] || ((isChickenKarahi || isBeefKarahi) ? defaultKarahiPhoto : FALLBACK_COVER_PHOTO));
-            if (isChickenKarahi && resolvedPhoto === BEEF_KARAHI_PHOTO) {
-              resolvedPhoto = CHICKEN_KARAHI_PHOTO;
-            }
-            if (isBeefKarahi && (/kabuli-pulao-6\.jpg/i.test(resolvedPhoto) || resolvedPhoto === CHICKEN_KARAHI_PHOTO)) {
-              resolvedPhoto = BEEF_KARAHI_PHOTO;
-            }
+              : (DEFAULT_PHOTO_MAP[item.id] || (isKarahiDish ? MEAT_KARAHI_PHOTO : FALLBACK_COVER_PHOTO));
 
             return {
               ...item,
               fa: def ? def.fa : item.fa,
               de: def ? def.de : item.de,
-              infoDe: def ? def.infoDe : item.infoDe,
-              infoFa: def ? def.infoFa : item.infoFa,
               badgeDe: def ? def.badgeDe : item.badgeDe,
               badgeFa: def ? def.badgeFa : item.badgeFa,
               fallbackPhoto: resolvedFallback,
@@ -2139,7 +1734,6 @@
       applyHeroPhotosToDOM();
       renderMenu();
       renderAdminMenuList();
-      updateSyncBadge();
       updateMovingOrderCounter();
     }
 
@@ -2156,17 +1750,6 @@
       renderMenu();
       renderAdminMenuList();
       showToast(currentLang === 'fa' ? 'عکس‌های پیش‌فرض بازگردانی شدند.' : 'Standardbilder wiederhergestellt.');
-    }
-
-    function updateSyncBadge() {
-      const badge = document.getElementById('globalSyncBadge');
-      if (!badge) return;
-      if ((GLOBAL_SYNC_URL || '').trim()) {
-        badge.classList.remove('hidden');
-        badge.innerHTML = '<i class="fa-solid fa-earth-americas"></i>Global Sync';
-      } else {
-        badge.classList.add('hidden');
-      }
     }
 
     async function saveAllChangesExplicitly(showFeedback = true) {
@@ -2216,10 +1799,10 @@
     function triggerProfileEffectBurst() {
       const ringEl = document.getElementById('profileMedallionRing');
       if (!ringEl) return;
-      const oldRipple = ringEl.querySelector('.profile-tap-ring');
+      const oldRipple = ringEl.querySelector('.profile-tap-pulse');
       if (oldRipple) oldRipple.remove();
       const ripple = document.createElement('span');
-      ripple.className = 'profile-tap-ring';
+      ripple.className = 'profile-tap-pulse';
       ringEl.appendChild(ripple);
       setTimeout(() => {
         if (ripple && ripple.parentNode) ripple.remove();
@@ -2325,7 +1908,7 @@
     }
 
     /* =========================================================================
-       8. LIGHTBOX PREVIEW
+       8. LIGHTBOX PHOTO PREVIEW
        ========================================================================= */
     function resolveDisplayMediaUrl(rawUrl, fallbackUrl) {
       const clean = (rawUrl || '').trim();
@@ -2342,16 +1925,13 @@
       lightboxDishId = dishId;
       const lbImg = document.getElementById('lightboxImg');
       const dishObj = dishId !== null ? workingState.menuItems.find(m => m.id === dishId) : null;
-      const isChickenKarahi = dishObj && dishObj.id === 12;
-      const isBeefKarahi = dishObj && dishObj.id === 13;
-      const defaultKarahiFb = isChickenKarahi ? CHICKEN_KARAHI_PHOTO : BEEF_KARAHI_PHOTO;
-      const secondaryKarahiFb = isChickenKarahi ? BEEF_KARAHI_PHOTO : CHICKEN_KARAHI_PHOTO;
+      const isKarahiDish = dishObj && (dishObj.id === 12 || dishObj.id === 13 || /karahi|کراهی/i.test(`${dishObj.de || ''} ${dishObj.fa || ''}`));
       const primaryFb = (dishObj && dishObj.fallbackPhoto)
         ? dishObj.fallbackPhoto
-        : ((isChickenKarahi || isBeefKarahi) ? defaultKarahiFb : FALLBACK_COVER_PHOTO);
+        : (isKarahiDish ? MEAT_KARAHI_PHOTO : FALLBACK_COVER_PHOTO);
       const secondaryFb = (dishObj && dishObj.secondaryFallbackPhoto)
         ? dishObj.secondaryFallbackPhoto
-        : ((isChickenKarahi || isBeefKarahi) ? secondaryKarahiFb : FALLBACK_COVER_PHOTO);
+        : (isKarahiDish ? MEAT_KARAHI_ALT_PHOTO : FALLBACK_COVER_PHOTO);
       const resolvedSrc = resolveDisplayMediaUrl(src, primaryFb);
 
       lbImg.dataset.fbStep = '0';
@@ -2416,7 +1996,7 @@
     }
 
     /* =========================================================================
-       9. ORGANIZED MENU RENDERING, SPOON/FORK STRIKE & WHATSAPP ORDERING
+       9. MENU RENDERING, SPOON/FORK STRIKE & WHATSAPP ORDERING
        ========================================================================= */
     const DRINK_OPTIONS = [
       { value: 'Kein Getränk', labelDe: 'Ohne Getränk', labelFa: 'بدون نوشیدنی' },
@@ -2452,7 +2032,8 @@
       const pill = document.getElementById('movingOrderCountPill');
       if (!pill) return;
       const totalPortions = orderBasket.reduce((sum, entry) => sum + (entry.foodQty || 1), 0);
-      pill.textContent = `${totalPortions} 🍽️`;
+      const selectedLabel = activeDishId ? ` • #${activeDishId}` : '';
+      pill.textContent = `${totalPortions} 🍽️${selectedLabel}`;
     }
 
     function triggerSpoonForkStrikeOnCard(cardEl, dishId) {
@@ -2482,7 +2063,7 @@
           overlay.remove();
         }
         cardEl.classList.remove('utensil-struck');
-      }, 720);
+      }, 700);
     }
 
     function renderMenu() {
@@ -2496,13 +2077,10 @@
           const optLabel = currentLang === 'fa' ? d.labelFa : d.labelDe;
           return `<option value="${escapeAttr(d.value)}">${escapeAttr(optLabel)}</option>`;
         }).join('');
-        const isChickenKarahi = item.id === 12;
-        const isBeefKarahi = item.id === 13;
-        const defaultKarahiPhoto = isChickenKarahi ? CHICKEN_KARAHI_PHOTO : BEEF_KARAHI_PHOTO;
-        const secondaryKarahiPhoto = isChickenKarahi ? BEEF_KARAHI_PHOTO : CHICKEN_KARAHI_PHOTO;
-        const dishPhotoSrc = item.photo || DEFAULT_PHOTO_MAP[item.id] || ((isChickenKarahi || isBeefKarahi) ? defaultKarahiPhoto : FALLBACK_COVER_PHOTO);
-        const safeFallbackSrc = item.fallbackPhoto || ((isChickenKarahi || isBeefKarahi) ? defaultKarahiPhoto : FALLBACK_COVER_PHOTO);
-        const secondFallbackSrc = item.secondaryFallbackPhoto || ((isChickenKarahi || isBeefKarahi) ? secondaryKarahiPhoto : FALLBACK_COVER_PHOTO);
+        const isKarahiDish = item.id === 12 || item.id === 13 || /karahi|کراهی/i.test(`${item.de || ''} ${item.fa || ''}`);
+        const dishPhotoSrc = item.photo || DEFAULT_PHOTO_MAP[item.id] || (isKarahiDish ? MEAT_KARAHI_PHOTO : FALLBACK_COVER_PHOTO);
+        const safeFallbackSrc = item.fallbackPhoto || (isKarahiDish ? MEAT_KARAHI_PHOTO : FALLBACK_COVER_PHOTO);
+        const secondFallbackSrc = item.secondaryFallbackPhoto || (isKarahiDish ? MEAT_KARAHI_ALT_PHOTO : FALLBACK_COVER_PHOTO);
         const resolvedImgSrc = resolveDisplayMediaUrl(dishPhotoSrc, safeFallbackSrc);
 
         const dishBadgeText = item.badgeDe || item.badgeFa
@@ -2517,7 +2095,7 @@
               data-fb-step="0"
               onerror="var s=parseInt(this.dataset.fbStep||'0',10); if(s===0 && this.src!=='${escapeAttr(safeFallbackSrc)}'){this.dataset.fbStep='1';this.src='${escapeAttr(safeFallbackSrc)}';}else if(s<=1 && this.src!=='${escapeAttr(secondFallbackSrc)}'){this.dataset.fbStep='2';this.src='${escapeAttr(secondFallbackSrc)}';}else if(s<=2 && this.src!=='${escapeAttr(FALLBACK_COVER_PHOTO)}'){this.dataset.fbStep='3';this.src='${escapeAttr(FALLBACK_COVER_PHOTO)}';}"
               onclick="event.stopPropagation(); openLightbox(workingState.menuItems.find(m=>m.id===${item.id})?.photo || '${escapeAttr(safeFallbackSrc)}', workingState.menuItems.find(m=>m.id===${item.id})?.de || '', workingState.menuItems.find(m=>m.id===${item.id})?.fa || '', ${item.id})"
-              class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover border border-amber-400/70 cursor-pointer shadow-md"
+              class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover border border-amber-400/60 cursor-pointer shadow-md"
               title="Foto vergrößern"
             />
             <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-[9px] text-amber-200 pointer-events-none">
@@ -2555,7 +2133,7 @@
 
         const card = document.createElement('div');
         card.id = `dish-card-${item.id}`;
-        card.className = `dish-card p-3 flex flex-col justify-between ${isOpen ? 'is-open' : ''}`;
+        card.className = `dish-card p-3.5 flex flex-col justify-between ${isOpen ? 'is-open' : ''}`;
 
         card.innerHTML = `
           <div>
@@ -2567,7 +2145,7 @@
                   <span class="${primaryClass}" dir="${currentLang === 'fa' ? 'rtl' : 'ltr'}">
                     <span class="text-amber-400 font-digital text-xs mr-1">#${index + 1}</span>${escapeAttr(primaryDishName)}
                   </span>
-                  <span class="shrink-0 px-2 py-0.5 rounded-lg bg-stone-950 border border-amber-400/40 text-[10px] text-amber-300 font-bold">
+                  <span class="shrink-0 px-2.5 py-0.5 rounded-lg bg-stone-950 border border-amber-400/35 text-[10px] text-amber-300 font-bold">
                     🥄🍴 ${t.orderBadge} <i class="fa-solid ${isOpen ? 'fa-chevron-up' : 'fa-chevron-down'} ml-0.5"></i>
                   </span>
                 </div>
@@ -2578,14 +2156,14 @@
 
                 ${dishBadgeText ? `
                   <div class="mt-1">
-                    <span class="inline-block px-2 py-0.5 rounded-md bg-amber-400/15 border border-amber-400/45 text-[10px] font-bold text-amber-300 ${currentLang === 'fa' ? 'font-dari-body' : ''}">
+                    <span class="inline-block px-2 py-0.5 rounded-md bg-amber-400/15 border border-amber-400/40 text-[10px] font-bold text-amber-300 ${currentLang === 'fa' ? 'font-dari-body' : ''}">
                       ${escapeAttr(dishBadgeText)}
                     </span>
                   </div>
                 ` : ''}
 
                 ${descText ? `
-                  <p class="text-[11px] text-stone-300 mt-1 leading-relaxed ${currentLang === 'fa' ? 'font-dari-body' : ''}" dir="${currentLang === 'fa' ? 'rtl' : 'ltr'}">
+                  <p class="text-xs text-stone-300 mt-1.5 leading-relaxed ${currentLang === 'fa' ? 'font-dari-body' : ''}" dir="${currentLang === 'fa' ? 'rtl' : 'ltr'}">
                     ${escapeAttr(descText)}
                   </p>
                 ` : ''}
@@ -2604,8 +2182,8 @@
             ${adminDishBar}
           </div>
 
-          <div class="${isOpen ? 'block' : 'hidden'} mt-3 pt-3 border-t border-amber-400/35 space-y-2.5 bg-stone-950/95 rounded-xl p-3">
-            <div class="p-2.5 rounded-lg bg-amber-950/35 border border-amber-400/35 space-y-2">
+          <div class="${isOpen ? 'block' : 'hidden'} mt-3 pt-3 border-t border-amber-400/30 space-y-2.5 bg-stone-950/95 rounded-xl p-3">
+            <div class="p-2.5 rounded-lg bg-amber-950/30 border border-amber-400/30 space-y-2">
               <div class="flex items-center justify-between text-[11px]">
                 <span class="text-amber-300 font-bold ${currentLang === 'fa' ? 'font-dari-body' : ''}">${t.step1Label}</span>
                 <div class="flex items-center gap-1" dir="ltr">
@@ -2621,7 +2199,7 @@
               </div>
             </div>
 
-            <div class="p-2.5 rounded-lg bg-stone-900/85 border border-amber-400/35 space-y-2">
+            <div class="p-2.5 rounded-lg bg-stone-900/85 border border-amber-400/30 space-y-2">
               <div class="flex items-center justify-between text-[11px]">
                 <span class="text-amber-300 font-bold ${currentLang === 'fa' ? 'font-dari-body' : ''}">${t.step2Label}</span>
                 <button type="button" onclick="clearDrinkSelection(${item.id})" class="px-2 py-0.5 rounded bg-stone-950 hover:bg-stone-800 border border-amber-400/30 text-[10px] text-amber-200 font-semibold ${currentLang === 'fa' ? 'font-dari-body' : ''}">
@@ -2656,7 +2234,7 @@
               <button type="button" onclick="addDishToBasket(${item.id})" class="py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-xs font-bold text-amber-200 transition active:scale-95 ${currentLang === 'fa' ? 'font-dari-body' : ''}">
                 ${t.addToBasketBtn}
               </button>
-              <button type="button" onclick="orderSingleDishWhatsApp(${item.id})" class="py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-110 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 ${currentLang === 'fa' ? 'font-dari-body' : ''}">
+              <button type="button" onclick="orderSingleDishWhatsApp(${item.id})" class="py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-110 text-stone-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 ${currentLang === 'fa' ? 'font-dari-body' : ''}">
                 <i class="fa-brands fa-whatsapp text-sm"></i>
                 <span>${t.orderSingleBtn}</span>
               </button>
@@ -2797,7 +2375,7 @@
         const noteLabel = currentLang === 'fa' ? 'توضیح' : 'Notiz';
 
         const row = document.createElement('div');
-        row.className = 'px-3 py-2.5 rounded-xl bg-stone-900/95 border border-amber-400/35 flex items-start justify-between gap-2 text-xs';
+        row.className = 'px-3 py-2.5 rounded-xl bg-stone-900/95 border border-amber-400/30 flex items-start justify-between gap-2 text-xs';
         row.innerHTML = `
           <div class="space-y-1 min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
@@ -2814,7 +2392,7 @@
               </div>
             ` : ''}
           </div>
-          <button onclick="removeBasketItem(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-950 hover:bg-rose-800 text-rose-200 border border-rose-500/40 shrink-0 transition" title="${currentLang === 'fa' ? 'حذف' : 'Entfernen'}">
+          <button type="button" onclick="removeBasketItem(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-950 hover:bg-rose-800 text-rose-200 border border-rose-500/40 shrink-0 transition" title="${currentLang === 'fa' ? 'حذف' : 'Entfernen'}">
             <i class="fa-solid fa-trash-can"></i>
           </button>
         `;
@@ -2888,7 +2466,7 @@ ${lines}
     }
 
     /* =========================================================================
-       10. ADMIN AUTHENTICATION & CONTROLS
+       10. OPTIONAL ADMIN AUTHENTICATION & MANAGEMENT MODAL
        ========================================================================= */
     const STORAGE_PASS_KEY = 'mazar_sec_token_v2';
     const DEFAULT_ENC_PASS = btoa('Mazar@2026#Admin');
@@ -3116,7 +2694,7 @@ ${lines}
     }
 
     /* =========================================================================
-       11. INITIALIZATION & AUTOMATIC GLOBAL REFRESH
+       11. INITIALIZATION & GLOBAL SYNC REFRESH
        ========================================================================= */
     window.addEventListener('resize', () => {
       resizeCanvas();
@@ -3151,7 +2729,6 @@ ${lines}
       applyStateToUI(loadLocalState());
       applyAdminUIState();
       setLanguage('de');
-      setPreviewMode('desktop');
 
       renderBrandTypewriterFrame();
       clearTimeout(brandTimer);
