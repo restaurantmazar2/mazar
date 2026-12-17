@@ -497,11 +497,14 @@
 
     <!-- LIVE SITE PREVIEW TOOLBAR -->
     <div class="preview-chrome flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl panel-gold backdrop-blur-md text-xs">
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-extrabold text-[10px]">
           <i class="fa-solid fa-eye mr-1"></i><span id="previewBadgeText">Live-Vorschau</span>
         </span>
         <span id="previewStatusLabel" class="text-amber-100 font-semibold">Desktop (100%)</span>
+        <button id="reopenChangesBtn" type="button" onclick="toggleChangesSummary(true, event)" class="hidden px-2 py-0.5 rounded-md bg-stone-950 hover:bg-stone-800 border border-amber-400/50 text-[10px] text-amber-300 font-bold transition">
+          <i class="fa-solid fa-sparkles mr-1"></i><span id="reopenChangesBtnText">Neue Änderungen</span>
+        </button>
       </div>
 
       <div class="flex items-center gap-1" dir="ltr">
@@ -520,6 +523,39 @@
         <button id="vpFullBtn" type="button" onclick="toggleFullscreenPreview(event)" class="px-2.5 py-1 rounded-lg bg-stone-950 hover:bg-stone-800 border border-amber-400/40 text-amber-300 font-semibold text-[11px] flex items-center gap-1 transition" title="Vollbild-Vorschau">
           <i id="vpFullIcon" class="fa-solid fa-up-right-and-down-left-from-center"></i>
           <span id="vpFullText" class="hidden md:inline">Vollbild</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- COMPACT DISMISSIBLE ADDED CHANGES SUMMARY BAR -->
+    <div id="addedChangesSummaryBar" class="rounded-xl p-3 bg-stone-950/95 border border-amber-400/60 shadow-lg backdrop-blur-md">
+      <div class="flex items-start justify-between gap-2">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/50 text-amber-300 font-extrabold">
+              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i><span id="changesSummaryTitle">Hinzugefügte Änderungen (v19)</span>
+            </span>
+            <span id="changesSummarySubtitle" class="text-[11px] text-amber-100/80">
+              Alle aktuellen Erweiterungen in der Live-Vorschau:
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span class="px-2.5 py-1 rounded-lg bg-stone-900 border border-amber-400/35 text-amber-200">
+              <i class="fa-solid fa-share-from-square text-amber-400 mr-1"></i><span id="changeTagMeta">Open Graph & Twitter Meta-Tags</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-stone-900 border border-amber-400/35 text-amber-200">
+              <i class="fa-solid fa-crown text-amber-400 mr-1"></i><span id="changeTagMedallion">Königliches Logo-Medaillon & Aura</span>
+            </span>
+            <button type="button" onclick="focusDishInMenu(12, event)" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-bold transition">
+              🍗 <span id="changeTagChickenKarahi">کراهی گوشت مرغ (Hähnchen-Karahi)</span>
+            </button>
+            <button type="button" onclick="focusDishInMenu(13, event)" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-bold transition">
+              🥩 <span id="changeTagBeefKarahi">کراهی گوشت گوساله (Rindfleisch-Karahi)</span>
+            </button>
+          </div>
+        </div>
+        <button type="button" onclick="toggleChangesSummary(false, event)" class="w-7 h-7 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-300 hover:text-white flex items-center justify-center text-xs shrink-0" title="Ausblenden">
+          <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
     </div>
@@ -1059,9 +1095,33 @@
     }
 
     /* =========================================================================
-       1. LIVE PREVIEW VIEWPORT CONTROLS
+       1. LIVE PREVIEW VIEWPORT & ADDED CHANGES SUMMARY CONTROLS
        ========================================================================= */
     let currentPreviewMode = 'desktop';
+    let changesSummaryVisible = true;
+
+    function toggleChangesSummary(show, e) {
+      if (e) e.stopPropagation();
+      playClickSound();
+      changesSummaryVisible = typeof show === 'boolean' ? show : !changesSummaryVisible;
+      const bar = document.getElementById('addedChangesSummaryBar');
+      const reopenBtn = document.getElementById('reopenChangesBtn');
+      if (bar) bar.classList.toggle('hidden', !changesSummaryVisible);
+      if (reopenBtn) reopenBtn.classList.toggle('hidden', changesSummaryVisible);
+    }
+
+    function focusDishInMenu(dishId, e) {
+      if (e) e.stopPropagation();
+      activeDishId = dishId;
+      lastStruckDishId = dishId;
+      updateMovingOrderCounter();
+      renderMenu();
+      const card = document.getElementById(`dish-card-${dishId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        triggerSpoonForkStrikeOnCard(card, dishId);
+      }
+    }
 
     function setPreviewMode(mode, e) {
       if (e) e.stopPropagation();
@@ -1115,6 +1175,13 @@
     const UI_TEXT = {
       de: {
         previewBadge: 'Live-Vorschau',
+        reopenChangesBtn: 'Neue Änderungen',
+        changesSummaryTitle: 'Hinzugefügte Änderungen (v19)',
+        changesSummarySubtitle: 'Alle aktuellen Erweiterungen in der Live-Vorschau:',
+        changeTagMeta: 'Open Graph & Twitter Meta-Tags',
+        changeTagMedallion: 'Königliches Logo-Medaillon & Aura',
+        changeTagChickenKarahi: 'کراهی گوشت مرغ (Hähnchen-Karahi)',
+        changeTagBeefKarahi: 'کراهی گوشت گوساله (Rindfleisch-Karahi)',
         exitFullscreen: 'Vorschauleiste anzeigen',
         topPrimary: 'Afghanisches Restaurant in Deutschland',
         installBtn: 'App installieren',
@@ -1194,6 +1261,13 @@
       },
       fa: {
         previewBadge: 'پیش‌نمایش زنده',
+        reopenChangesBtn: 'تغییرات جدید',
+        changesSummaryTitle: 'تغییرات اضافه‌شده (v19)',
+        changesSummarySubtitle: 'موارد اضافه‌شده قابل مشاهده در پیش‌نمایش زنده:',
+        changeTagMeta: 'تگ‌های Open Graph و Twitter',
+        changeTagMedallion: 'نشان طلایی سلطنتی و هاله نوری',
+        changeTagChickenKarahi: 'کراهی گوشت مرغ (Hähnchen-Karahi)',
+        changeTagBeefKarahi: 'کراهی گوشت گوساله (Rindfleisch-Karahi)',
         exitFullscreen: 'نمایش نوار ابزار',
         topPrimary: 'رستورانت افغانی در آلمان',
         installBtn: 'نصب اپ',
@@ -1292,6 +1366,13 @@
 
       const t = UI_TEXT[currentLang];
       document.getElementById('previewBadgeText').textContent = t.previewBadge;
+      document.getElementById('reopenChangesBtnText').textContent = t.reopenChangesBtn;
+      document.getElementById('changesSummaryTitle').textContent = t.changesSummaryTitle;
+      document.getElementById('changesSummarySubtitle').textContent = t.changesSummarySubtitle;
+      document.getElementById('changeTagMeta').textContent = t.changeTagMeta;
+      document.getElementById('changeTagMedallion').textContent = t.changeTagMedallion;
+      document.getElementById('changeTagChickenKarahi').textContent = t.changeTagChickenKarahi;
+      document.getElementById('changeTagBeefKarahi').textContent = t.changeTagBeefKarahi;
       document.getElementById('exitFullscreenText').textContent = t.exitFullscreen;
       document.getElementById('topBarPrimaryLabel').textContent = t.topPrimary;
       document.getElementById('installBtnText').textContent = t.installBtn;
@@ -1661,14 +1742,14 @@
     /* =========================================================================
        7. GLOBAL SYNC, DEFAULT MEDIA & AFGHAN DISHES
        ========================================================================= */
-    const PUBLISHED_STATE_KEY = 'mazar_published_state_v17';
+    const PUBLISHED_STATE_KEY = 'mazar_published_state_v21';
 
     const DEFAULT_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/c/c9/Blue_Mosque_in_the_northern_Afghan_city_in_2012.jpg';
 
     const FALLBACK_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg/1280px-Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg';
 
-    const MEAT_KARAHI_PHOTO = 'https://www.greedygourmet.com/wp-content/uploads/2019/10/lambtomatocurry.jpg';
-    const MEAT_KARAHI_ALT_PHOTO = 'https://images.177milkstreet.com/production/e115bc78944435a5bce872afcc84dd4aeac60a7a-7962x5311.jpg?w=3840&h=2561&q=80&auto=format&fit=max';
+    const CHICKEN_KARAHI_PHOTO = 'https://images.177milkstreet.com/production/e115bc78944435a5bce872afcc84dd4aeac60a7a-7962x5311.jpg?w=3840&h=2561&q=80&auto=format&fit=max';
+    const BEEF_KARAHI_PHOTO = 'https://www.greedygourmet.com/wp-content/uploads/2019/10/lambtomatocurry.jpg';
     const BOLANI_AFGHAN_PHOTO = 'https://parsiday.com/wp-content/uploads/2020/09/bolani-katchalu.jpg';
     const AFGHAN_BURGER_PHOTO = 'https://scontent-dus1-1.xx.fbcdn.net/v/t39.30808-6/472830614_445780185270837_2112352269571491947_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x683&ctp=s1024x683&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=kQlujY-CIlkQ7kNvwHh5XgT&_nc_oc=AdpyWaLrbEfHdeEYqyoJFuN3YxombkcbxQGc9f4OOMS3MSTPir_211-X5jibQbUwY-AQ16CDXkvEoLSiQz5TNaSe&_nc_zt=23&_nc_ht=scontent-dus1-1.xx&_nc_gid=vgRK8gng1SBZwKcPtHmMEw&_nc_ss=7b389&oh=00_AQUeiS1xEDLoGbTEW7kbqJN1HXVA_FNRszYm7WxaH0EsvA&oe=6B292C2D';
     const AFGHAN_BURGER_FALLBACK = 'https://images.squarespace-cdn.com/content/v1/543aa467e4b0075aa785cbb8/1414554958629-Y4GHV9RTXU1G7SM1UJJ6/6a01157090fab6970b013480b8969d970c-800wi';
@@ -1853,23 +1934,25 @@
         id: 12,
         fa: 'کراهی گوشت مرغ',
         de: 'Hähnchen-Karahi',
-        infoDe: 'Saftiges Karahi mit Fleisch, Tomaten, Paprika und feinen Gewürzen.',
-        infoFa: 'کراهی گوشت خوش‌طعم با گوجه‌فرنگی، مرچ و ادویه معطر.',
-        photo: MEAT_KARAHI_ALT_PHOTO,
-        fallbackPhoto: MEAT_KARAHI_PHOTO,
-        secondaryFallbackPhoto: MEAT_KARAHI_PHOTO
+        infoDe: 'Saftiges Hähnchen-Karahi mit zartem Hähnchenfleisch, Tomaten, Paprika und feinen Gewürzen.',
+        infoFa: 'کراهی گوشت مرغ خوش‌طعم با گوشت مرغ تازه، گوجه‌فرنگی، مرچ و ادویه معطر.',
+        badgeDe: 'Hähnchen-Karahi',
+        badgeFa: 'کراهی گوشت مرغ',
+        photo: CHICKEN_KARAHI_PHOTO,
+        fallbackPhoto: BEEF_KARAHI_PHOTO,
+        secondaryFallbackPhoto: BEEF_KARAHI_PHOTO
       },
       {
         id: 13,
         fa: 'کراهی گوشت گوساله',
         de: 'Rindfleisch-Karahi',
-        infoDe: 'Hausgemachtes afghanisches Rindfleisch-Karahi mit zartem Rindfleisch, Tomaten & feinen Gewürzen.',
-        infoFa: 'کراهی گوشت گوساله مخصوص افغانی با گوشت گوساله تازه، گوجه‌فرنگی و ادویه اصیل.',
+        infoDe: 'Hausgemachtes afghanisches Rindfleisch-Karahi mit zartem Rindfleisch, Tomaten, Kräutern & feinen Gewürzen.',
+        infoFa: 'کراهی گوشت گوساله مخصوص افغانی با گوشت گوساله تازه، گوجه‌فرنگی، سبزی و ادویه اصیل.',
         badgeDe: 'Rindfleisch-Karahi',
         badgeFa: 'کراهی گوشت گوساله',
-        photo: MEAT_KARAHI_PHOTO,
-        fallbackPhoto: MEAT_KARAHI_ALT_PHOTO,
-        secondaryFallbackPhoto: MEAT_KARAHI_ALT_PHOTO
+        photo: BEEF_KARAHI_PHOTO,
+        fallbackPhoto: CHICKEN_KARAHI_PHOTO,
+        secondaryFallbackPhoto: CHICKEN_KARAHI_PHOTO
       },
       {
         id: 14,
@@ -1925,22 +2008,29 @@
       const menuItems = Array.isArray(source.menuItems) && source.menuItems.length > 0
         ? source.menuItems.map(item => {
             const def = DEFAULT_MENU_ITEMS.find(d => d.id === item.id);
-            const isKarahiDish = item.id === 12 || item.id === 13 || /karahi|کراهی/i.test(`${item.de || ''} ${item.fa || ''}`);
-            const primaryKarahiFallback = def ? (def.fallbackPhoto || MEAT_KARAHI_PHOTO) : MEAT_KARAHI_PHOTO;
-            const secondaryKarahiFallback = def ? (def.secondaryFallbackPhoto || MEAT_KARAHI_ALT_PHOTO) : MEAT_KARAHI_ALT_PHOTO;
+            const isChickenKarahi = item.id === 12;
+            const isBeefKarahi = item.id === 13;
+            const defaultKarahiPhoto = isChickenKarahi
+              ? CHICKEN_KARAHI_PHOTO
+              : (isBeefKarahi ? BEEF_KARAHI_PHOTO : BEEF_KARAHI_PHOTO);
+            const secondaryKarahiPhoto = isChickenKarahi ? BEEF_KARAHI_PHOTO : CHICKEN_KARAHI_PHOTO;
+
             const resolvedFallback = def
-              ? (def.fallbackPhoto || FALLBACK_COVER_PHOTO)
-              : (isKarahiDish ? primaryKarahiFallback : (item.fallbackPhoto || FALLBACK_COVER_PHOTO));
+              ? (def.fallbackPhoto || defaultKarahiPhoto)
+              : ((isChickenKarahi || isBeefKarahi) ? secondaryKarahiPhoto : (item.fallbackPhoto || FALLBACK_COVER_PHOTO));
             const resolvedSecondaryFallback = def
-              ? (def.secondaryFallbackPhoto || FALLBACK_COVER_PHOTO)
-              : (isKarahiDish ? secondaryKarahiFallback : FALLBACK_COVER_PHOTO);
+              ? (def.secondaryFallbackPhoto || secondaryKarahiPhoto)
+              : ((isChickenKarahi || isBeefKarahi) ? defaultKarahiPhoto : FALLBACK_COVER_PHOTO);
 
             const hasValidStoredPhoto = typeof item.photo === 'string' && item.photo.trim() !== '';
             let resolvedPhoto = hasValidStoredPhoto
               ? item.photo.trim()
-              : (DEFAULT_PHOTO_MAP[item.id] || (isKarahiDish ? MEAT_KARAHI_PHOTO : FALLBACK_COVER_PHOTO));
-            if (item.id === 13 && /kabuli-pulao-6\.jpg/i.test(resolvedPhoto)) {
-              resolvedPhoto = MEAT_KARAHI_PHOTO;
+              : (DEFAULT_PHOTO_MAP[item.id] || ((isChickenKarahi || isBeefKarahi) ? defaultKarahiPhoto : FALLBACK_COVER_PHOTO));
+            if (item.id === 12 && resolvedPhoto === BEEF_KARAHI_PHOTO) {
+              resolvedPhoto = CHICKEN_KARAHI_PHOTO;
+            }
+            if (item.id === 13 && (/kabuli-pulao-6\.jpg/i.test(resolvedPhoto) || resolvedPhoto === CHICKEN_KARAHI_PHOTO)) {
+              resolvedPhoto = BEEF_KARAHI_PHOTO;
             }
 
             return {
@@ -2233,13 +2323,16 @@
       lightboxDishId = dishId;
       const lbImg = document.getElementById('lightboxImg');
       const dishObj = dishId !== null ? workingState.menuItems.find(m => m.id === dishId) : null;
-      const isKarahiDish = dishObj && (dishObj.id === 12 || dishObj.id === 13 || /karahi|کراهی/i.test(`${dishObj.de || ''} ${dishObj.fa || ''}`));
+      const isChickenKarahi = dishObj && dishObj.id === 12;
+      const isBeefKarahi = dishObj && dishObj.id === 13;
+      const defaultKarahiFb = isChickenKarahi ? CHICKEN_KARAHI_PHOTO : BEEF_KARAHI_PHOTO;
+      const secondaryKarahiFb = isChickenKarahi ? BEEF_KARAHI_PHOTO : CHICKEN_KARAHI_PHOTO;
       const primaryFb = (dishObj && dishObj.fallbackPhoto)
         ? dishObj.fallbackPhoto
-        : (isKarahiDish ? MEAT_KARAHI_PHOTO : FALLBACK_COVER_PHOTO);
+        : ((isChickenKarahi || isBeefKarahi) ? defaultKarahiFb : FALLBACK_COVER_PHOTO);
       const secondaryFb = (dishObj && dishObj.secondaryFallbackPhoto)
         ? dishObj.secondaryFallbackPhoto
-        : (isKarahiDish ? MEAT_KARAHI_ALT_PHOTO : FALLBACK_COVER_PHOTO);
+        : ((isChickenKarahi || isBeefKarahi) ? secondaryKarahiFb : FALLBACK_COVER_PHOTO);
       const resolvedSrc = resolveDisplayMediaUrl(src, primaryFb);
 
       lbImg.dataset.fbStep = '0';
@@ -2340,10 +2433,7 @@
       const pill = document.getElementById('movingOrderCountPill');
       if (!pill) return;
       const totalPortions = orderBasket.reduce((sum, entry) => sum + (entry.foodQty || 1), 0);
-      const selectedLabel = activeDishId
-        ? ` • #${activeDishId}`
-        : '';
-      pill.textContent = `${totalPortions} 🍽️${selectedLabel}`;
+      pill.textContent = `${totalPortions} 🍽️`;
     }
 
     function triggerSpoonForkStrikeOnCard(cardEl, dishId) {
@@ -2387,10 +2477,13 @@
           const optLabel = currentLang === 'fa' ? d.labelFa : d.labelDe;
           return `<option value="${escapeAttr(d.value)}">${escapeAttr(optLabel)}</option>`;
         }).join('');
-        const isKarahiDish = item.id === 12 || item.id === 13 || /karahi|کراهی/i.test(`${item.de || ''} ${item.fa || ''}`);
-        const dishPhotoSrc = item.photo || DEFAULT_PHOTO_MAP[item.id] || (isKarahiDish ? MEAT_KARAHI_PHOTO : FALLBACK_COVER_PHOTO);
-        const safeFallbackSrc = item.fallbackPhoto || (isKarahiDish ? MEAT_KARAHI_PHOTO : FALLBACK_COVER_PHOTO);
-        const secondFallbackSrc = item.secondaryFallbackPhoto || (isKarahiDish ? MEAT_KARAHI_ALT_PHOTO : FALLBACK_COVER_PHOTO);
+        const isChickenKarahi = item.id === 12;
+        const isBeefKarahi = item.id === 13;
+        const defaultKarahiPhoto = isChickenKarahi ? CHICKEN_KARAHI_PHOTO : BEEF_KARAHI_PHOTO;
+        const secondaryKarahiPhoto = isChickenKarahi ? BEEF_KARAHI_PHOTO : CHICKEN_KARAHI_PHOTO;
+        const dishPhotoSrc = item.photo || DEFAULT_PHOTO_MAP[item.id] || ((isChickenKarahi || isBeefKarahi) ? defaultKarahiPhoto : FALLBACK_COVER_PHOTO);
+        const safeFallbackSrc = item.fallbackPhoto || ((isChickenKarahi || isBeefKarahi) ? defaultKarahiPhoto : FALLBACK_COVER_PHOTO);
+        const secondFallbackSrc = item.secondaryFallbackPhoto || ((isChickenKarahi || isBeefKarahi) ? secondaryKarahiPhoto : FALLBACK_COVER_PHOTO);
         const resolvedImgSrc = resolveDisplayMediaUrl(dishPhotoSrc, safeFallbackSrc);
 
         const dishBadgeText = item.badgeDe || item.badgeFa
