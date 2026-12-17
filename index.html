@@ -158,6 +158,7 @@
       border: 1.5px solid rgba(251, 191, 36, 0.28);
       background: linear-gradient(150deg, rgba(38, 19, 12, 0.92), rgba(14, 9, 7, 0.97));
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: visible;
     }
 
     .dish-card:hover {
@@ -169,6 +170,170 @@
     .dish-card.is-open {
       border-color: #fbbf24;
       box-shadow: 0 0 24px rgba(251, 191, 36, 0.25);
+    }
+
+    /* ==================== SPOON & FORK (قاشق و قاشق پنچه) STRIKE EFFECT ==================== */
+    @keyframes dishCardImpact {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.972); box-shadow: 0 0 28px rgba(251, 191, 36, 0.45); }
+      70% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+
+    .dish-card.utensil-struck {
+      animation: dishCardImpact 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .utensil-strike-overlay {
+      position: absolute;
+      inset: -8px;
+      pointer-events: none;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .utensil-ring {
+      position: absolute;
+      width: 66px;
+      height: 66px;
+      border-radius: 9999px;
+      border: 2.5px solid #fbbf24;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.85);
+      animation: utensilRingBurst 0.65s ease-out forwards;
+    }
+
+    @keyframes utensilRingBurst {
+      0% {
+        transform: scale(0.35);
+        opacity: 0.95;
+      }
+      100% {
+        transform: scale(1.75);
+        opacity: 0;
+      }
+    }
+
+    .utensil-spoon {
+      position: absolute;
+      font-size: 2.25rem;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.75));
+      transform-origin: center center;
+      animation: spoonStrikeAnim 0.68s cubic-bezier(0.2, 0.95, 0.3, 1) forwards;
+    }
+
+    .utensil-fork {
+      position: absolute;
+      font-size: 2.25rem;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.75));
+      transform-origin: center center;
+      animation: forkStrikeAnim 0.68s cubic-bezier(0.2, 0.95, 0.3, 1) forwards;
+    }
+
+    @keyframes spoonStrikeAnim {
+      0% {
+        opacity: 0;
+        transform: translate(-56px, -38px) rotate(-52deg) scale(1.35);
+      }
+      45% {
+        opacity: 1;
+        transform: translate(-12px, -4px) rotate(18deg) scale(1.15);
+      }
+      65% {
+        opacity: 1;
+        transform: translate(-20px, -9px) rotate(-6deg) scale(1.05);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-34px, -22px) rotate(-26deg) scale(0.9);
+      }
+    }
+
+    @keyframes forkStrikeAnim {
+      0% {
+        opacity: 0;
+        transform: translate(56px, -38px) rotate(52deg) scale(1.35);
+      }
+      45% {
+        opacity: 1;
+        transform: translate(12px, -4px) rotate(-18deg) scale(1.15);
+      }
+      65% {
+        opacity: 1;
+        transform: translate(20px, -9px) rotate(6deg) scale(1.05);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(34px, -22px) rotate(26deg) scale(0.9);
+      }
+    }
+
+    .utensil-badge-pill {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #fbbf24, #fde047);
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 11px;
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.55);
+      white-space: nowrap;
+      animation: utensilPillPop 0.72s ease-out forwards;
+    }
+
+    @keyframes utensilPillPop {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
+      25% { opacity: 1; transform: translate(-50%, -2px) scale(1.05); }
+      80% { opacity: 1; transform: translate(-50%, -6px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -14px) scale(0.92); }
+    }
+
+    /* ==================== MOVING ORDER BOX (بکس متحرک سفارش) ==================== */
+    @keyframes movingOrderBoxGlide {
+      0% {
+        transform: translateX(0px) translateY(0px);
+      }
+      25% {
+        transform: translateX(8px) translateY(-3px);
+      }
+      50% {
+        transform: translateX(0px) translateY(-5px);
+      }
+      75% {
+        transform: translateX(-8px) translateY(-2px);
+      }
+      100% {
+        transform: translateX(0px) translateY(0px);
+      }
+    }
+
+    @keyframes movingOrderBeacon {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55);
+      }
+      50% {
+        transform: scale(1.08) rotate(4deg);
+        box-shadow: 0 0 18px 4px rgba(251, 191, 36, 0.35);
+      }
+    }
+
+    .moving-order-box {
+      position: relative;
+      border-radius: 1rem;
+      border: 1.5px solid rgba(251, 191, 36, 0.75);
+      background: linear-gradient(120deg, rgba(120, 53, 15, 0.45), rgba(30, 16, 10, 0.94), rgba(146, 64, 14, 0.45));
+      animation: movingOrderBoxGlide 3.4s ease-in-out infinite;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.18);
+    }
+
+    .moving-order-icon-box {
+      animation: movingOrderBeacon 2.2s ease-in-out infinite;
     }
 
     @keyframes caretBlink {
@@ -430,6 +595,32 @@
           </div>
         </div>
 
+        <!-- MOVING ORDER BOX (بکس متحرک در قسمت سفارش) -->
+        <div onclick="scrollToOrderSection(event)" class="moving-order-box px-4 py-3 cursor-pointer flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="moving-order-icon-box w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center text-base font-black shrink-0">
+              <span>🥄</span>
+            </div>
+            <div>
+              <div id="movingOrderBoxTitle" class="text-xs sm:text-sm font-black text-amber-300">
+                بکس سفارش زنده • Live-Bestellbox
+              </div>
+              <div id="movingOrderBoxSub" class="text-[11px] text-amber-100/90">
+                غذای دلخواه خود را انتخاب کنید تا با قاشق و قاشق پنچه ضربه بخورد و آماده سفارش شود!
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="movingOrderCountPill" class="px-2.5 py-1 rounded-lg bg-stone-950/90 border border-amber-400/60 text-amber-300 font-digital text-xs font-extrabold">
+              0 🍽️
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-200 text-xs font-bold">
+              🍴 <i class="fa-solid fa-arrow-down-long ml-1"></i>
+            </span>
+          </div>
+        </div>
+
         <!-- ADMIN-ONLY ADD NEW DISH -->
         <div id="adminAddDishPanel" class="hidden rounded-xl p-3.5 bg-amber-950/45 border border-amber-400/60 space-y-3">
           <div class="flex items-center justify-between">
@@ -469,10 +660,10 @@
         <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
         <!-- ORGANIZED MULTI-DISH ORDER BASKET -->
-        <div id="orderBasketContainer" class="hidden mt-4 rounded-xl p-4 bg-stone-950/95 border border-amber-400/70 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-950 pb-2.5">
+        <div id="orderBasketContainer" class="hidden mt-4 moving-order-box p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/30 pb-2.5">
             <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-300 flex items-center justify-center text-xs">
+              <span class="moving-order-icon-box w-8 h-8 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center text-sm font-black">
                 <i class="fa-solid fa-bag-shopping"></i>
               </span>
               <div>
@@ -818,11 +1009,14 @@
         clockTr: '🇹🇷 Türkei',
         clockIr: '🇮🇷 Iran',
         menuHeadingPrimary: 'Speisekarte & Bestellung — Direkt per WhatsApp',
+        movingBoxTitle: 'Bewegliche Bestellbox • Live-Auswahl',
+        movingBoxSub: 'Gericht antippen — Löffel & Gabel (🥄 🍴) tippen direkt auf Ihr Gericht!',
         addDishPanelTitle: 'Neues Gericht hinzufügen',
         chooseDishPhotoBtn: 'Gerichtsfoto wählen',
         removeNewDishPhoto: 'Entfernen',
         addToListBtn: 'Zur Liste hinzufügen',
         orderBadge: 'Bestellen',
+        utensilStrikeLabel: '🥄 🍴 Ausgewählt!',
         step1Label: '1. Anzahl der Gerichte',
         step2Label: '2. Alkoholfreies Getränk',
         step3Label: '3. Sonderwunsch / Notiz (optional)',
@@ -894,11 +1088,14 @@
         clockTr: '🇹🇷 ترکیه',
         clockIr: '🇮🇷 ایران',
         menuHeadingPrimary: 'فهرست غذاهای افغانی و سفارش آنلاین در واتس‌اپ',
+        movingBoxTitle: 'بکس متحرک سفارش • انتخاب سریع غذا',
+        movingBoxSub: 'هر غذا را که انتخاب کنید، قاشق و قاشق پنچه (🥄 🍴) به آن ضربه می‌زند!',
         addDishPanelTitle: 'افزودن غذای جدید',
         chooseDishPhotoBtn: 'انتخاب عکس غذا',
         removeNewDishPhoto: 'حذف',
         addToListBtn: 'افزودن به لیست',
         orderBadge: 'سفارش',
+        utensilStrikeLabel: '🥄 🍴 انتخاب شد!',
         step1Label: '۱. تعداد غذا',
         step2Label: '۲. نوشیدنی غیرالکولی',
         step3Label: '۳. توضیحات یا سفارش ویژه (اختیاری)',
@@ -989,6 +1186,8 @@
       document.getElementById('clockLabelTr').textContent = t.clockTr;
       document.getElementById('clockLabelIr').textContent = t.clockIr;
       document.getElementById('menuHeadingPrimary').textContent = t.menuHeadingPrimary;
+      document.getElementById('movingOrderBoxTitle').textContent = t.movingBoxTitle;
+      document.getElementById('movingOrderBoxSub').textContent = t.movingBoxSub;
       document.getElementById('addDishPanelTitle').innerHTML = `<i class="fa-solid fa-plus-circle mr-1"></i>${t.addDishPanelTitle}`;
       document.getElementById('chooseDishPhotoBtnText').textContent = t.chooseDishPhotoBtn;
       document.getElementById('removeNewDishPhotoText').textContent = t.removeNewDishPhoto;
@@ -1033,6 +1232,7 @@
       renderBrandTypewriterFrame();
       renderMenu();
       renderBasket();
+      updateMovingOrderCounter();
     }
 
     /* =========================================================================
@@ -1126,6 +1326,32 @@
       } catch (e) {}
     }
 
+    function playUtensilTapSound() {
+      if (!soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        // Subtle metallic tap chime for spoon + fork strike
+        [0, 0.08].forEach((offset, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          const baseFreq = idx === 0 ? 1480 : 1860;
+          osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime + offset);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.72, audioCtx.currentTime + offset + 0.09);
+          gain.gain.setValueAtTime(0.09, audioCtx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + offset + 0.1);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + offset);
+          osc.stop(audioCtx.currentTime + offset + 0.11);
+        });
+      } catch (e) {}
+    }
+
     function toggleSound(e) {
       if (e) e.stopPropagation();
       soundEnabled = !soundEnabled;
@@ -1165,7 +1391,7 @@
           theme_color: '#23110b',
           icons: [
             {
-              src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%2323110b'/%3E%3Ccircle cx='96' cy='96' r='76' fill='none' stroke='%23fbbf24' stroke-width='6'/%3E%3Ctext x='96' y='112' text-anchor='middle' fill='%23fbbf24' font-size='44' font-family='serif' font-weight='bold'%3E%E2%9C%A0M%E2%9C%A1%3C/text%3E%3C/svg%3E",
+              src: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='42' fill='%2323110b'/><circle cx='96' cy='96' r='76' fill='none' stroke='%23fbbf24' stroke-width='6'/><text x='96' y='112' text-anchor='middle' fill='%23fbbf24' font-size='44' font-family='serif' font-weight='bold'>𓆩M𓆪</text></svg>`),
               sizes: '192x192',
               type: 'image/svg+xml'
             }
@@ -1308,12 +1534,19 @@
     /* =========================================================================
        7. GLOBAL SYNC, DEFAULT MEDIA & AFGHAN DISHES
        ========================================================================= */
-    const PUBLISHED_STATE_KEY = 'mazar_published_state_v10';
+    const PUBLISHED_STATE_KEY = 'mazar_published_state_v11';
 
     const DEFAULT_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/c/c9/Blue_Mosque_in_the_northern_Afghan_city_in_2012.jpg';
 
     const FALLBACK_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg/1280px-Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg';
 
+    // Dedicated meat Karahi & Afghan burger photos with reliable fallbacks
+    const MEAT_KARAHI_PHOTO = 'https://www.greedygourmet.com/wp-content/uploads/2019/10/lambtomatocurry.jpg';
+    const CHICKEN_KARAHI_PHOTO = 'https://images.177milkstreet.com/production/e115bc78944435a5bce872afcc84dd4aeac60a7a-7962x5311.jpg?w=3840&h=2561&q=80&auto=format&fit=max';
+    const BOLANI_AFGHAN_PHOTO = 'https://parsiday.com/wp-content/uploads/2020/09/bolani-katchalu.jpg';
+    const AFGHAN_BURGER_PHOTO = 'https://scontent-dus1-1.xx.fbcdn.net/v/t39.30808-6/472830614_445780185270837_2112352269571491947_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x683&ctp=s1024x683&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=kQlujY-CIlkQ7kNvwHh5XgT&_nc_oc=AdpyWaLrbEfHdeEYqyoJFuN3YxombkcbxQGc9f4OOMS3MSTPir_211-X5jibQbUwY-AQ16CDXkvEoLSiQz5TNaSe&_nc_zt=23&_nc_ht=scontent-dus1-1.xx&_nc_gid=vgRK8gng1SBZwKcPtHmMEw&_nc_ss=7b389&oh=00_AQUeiS1xEDLoGbTEW7kbqJN1HXVA_FNRszYm7WxaH0EsvA&oe=6B292C2D';
+    const AFGHAN_BURGER_FALLBACK = 'https://images.squarespace-cdn.com/content/v1/543aa467e4b0075aa785cbb8/1414554958629-Y4GHV9RTXU1G7SM1UJJ6/6a01157090fab6970b013480b8969d970c-800wi';
+    const AFGHAN_BURGER_REEL_URL = 'https://www.instagram.com/reel/C2VopluNf82/';
     const DEFAULT_PROFILE_PHOTO = "data:image/svg+xml," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
         <defs>
@@ -1373,7 +1606,8 @@
         de: 'Bolani',
         infoDe: 'Knusprig gebackenes afghanisches Fladenbrot mit würziger Füllung.',
         infoFa: 'بولانی برشته افغانی با مغز خوش‌عطر و خانگی.',
-        photo: 'https://cdn.pickuplimes.com/cache/4a/01/4a017910b6c44643d57d459299de9e31.jpg'
+        photo: BOLANI_AFGHAN_PHOTO,
+        fallbackPhoto: 'https://cdn.pickuplimes.com/cache/4a/01/4a017910b6c44643d57d459299de9e31.jpg'
       },
       {
         id: 5,
@@ -1435,17 +1669,21 @@
         id: 12,
         fa: 'کراهی گوشت مرغ',
         de: 'Hähnchen-Karahi',
-        infoDe: 'Hähnchen-Karahi mit Tomaten, Paprika und feinen Gewürzen.',
-        infoFa: 'کراهی گوشت مرغ با گوجه‌فرنگی، مرچ و ادویه معطر.',
-        photo: 'https://images.177milkstreet.com/production/e115bc78944435a5bce872afcc84dd4aeac60a7a-7962x5311.jpg?w=3840&h=2561&q=80&auto=format&fit=max'
+        infoDe: 'Saftiges Karahi mit Fleisch, Tomaten, Paprika und feinen Gewürzen.',
+        infoFa: 'کراهی گوشت خوش‌طعم با گوجه‌فرنگی، مرچ و ادویه معطر.',
+        photo: CHICKEN_KARAHI_PHOTO,
+        fallbackPhoto: MEAT_KARAHI_PHOTO
       },
       {
         id: 13,
-        fa: 'کراهی',
-        de: 'Spezial Karahi',
-        infoDe: 'Hausgemachtes afghanisches Spezial-Karahi mit kräftigem Aroma.',
-        infoFa: 'کراهی مخصوص افغانی با عطر و طعم غلیظ.',
-        photo: 'https://www.greedygourmet.com/wp-content/uploads/2019/10/lambtomatocurry.jpg'
+        fa: 'کراهی گوشت',
+        de: 'Fleisch Karahi',
+        infoDe: 'Hausgemachtes afghanisches Fleisch-Karahi mit zartem Fleisch, Tomaten & Gewürzen.',
+        infoFa: 'کراهی گوشت مخصوص افغانی با گوشت تازه، گوجه‌فرنگی و ادویه اصیل.',
+        badgeDe: 'Fleisch Karahi',
+        badgeFa: 'کراهی گوشت',
+        photo: MEAT_KARAHI_PHOTO,
+        fallbackPhoto: FALLBACK_COVER_PHOTO
       },
       {
         id: 14,
@@ -1459,11 +1697,13 @@
         id: 15,
         fa: 'برگر افغانی',
         de: 'Afghanischer Burger',
-        infoDe: 'Afghanischer Burger mit würzigem Fleisch und frischen Zutaten.',
-        infoFa: 'برگر افغانی ویژه با گوشت خوش‌طعم و مواد تازه.',
+        infoDe: 'Hausgemachter afghanischer Burger mit saftigem Rindfleisch, frischen Kräutern, Salat und würziger Soße.',
+        infoFa: 'برگر وطنی افغانی خانگی با گوشت گاو خوش‌طعم، سبزیجات تازه و سس مخصوص.',
         badgeDe: 'Afghanischer Burger',
         badgeFa: 'برگر افغانی',
-        photo: 'https://images.squarespace-cdn.com/content/v1/543aa467e4b0075aa785cbb8/1414554958629-Y4GHV9RTXU1G7SM1UJJ6/6a01157090fab6970b013480b8969d970c-800wi'
+        photo: AFGHAN_BURGER_PHOTO,
+        fallbackPhoto: AFGHAN_BURGER_FALLBACK,
+        mediaRefUrl: AFGHAN_BURGER_REEL_URL
       },
       {
         id: 16,
@@ -1505,6 +1745,8 @@
               de: def ? def.de : item.de,
               badgeDe: def ? def.badgeDe : item.badgeDe,
               badgeFa: def ? def.badgeFa : item.badgeFa,
+              fallbackPhoto: def ? (def.fallbackPhoto || FALLBACK_COVER_PHOTO) : (item.fallbackPhoto || FALLBACK_COVER_PHOTO),
+              mediaRefUrl: def ? (def.mediaRefUrl || '') : (item.mediaRefUrl || ''),
               photo: typeof item.photo === 'string' && item.photo.trim() !== ''
                 ? item.photo
                 : (DEFAULT_PHOTO_MAP[item.id] || FALLBACK_COVER_PHOTO)
@@ -1572,6 +1814,7 @@
     let isAdminAuthenticated = false;
     let workingState = loadLocalState();
     let activeDishId = null;
+    let lastStruckDishId = null;
     let orderBasket = [];
     let pendingDishPhotoTargetId = null;
     let pendingNewDishPhoto = '';
@@ -1583,6 +1826,7 @@
       renderMenu();
       renderAdminMenuList();
       updateSyncBadge();
+      updateMovingOrderCounter();
     }
 
     function restoreDefaultMedia() {
@@ -1754,13 +1998,28 @@
     /* =========================================================================
        8. LIGHTBOX PREVIEW
        ========================================================================= */
+    function resolveDisplayMediaUrl(rawUrl, fallbackUrl) {
+      const clean = (rawUrl || '').trim();
+      const isInstagramPage = /^https?:\/\/(www\.)?instagram\.com\/(reel|p|tv)\//i.test(clean);
+      if (!clean || isInstagramPage) {
+        return fallbackUrl || FALLBACK_COVER_PHOTO;
+      }
+      return clean;
+    }
+
     function openLightbox(src, titlePrimary, titleSecondary, dishId = null) {
       if (!src) return;
       playClickSound();
       lightboxDishId = dishId;
       const lbImg = document.getElementById('lightboxImg');
-      lbImg.src = src;
-      lbImg.onerror = () => { lbImg.src = FALLBACK_COVER_PHOTO; };
+      const dishObj = dishId !== null ? workingState.menuItems.find(m => m.id === dishId) : null;
+      const safeFallback = (dishObj && dishObj.fallbackPhoto) ? dishObj.fallbackPhoto : FALLBACK_COVER_PHOTO;
+      const resolvedSrc = resolveDisplayMediaUrl(src, safeFallback);
+      lbImg.onerror = () => {
+        lbImg.onerror = () => { lbImg.src = FALLBACK_COVER_PHOTO; };
+        lbImg.src = safeFallback;
+      };
+      lbImg.src = resolvedSrc;
       document.getElementById('lightboxTitlePrimary').textContent = titlePrimary || '';
       const secEl = document.getElementById('lightboxTitleSecondary');
       secEl.textContent = titleSecondary || '';
@@ -1808,7 +2067,7 @@
     }
 
     /* =========================================================================
-       9. ORGANIZED MENU RENDERING & WHATSAPP ORDERING
+       9. ORGANIZED MENU RENDERING, SPOON/FORK STRIKE & WHATSAPP ORDERING
        ========================================================================= */
     const DRINK_OPTIONS = [
       { value: 'Kein Getränk', labelDe: 'Ohne Getränk', labelFa: 'بدون نوشیدنی' },
@@ -1828,6 +2087,59 @@
       return currentLang === 'fa' ? found.labelFa : found.labelDe;
     }
 
+    function scrollToOrderSection(e) {
+      if (e) e.stopPropagation();
+      playClickSound();
+      const basket = document.getElementById('orderBasketContainer');
+      const target = (basket && !basket.classList.contains('hidden'))
+        ? basket
+        : document.getElementById('menuGrid');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function updateMovingOrderCounter() {
+      const pill = document.getElementById('movingOrderCountPill');
+      if (!pill) return;
+      const totalPortions = orderBasket.reduce((sum, entry) => sum + (entry.foodQty || 1), 0);
+      const selectedLabel = activeDishId
+        ? ` • #${activeDishId}`
+        : '';
+      pill.textContent = `${totalPortions} 🍽️${selectedLabel}`;
+    }
+
+    function triggerSpoonForkStrikeOnCard(cardEl, dishId) {
+      if (!cardEl) return;
+      lastStruckDishId = dishId;
+      playUtensilTapSound();
+
+      // Remove any previous strike overlay on this card
+      const oldOverlay = cardEl.querySelector('.utensil-strike-overlay');
+      if (oldOverlay) oldOverlay.remove();
+
+      cardEl.classList.remove('utensil-struck');
+      void cardEl.offsetWidth;
+      cardEl.classList.add('utensil-struck');
+
+      const overlay = document.createElement('div');
+      overlay.className = 'utensil-strike-overlay';
+      overlay.innerHTML = `
+        <div class="utensil-ring"></div>
+        <div class="utensil-spoon" aria-hidden="true">🥄</div>
+        <div class="utensil-fork" aria-hidden="true">🍴</div>
+        <div class="utensil-badge-pill ${currentLang === 'fa' ? 'font-dari-body' : ''}">${escapeAttr(UI_TEXT[currentLang].utensilStrikeLabel)}</div>
+      `;
+      cardEl.appendChild(overlay);
+
+      setTimeout(() => {
+        if (overlay && overlay.parentNode) {
+          overlay.remove();
+        }
+        cardEl.classList.remove('utensil-struck');
+      }, 720);
+    }
+
     function renderMenu() {
       const grid = document.getElementById('menuGrid');
       grid.innerHTML = '';
@@ -1840,6 +2152,8 @@
           return `<option value="${escapeAttr(d.value)}">${escapeAttr(optLabel)}</option>`;
         }).join('');
         const dishPhotoSrc = item.photo || DEFAULT_PHOTO_MAP[item.id] || FALLBACK_COVER_PHOTO;
+        const safeFallbackSrc = item.fallbackPhoto || FALLBACK_COVER_PHOTO;
+        const resolvedImgSrc = resolveDisplayMediaUrl(dishPhotoSrc, safeFallbackSrc);
 
         const dishBadgeText = item.badgeDe || item.badgeFa
           ? (currentLang === 'fa' ? (item.badgeFa || item.badgeDe) : (item.badgeDe || item.badgeFa))
@@ -1848,10 +2162,10 @@
         const photoBoxHtml = `
           <div class="relative shrink-0">
             <img
-              src="${escapeAttr(dishPhotoSrc)}"
+              src="${escapeAttr(resolvedImgSrc)}"
               alt="${escapeAttr(item.de)}"
-              onerror="this.src='${escapeAttr(FALLBACK_COVER_PHOTO)}'"
-              onclick="event.stopPropagation(); openLightbox(workingState.menuItems.find(m=>m.id===${item.id})?.photo || '${escapeAttr(FALLBACK_COVER_PHOTO)}', workingState.menuItems.find(m=>m.id===${item.id})?.de || '', workingState.menuItems.find(m=>m.id===${item.id})?.fa || '', ${item.id})"
+              onerror="if(this.dataset.fbApplied!=='1'){this.dataset.fbApplied='1';this.src='${escapeAttr(safeFallbackSrc)}';}else{this.src='${escapeAttr(FALLBACK_COVER_PHOTO)}';}"
+              onclick="event.stopPropagation(); openLightbox(workingState.menuItems.find(m=>m.id===${item.id})?.photo || '${escapeAttr(safeFallbackSrc)}', workingState.menuItems.find(m=>m.id===${item.id})?.de || '', workingState.menuItems.find(m=>m.id===${item.id})?.fa || '', ${item.id})"
               class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover border border-amber-400/70 cursor-pointer shadow-md"
               title="Foto vergrößern"
             />
@@ -1867,7 +2181,7 @@
                  <button type="button" onclick="pendingDishPhotoTargetId = ${item.id}; document.getElementById('dishFileInput').click();" class="px-2 py-1 rounded bg-amber-800/80 hover:bg-amber-700 text-white font-semibold">
                    <i class="fa-solid fa-image mr-1"></i>${t.lightboxChangePhoto}
                  </button>
-                 <button type="button" onclick="openLightbox(workingState.menuItems.find(m=>m.id===${item.id})?.photo || '${escapeAttr(FALLBACK_COVER_PHOTO)}', workingState.menuItems.find(m=>m.id===${item.id})?.de || '', workingState.menuItems.find(m=>m.id===${item.id})?.fa || '', ${item.id})" class="px-2 py-1 rounded bg-stone-800 hover:bg-stone-700 text-amber-300 font-semibold">${currentLang === 'fa' ? 'نمایش' : 'Vorschau'}</button>
+                 <button type="button" onclick="openLightbox(workingState.menuItems.find(m=>m.id===${item.id})?.photo || '${escapeAttr(safeFallbackSrc)}', workingState.menuItems.find(m=>m.id===${item.id})?.de || '', workingState.menuItems.find(m=>m.id===${item.id})?.fa || '', ${item.id})" class="px-2 py-1 rounded bg-stone-800 hover:bg-stone-700 text-amber-300 font-semibold">${currentLang === 'fa' ? 'نمایش' : 'Vorschau'}</button>
                </div>
                <button type="button" onclick="deleteDishFromAdmin(${item.id})" class="px-2 py-1 rounded bg-rose-950 hover:bg-rose-800 border border-rose-500/40 text-rose-200 font-semibold">
                  <i class="fa-solid fa-trash mr-1"></i>${currentLang === 'fa' ? 'حذف' : 'Löschen'}
@@ -1889,11 +2203,12 @@
           : (item.infoDe || item.infoFa || '');
 
         const card = document.createElement('div');
+        card.id = `dish-card-${item.id}`;
         card.className = `dish-card p-3 flex flex-col justify-between ${isOpen ? 'is-open' : ''}`;
 
         card.innerHTML = `
           <div>
-            <div onclick="toggleDishDrawer(${item.id})" class="cursor-pointer select-none flex items-start gap-3">
+            <div class="dish-select-header cursor-pointer select-none flex items-start gap-3">
               ${photoBoxHtml}
 
               <div class="flex-1 min-w-0">
@@ -1902,7 +2217,7 @@
                     <span class="text-amber-400 font-digital text-xs mr-1">#${index + 1}</span>${escapeAttr(primaryDishName)}
                   </span>
                   <span class="shrink-0 px-2 py-0.5 rounded-lg bg-stone-950 border border-amber-400/40 text-[10px] text-amber-300 font-bold">
-                    ${t.orderBadge} <i class="fa-solid ${isOpen ? 'fa-chevron-up' : 'fa-chevron-down'} ml-0.5"></i>
+                    🥄🍴 ${t.orderBadge} <i class="fa-solid ${isOpen ? 'fa-chevron-up' : 'fa-chevron-down'} ml-0.5"></i>
                   </span>
                 </div>
 
@@ -1922,6 +2237,15 @@
                   <p class="text-[11px] text-stone-300 mt-1 leading-relaxed ${currentLang === 'fa' ? 'font-dari-body' : ''}" dir="${currentLang === 'fa' ? 'rtl' : 'ltr'}">
                     ${escapeAttr(descText)}
                   </p>
+                ` : ''}
+
+                ${item.mediaRefUrl ? `
+                  <div class="mt-1.5" onclick="event.stopPropagation()">
+                    <a href="${escapeAttr(item.mediaRefUrl)}" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-[10px] font-bold text-amber-300 transition" dir="ltr">
+                      <i class="fa-brands fa-instagram"></i>
+                      <span>${currentLang === 'fa' ? 'مشاهده ریلس برگر' : 'Burger-Reel ansehen'}</span>
+                    </a>
+                  </div>
                 ` : ''}
               </div>
             </div>
@@ -1993,14 +2317,31 @@
           </div>
         `;
 
+        const selectHeader = card.querySelector('.dish-select-header');
+        if (selectHeader) {
+          selectHeader.addEventListener('click', () => {
+            toggleDishDrawer(item.id, card);
+          });
+        }
+
         grid.appendChild(card);
+
+        if (lastStruckDishId === item.id) {
+          lastStruckDishId = null;
+          setTimeout(() => triggerSpoonForkStrikeOnCard(card, item.id), 30);
+        }
       });
     }
 
-    function toggleDishDrawer(id) {
-      playClickSound();
+    function toggleDishDrawer(id, cardEl = null) {
       activeDishId = activeDishId === id ? null : id;
+      lastStruckDishId = id;
+      updateMovingOrderCounter();
       renderMenu();
+      const targetCard = cardEl || document.getElementById(`dish-card-${id}`);
+      if (targetCard) {
+        triggerSpoonForkStrikeOnCard(targetCard, id);
+      }
     }
 
     function setInputVal(inputId, nextVal, minVal = 1) {
@@ -2073,6 +2414,9 @@
       if (!details.dish) return;
       orderBasket.push(details);
       renderBasket();
+      updateMovingOrderCounter();
+      const cardEl = document.getElementById(`dish-card-${id}`);
+      if (cardEl) triggerSpoonForkStrikeOnCard(cardEl, id);
       const t = UI_TEXT[currentLang];
       const displayDishName = currentLang === 'fa' ? details.dish.fa : details.dish.de;
       showToast(t.addedToastPrimary(displayDishName));
@@ -2084,6 +2428,7 @@
       const summaryEl = document.getElementById('basketSummaryBadge');
       if (orderBasket.length === 0) {
         container.classList.add('hidden');
+        updateMovingOrderCounter();
         return;
       }
       container.classList.remove('hidden');
@@ -2128,6 +2473,8 @@
         `;
         list.appendChild(row);
       });
+
+      updateMovingOrderCounter();
     }
 
     function removeBasketItem(idx) {
@@ -2365,7 +2712,8 @@ ${lines}
         fa: fa || de,
         infoDe: infoDe || infoFa || '',
         infoFa: infoFa || infoDe || '',
-        photo: pendingNewDishPhoto || FALLBACK_COVER_PHOTO
+        photo: pendingNewDishPhoto || FALLBACK_COVER_PHOTO,
+        fallbackPhoto: FALLBACK_COVER_PHOTO
       });
 
       document.getElementById('addDishDeInput').value = '';
@@ -2398,12 +2746,13 @@ ${lines}
 
       workingState.menuItems.forEach((item) => {
         const pSrc = item.photo || DEFAULT_PHOTO_MAP[item.id] || FALLBACK_COVER_PHOTO;
+        const safeFb = item.fallbackPhoto || FALLBACK_COVER_PHOTO;
         const label = currentLang === 'fa' ? `${item.fa} • ${item.de}` : `${item.de} • ${item.fa}`;
         const row = document.createElement('div');
         row.className = 'flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-stone-950 border border-stone-800 text-[11px]';
         row.innerHTML = `
           <div class="flex items-center gap-2 min-w-0">
-            <img src="${escapeAttr(pSrc)}" alt="${escapeAttr(item.de)}" onerror="this.src='${escapeAttr(FALLBACK_COVER_PHOTO)}'" class="w-8 h-8 rounded object-cover border border-amber-400/60 shrink-0" />
+            <img src="${escapeAttr(pSrc)}" alt="${escapeAttr(item.de)}" onerror="this.src='${escapeAttr(safeFb)}'" class="w-8 h-8 rounded object-cover border border-amber-400/60 shrink-0" />
             <span class="text-amber-300 font-bold break-words">${escapeAttr(label)}</span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
