@@ -1540,9 +1540,10 @@
 
     const FALLBACK_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg/1280px-Shrine_of_Hazrat_Ali_%28Blue_Mosque%29%2C_Mazar-i-Sharif%2C_Afghanistan.jpg';
 
-    // Dedicated meat Karahi & Afghan burger photos with reliable fallbacks
+    // Dedicated meat Karahi & Afghan burger photos with reliable multi-step fallbacks
     const MEAT_KARAHI_PHOTO = 'https://www.greedygourmet.com/wp-content/uploads/2019/10/lambtomatocurry.jpg';
-    const CHICKEN_KARAHI_PHOTO = 'https://images.177milkstreet.com/production/e115bc78944435a5bce872afcc84dd4aeac60a7a-7962x5311.jpg?w=3840&h=2561&q=80&auto=format&fit=max';
+    const MEAT_KARAHI_ALT_PHOTO = 'https://images.177milkstreet.com/production/e115bc78944435a5bce872afcc84dd4aeac60a7a-7962x5311.jpg?w=3840&h=2561&q=80&auto=format&fit=max';
+    const MEAT_KARAHI_SECONDARY_FALLBACK = 'https://www.thedeliciouscrescent.com/wp-content/uploads/2024/08/Kabuli-Pulao-6.jpg';
     const BOLANI_AFGHAN_PHOTO = 'https://parsiday.com/wp-content/uploads/2020/09/bolani-katchalu.jpg';
     const AFGHAN_BURGER_PHOTO = 'https://scontent-dus1-1.xx.fbcdn.net/v/t39.30808-6/472830614_445780185270837_2112352269571491947_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x683&ctp=s1024x683&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=kQlujY-CIlkQ7kNvwHh5XgT&_nc_oc=AdpyWaLrbEfHdeEYqyoJFuN3YxombkcbxQGc9f4OOMS3MSTPir_211-X5jibQbUwY-AQ16CDXkvEoLSiQz5TNaSe&_nc_zt=23&_nc_ht=scontent-dus1-1.xx&_nc_gid=vgRK8gng1SBZwKcPtHmMEw&_nc_ss=7b389&oh=00_AQUeiS1xEDLoGbTEW7kbqJN1HXVA_FNRszYm7WxaH0EsvA&oe=6B292C2D';
     const AFGHAN_BURGER_FALLBACK = 'https://images.squarespace-cdn.com/content/v1/543aa467e4b0075aa785cbb8/1414554958629-Y4GHV9RTXU1G7SM1UJJ6/6a01157090fab6970b013480b8969d970c-800wi';
@@ -1671,8 +1672,9 @@
         de: 'Hähnchen-Karahi',
         infoDe: 'Saftiges Karahi mit Fleisch, Tomaten, Paprika und feinen Gewürzen.',
         infoFa: 'کراهی گوشت خوش‌طعم با گوجه‌فرنگی، مرچ و ادویه معطر.',
-        photo: CHICKEN_KARAHI_PHOTO,
-        fallbackPhoto: MEAT_KARAHI_PHOTO
+        photo: MEAT_KARAHI_ALT_PHOTO,
+        fallbackPhoto: MEAT_KARAHI_PHOTO,
+        secondaryFallbackPhoto: MEAT_KARAHI_SECONDARY_FALLBACK
       },
       {
         id: 13,
@@ -1683,7 +1685,8 @@
         badgeDe: 'Fleisch Karahi',
         badgeFa: 'کراهی گوشت',
         photo: MEAT_KARAHI_PHOTO,
-        fallbackPhoto: FALLBACK_COVER_PHOTO
+        fallbackPhoto: MEAT_KARAHI_ALT_PHOTO,
+        secondaryFallbackPhoto: MEAT_KARAHI_SECONDARY_FALLBACK
       },
       {
         id: 14,
@@ -1739,17 +1742,31 @@
       const menuItems = Array.isArray(source.menuItems) && source.menuItems.length > 0
         ? source.menuItems.map(item => {
             const def = DEFAULT_MENU_ITEMS.find(d => d.id === item.id);
+            const isKarahiDish = item.id === 12 || item.id === 13 || /karahi|کراهی/i.test(`${item.de || ''} ${item.fa || ''}`);
+            const primaryKarahiFallback = def ? (def.fallbackPhoto || MEAT_KARAHI_PHOTO) : MEAT_KARAHI_PHOTO;
+            const secondaryKarahiFallback = def ? (def.secondaryFallbackPhoto || FALLBACK_COVER_PHOTO) : FALLBACK_COVER_PHOTO;
+            const resolvedFallback = def
+              ? (def.fallbackPhoto || FALLBACK_COVER_PHOTO)
+              : (isKarahiDish ? primaryKarahiFallback : (item.fallbackPhoto || FALLBACK_COVER_PHOTO));
+            const resolvedSecondaryFallback = def
+              ? (def.secondaryFallbackPhoto || FALLBACK_COVER_PHOTO)
+              : (isKarahiDish ? secondaryKarahiFallback : FALLBACK_COVER_PHOTO);
+
+            const hasValidStoredPhoto = typeof item.photo === 'string' && item.photo.trim() !== '';
+            const resolvedPhoto = hasValidStoredPhoto
+              ? item.photo.trim()
+              : (DEFAULT_PHOTO_MAP[item.id] || (isKarahiDish ? MEAT_KARAHI_PHOTO : FALLBACK_COVER_PHOTO));
+
             return {
               ...item,
               fa: def ? def.fa : item.fa,
               de: def ? def.de : item.de,
               badgeDe: def ? def.badgeDe : item.badgeDe,
               badgeFa: def ? def.badgeFa : item.badgeFa,
-              fallbackPhoto: def ? (def.fallbackPhoto || FALLBACK_COVER_PHOTO) : (item.fallbackPhoto || FALLBACK_COVER_PHOTO),
+              fallbackPhoto: resolvedFallback,
+              secondaryFallbackPhoto: resolvedSecondaryFallback,
               mediaRefUrl: def ? (def.mediaRefUrl || '') : (item.mediaRefUrl || ''),
-              photo: typeof item.photo === 'string' && item.photo.trim() !== ''
-                ? item.photo
-                : (DEFAULT_PHOTO_MAP[item.id] || FALLBACK_COVER_PHOTO)
+              photo: resolvedPhoto
             };
           })
         : JSON.parse(JSON.stringify(DEFAULT_MENU_ITEMS));
@@ -2013,11 +2030,28 @@
       lightboxDishId = dishId;
       const lbImg = document.getElementById('lightboxImg');
       const dishObj = dishId !== null ? workingState.menuItems.find(m => m.id === dishId) : null;
-      const safeFallback = (dishObj && dishObj.fallbackPhoto) ? dishObj.fallbackPhoto : FALLBACK_COVER_PHOTO;
-      const resolvedSrc = resolveDisplayMediaUrl(src, safeFallback);
+      const isKarahiDish = dishObj && (dishObj.id === 12 || dishObj.id === 13 || /karahi|کراهی/i.test(`${dishObj.de || ''} ${dishObj.fa || ''}`));
+      const primaryFb = (dishObj && dishObj.fallbackPhoto)
+        ? dishObj.fallbackPhoto
+        : (isKarahiDish ? MEAT_KARAHI_PHOTO : FALLBACK_COVER_PHOTO);
+      const secondaryFb = (dishObj && dishObj.secondaryFallbackPhoto)
+        ? dishObj.secondaryFallbackPhoto
+        : (isKarahiDish ? MEAT_KARAHI_ALT_PHOTO : FALLBACK_COVER_PHOTO);
+      const resolvedSrc = resolveDisplayMediaUrl(src, primaryFb);
+
+      lbImg.dataset.fbStep = '0';
       lbImg.onerror = () => {
-        lbImg.onerror = () => { lbImg.src = FALLBACK_COVER_PHOTO; };
-        lbImg.src = safeFallback;
+        const step = parseInt(lbImg.dataset.fbStep || '0', 10);
+        if (step === 0 && primaryFb && lbImg.src !== primaryFb) {
+          lbImg.dataset.fbStep = '1';
+          lbImg.src = primaryFb;
+        } else if (step <= 1 && secondaryFb && lbImg.src !== secondaryFb) {
+          lbImg.dataset.fbStep = '2';
+          lbImg.src = secondaryFb;
+        } else if (step <= 2 && lbImg.src !== FALLBACK_COVER_PHOTO) {
+          lbImg.dataset.fbStep = '3';
+          lbImg.src = FALLBACK_COVER_PHOTO;
+        }
       };
       lbImg.src = resolvedSrc;
       document.getElementById('lightboxTitlePrimary').textContent = titlePrimary || '';
@@ -2151,8 +2185,10 @@
           const optLabel = currentLang === 'fa' ? d.labelFa : d.labelDe;
           return `<option value="${escapeAttr(d.value)}">${escapeAttr(optLabel)}</option>`;
         }).join('');
-        const dishPhotoSrc = item.photo || DEFAULT_PHOTO_MAP[item.id] || FALLBACK_COVER_PHOTO;
-        const safeFallbackSrc = item.fallbackPhoto || FALLBACK_COVER_PHOTO;
+        const isKarahiDish = item.id === 12 || item.id === 13 || /karahi|کراهی/i.test(`${item.de || ''} ${item.fa || ''}`);
+        const dishPhotoSrc = item.photo || DEFAULT_PHOTO_MAP[item.id] || (isKarahiDish ? MEAT_KARAHI_PHOTO : FALLBACK_COVER_PHOTO);
+        const safeFallbackSrc = item.fallbackPhoto || (isKarahiDish ? MEAT_KARAHI_PHOTO : FALLBACK_COVER_PHOTO);
+        const secondFallbackSrc = item.secondaryFallbackPhoto || (isKarahiDish ? MEAT_KARAHI_ALT_PHOTO : FALLBACK_COVER_PHOTO);
         const resolvedImgSrc = resolveDisplayMediaUrl(dishPhotoSrc, safeFallbackSrc);
 
         const dishBadgeText = item.badgeDe || item.badgeFa
@@ -2164,7 +2200,8 @@
             <img
               src="${escapeAttr(resolvedImgSrc)}"
               alt="${escapeAttr(item.de)}"
-              onerror="if(this.dataset.fbApplied!=='1'){this.dataset.fbApplied='1';this.src='${escapeAttr(safeFallbackSrc)}';}else{this.src='${escapeAttr(FALLBACK_COVER_PHOTO)}';}"
+              data-fb-step="0"
+              onerror="var s=parseInt(this.dataset.fbStep||'0',10); if(s===0 && this.src!=='${escapeAttr(safeFallbackSrc)}'){this.dataset.fbStep='1';this.src='${escapeAttr(safeFallbackSrc)}';}else if(s<=1 && this.src!=='${escapeAttr(secondFallbackSrc)}'){this.dataset.fbStep='2';this.src='${escapeAttr(secondFallbackSrc)}';}else if(s<=2 && this.src!=='${escapeAttr(FALLBACK_COVER_PHOTO)}'){this.dataset.fbStep='3';this.src='${escapeAttr(FALLBACK_COVER_PHOTO)}';}"
               onclick="event.stopPropagation(); openLightbox(workingState.menuItems.find(m=>m.id===${item.id})?.photo || '${escapeAttr(safeFallbackSrc)}', workingState.menuItems.find(m=>m.id===${item.id})?.de || '', workingState.menuItems.find(m=>m.id===${item.id})?.fa || '', ${item.id})"
               class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover border border-amber-400/70 cursor-pointer shadow-md"
               title="Foto vergrößern"
