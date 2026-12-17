@@ -1661,7 +1661,7 @@
     /* =========================================================================
        7. GLOBAL SYNC, DEFAULT MEDIA & AFGHAN DISHES
        ========================================================================= */
-    const PUBLISHED_STATE_KEY = 'mazar_published_state_v16';
+    const PUBLISHED_STATE_KEY = 'mazar_published_state_v17';
 
     const DEFAULT_COVER_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/c/c9/Blue_Mosque_in_the_northern_Afghan_city_in_2012.jpg';
 
@@ -1669,8 +1669,6 @@
 
     const MEAT_KARAHI_PHOTO = 'https://www.greedygourmet.com/wp-content/uploads/2019/10/lambtomatocurry.jpg';
     const MEAT_KARAHI_ALT_PHOTO = 'https://images.177milkstreet.com/production/e115bc78944435a5bce872afcc84dd4aeac60a7a-7962x5311.jpg?w=3840&h=2561&q=80&auto=format&fit=max';
-    const BEEF_KARAHI_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Beef_Karahi.jpg/800px-Beef_Karahi.jpg';
-    const MEAT_KARAHI_SECONDARY_FALLBACK = 'https://www.thedeliciouscrescent.com/wp-content/uploads/2024/08/Kabuli-Pulao-6.jpg';
     const BOLANI_AFGHAN_PHOTO = 'https://parsiday.com/wp-content/uploads/2020/09/bolani-katchalu.jpg';
     const AFGHAN_BURGER_PHOTO = 'https://scontent-dus1-1.xx.fbcdn.net/v/t39.30808-6/472830614_445780185270837_2112352269571491947_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x683&ctp=s1024x683&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=kQlujY-CIlkQ7kNvwHh5XgT&_nc_oc=AdpyWaLrbEfHdeEYqyoJFuN3YxombkcbxQGc9f4OOMS3MSTPir_211-X5jibQbUwY-AQ16CDXkvEoLSiQz5TNaSe&_nc_zt=23&_nc_ht=scontent-dus1-1.xx&_nc_gid=vgRK8gng1SBZwKcPtHmMEw&_nc_ss=7b389&oh=00_AQUeiS1xEDLoGbTEW7kbqJN1HXVA_FNRszYm7WxaH0EsvA&oe=6B292C2D';
     const AFGHAN_BURGER_FALLBACK = 'https://images.squarespace-cdn.com/content/v1/543aa467e4b0075aa785cbb8/1414554958629-Y4GHV9RTXU1G7SM1UJJ6/6a01157090fab6970b013480b8969d970c-800wi';
@@ -1859,7 +1857,7 @@
         infoFa: 'کراهی گوشت خوش‌طعم با گوجه‌فرنگی، مرچ و ادویه معطر.',
         photo: MEAT_KARAHI_ALT_PHOTO,
         fallbackPhoto: MEAT_KARAHI_PHOTO,
-        secondaryFallbackPhoto: MEAT_KARAHI_SECONDARY_FALLBACK
+        secondaryFallbackPhoto: MEAT_KARAHI_PHOTO
       },
       {
         id: 13,
@@ -1869,9 +1867,9 @@
         infoFa: 'کراهی گوشت گوساله مخصوص افغانی با گوشت گوساله تازه، گوجه‌فرنگی و ادویه اصیل.',
         badgeDe: 'Rindfleisch-Karahi',
         badgeFa: 'کراهی گوشت گوساله',
-        photo: BEEF_KARAHI_PHOTO,
-        fallbackPhoto: 'https://www.greedygourmet.com/wp-content/uploads/2019/10/lambtomatocurry.jpg',
-        secondaryFallbackPhoto: MEAT_KARAHI_SECONDARY_FALLBACK
+        photo: MEAT_KARAHI_PHOTO,
+        fallbackPhoto: MEAT_KARAHI_ALT_PHOTO,
+        secondaryFallbackPhoto: MEAT_KARAHI_ALT_PHOTO
       },
       {
         id: 14,
@@ -1929,7 +1927,7 @@
             const def = DEFAULT_MENU_ITEMS.find(d => d.id === item.id);
             const isKarahiDish = item.id === 12 || item.id === 13 || /karahi|کراهی/i.test(`${item.de || ''} ${item.fa || ''}`);
             const primaryKarahiFallback = def ? (def.fallbackPhoto || MEAT_KARAHI_PHOTO) : MEAT_KARAHI_PHOTO;
-            const secondaryKarahiFallback = def ? (def.secondaryFallbackPhoto || FALLBACK_COVER_PHOTO) : FALLBACK_COVER_PHOTO;
+            const secondaryKarahiFallback = def ? (def.secondaryFallbackPhoto || MEAT_KARAHI_ALT_PHOTO) : MEAT_KARAHI_ALT_PHOTO;
             const resolvedFallback = def
               ? (def.fallbackPhoto || FALLBACK_COVER_PHOTO)
               : (isKarahiDish ? primaryKarahiFallback : (item.fallbackPhoto || FALLBACK_COVER_PHOTO));
@@ -1938,9 +1936,12 @@
               : (isKarahiDish ? secondaryKarahiFallback : FALLBACK_COVER_PHOTO);
 
             const hasValidStoredPhoto = typeof item.photo === 'string' && item.photo.trim() !== '';
-            const resolvedPhoto = hasValidStoredPhoto
+            let resolvedPhoto = hasValidStoredPhoto
               ? item.photo.trim()
               : (DEFAULT_PHOTO_MAP[item.id] || (isKarahiDish ? MEAT_KARAHI_PHOTO : FALLBACK_COVER_PHOTO));
+            if (item.id === 13 && /kabuli-pulao-6\.jpg/i.test(resolvedPhoto)) {
+              resolvedPhoto = MEAT_KARAHI_PHOTO;
+            }
 
             return {
               ...item,
